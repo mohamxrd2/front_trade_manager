@@ -88,7 +88,11 @@ export default async function RootLayout({
   const initialLanguage = await resolveInitialLanguage();
 
   return (
-    <html lang={initialLanguage} suppressHydrationWarning>
+    // Variables de police sur <html> (pas <body>) : la police par défaut de
+    // Tailwind (--default-font-family = var(--font-jakarta), …) se calcule
+    // sur :root — posées sur <body>, --font-jakarta y était indéfinie et tout
+    // le site retombait sur la police système (SF Pro, Roboto, Segoe UI).
+    <html lang={initialLanguage} className={`${geistMono.variable} ${jakarta.variable}`} suppressHydrationWarning>
       <head>
         <script
           // Anti-FOUC : rendu une seule fois côté serveur (Server Component,
@@ -101,7 +105,7 @@ export default async function RootLayout({
         />
       </head>
       <body
-        className={`${geistMono.variable} ${jakarta.variable} antialiased`}
+        className="antialiased"
       >
 
         <ThemeProvider>
