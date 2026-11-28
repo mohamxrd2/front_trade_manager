@@ -158,15 +158,6 @@ export interface CompanyInfo {
   headquarters?: string | null
 }
 
-export interface UpdateCompanyPayload {
-  email?: string
-  logo?: string | null
-  name?: string
-  phone?: string
-  address?: string
-  tax_id?: string
-}
-
 // ============================================================================
 // HELPER - ERROR HANDLING
 // ============================================================================
@@ -266,18 +257,6 @@ export async function checkCompanyProfile(): Promise<{ isComplete: boolean; comp
       console.error('checkCompanyProfile error:', error)
     }
     return { isComplete: true, company: null }
-  }
-}
-
-/**
- * Met à jour le profil entreprise
- */
-export async function updateCompanyProfile(data: UpdateCompanyPayload): Promise<CompanyInfo> {
-  try {
-    const response = await api.post<{ success: boolean; data: CompanyInfo }>('/api/company/update', data)
-    return response.data.data
-  } catch (error) {
-    handleApiError(error, 'updateCompanyProfile')
   }
 }
 
