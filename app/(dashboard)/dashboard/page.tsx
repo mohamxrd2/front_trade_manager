@@ -375,19 +375,19 @@ function OwnerDashboardContent() {
       label: t('dashboard.kpi.revenue'),
       value: <Amount value={overview?.total_sales ?? 0} currency />,
       ...kpiDelta(comparisons?.sales, true, language, newLabel),
-      dotColor: '#5B3FE6',
+      dotColor: 'var(--color-brand-500)',
     },
     {
       label: t('dashboard.kpi.expenses'),
       value: <Amount value={overview?.total_expenses ?? 0} currency />,
       ...kpiDelta(comparisons?.expenses, false, language, newLabel),
-      dotColor: '#E5484D',
+      dotColor: 'var(--color-danger-dot)',
     },
     {
       label: t('dashboard.kpi.netProfit'),
       value: <Amount value={overview?.net_revenue ?? 0} currency />,
       ...kpiDelta(comparisons?.net_revenue, true, language, newLabel),
-      dotColor: '#0B8A43',
+      dotColor: 'var(--color-success)',
     },
     {
       label: t('dashboard.kpi.averageBasket'),

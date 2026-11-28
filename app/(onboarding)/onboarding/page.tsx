@@ -35,7 +35,7 @@ export default function OnboardingIndexPage() {
 
   return (
     <div className="flex min-h-screen items-center justify-center">
-      <Loader2 className="size-8 animate-spin text-[#5B3FE6]" />
+      <Loader2 className="size-8 animate-spin text-brand-500" />
     </div>
   )
 }

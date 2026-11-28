@@ -75,12 +75,12 @@ function ForgotPasswordInner() {
         />
         <SubmitButton isSubmitting={submitting} idleLabel={t('auth.forgot.sendIdle')} busyLabel={t('auth.forgot.sendBusy')} />
 
-        <div className="flex gap-3 rounded-[14px] border border-[#ECECF2] bg-white/70 px-3.5 py-3 text-sm text-[#4B4B5C]">
-          <Users className="mt-0.5 size-4 shrink-0 text-[#6B6B7B]" aria-hidden="true" />
+        <div className="flex gap-3 rounded-[14px] border border-line bg-surface/70 px-3.5 py-3 text-sm text-ink-3">
+          <Users className="mt-0.5 size-4 shrink-0 text-subtle" aria-hidden="true" />
           <p>{t('auth.forgot.memberHint')}</p>
         </div>
 
-        <Link href={withEmail('/login', email)} className="flex min-h-11 items-center self-start text-sm font-semibold text-[#4B4B5C]">
+        <Link href={withEmail('/login', email)} className="flex min-h-11 items-center self-start text-sm font-semibold text-ink-3">
           {t('auth.forgot.backToLogin')}
         </Link>
       </form>

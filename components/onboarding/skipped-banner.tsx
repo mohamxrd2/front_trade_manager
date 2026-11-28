@@ -28,8 +28,8 @@ export function OnboardingSkippedBanner() {
   if (dismissed || data?.onboarding_status !== 'skipped') return null
 
   return (
-    <div className="flex items-center justify-between gap-3 rounded-[16px] bg-[#F4F1FF] px-4 py-3">
-      <p className="text-sm font-semibold text-[#3A20B8]">
+    <div className="flex items-center justify-between gap-3 rounded-[16px] bg-brand-50 px-4 py-3">
+      <p className="text-sm font-semibold text-brand-700">
         {t('onboarding.skippedBanner.message')}{' '}
         <Link href="/settings?tab=entreprise" className="underline">
           {t('onboarding.skippedBanner.cta')}
@@ -39,7 +39,7 @@ export function OnboardingSkippedBanner() {
         type="button"
         onClick={() => setDismissed(true)}
         aria-label={t('onboarding.skippedBanner.dismiss')}
-        className="flex size-8 shrink-0 items-center justify-center rounded-full text-[#3A20B8]"
+        className="flex size-8 shrink-0 items-center justify-center rounded-full text-brand-700"
       >
         <X className="size-4" />
       </button>

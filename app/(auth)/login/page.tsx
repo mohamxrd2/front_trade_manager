@@ -143,7 +143,7 @@ function LoginPageInner() {
       setMemberHint(true)
     }
   }
-  const forgotLinkClass = 'relative text-[13px] font-semibold text-[#4B2FD6] after:absolute after:-inset-x-2 after:-inset-y-3'
+  const forgotLinkClass = 'relative text-[13px] font-semibold text-brand-600 after:absolute after:-inset-x-2 after:-inset-y-3'
   const forgotPasswordDesktop = (
     <Link href={forgotHref} onClick={handleForgotClick} className={forgotLinkClass}>
       {t('auth.login.forgotPassword')}
@@ -156,7 +156,7 @@ function LoginPageInner() {
   )
   // Le message disparaît dès que le champ contient un e-mail (ou est vidé).
   const memberHintBox = memberHint && forgotTarget.kind === 'member' ? (
-    <p role="status" className="rounded-[14px] bg-[#F4F1FF] px-3.5 py-3 text-sm font-semibold text-[#3A20B8]">
+    <p role="status" className="rounded-[14px] bg-brand-50 px-3.5 py-3 text-sm font-semibold text-brand-700">
       {t('auth.forgot.memberHintShort')}
     </p>
   ) : null
@@ -164,7 +164,7 @@ function LoginPageInner() {
   return (
     <>
       {/* ============================= ORDINATEUR (≥ 768px / md) ============================= */}
-      <div className="hidden min-h-screen flex-wrap gap-5 bg-[#F3F3F7] p-5 md:flex">
+      <div className="hidden min-h-screen flex-wrap gap-5 bg-canvas p-5 md:flex">
         <div
           className="flex min-h-[560px] flex-[1_1_480px] flex-col justify-between gap-10 rounded-[32px] p-10 text-white"
           style={{
@@ -178,18 +178,18 @@ function LoginPageInner() {
             <h1 className="text-[clamp(32px,3.4vw,46px)] font-extrabold leading-[1.08] tracking-[-0.03em]">
               {t('auth.login.heroTitle')}
             </h1>
-            <p className="text-[17px] leading-[1.55] text-[#DCDCF7]">
+            <p className="text-[17px] leading-[1.55] text-navy-text-2">
               {t('auth.login.heroSubtitleDesktop')}
             </p>
           </div>
 
           <div className="flex flex-wrap gap-4" aria-hidden="true">
             <div className="flex-[1_1_180px] rounded-[20px] border border-white/18 bg-white/10 p-4">
-              <span className="block text-xs text-[#C8C8F0]">{t('auth.login.monthlyBalance')}</span>
+              <span className="block text-xs text-navy-text">{t('auth.login.monthlyBalance')}</span>
               <span className="block text-xl font-bold">1 245 000 F</span>
             </div>
             <div className="flex-[1_1_180px] rounded-[20px] border border-white/18 bg-white/10 p-4">
-              <span className="block text-xs text-[#C8C8F0]">{t('auth.login.paidInvoices')}</span>
+              <span className="block text-xs text-navy-text">{t('auth.login.paidInvoices')}</span>
               <span className="block text-xl font-bold">{t('auth.login.paidInvoicesCount')}</span>
             </div>
           </div>
@@ -198,8 +198,8 @@ function LoginPageInner() {
         <div className="flex flex-[1_1_440px] items-center justify-center px-5 py-10">
           <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex w-full max-w-[420px] flex-col gap-[18px]">
             <div className="flex flex-col gap-1">
-              <h2 className="text-[32px] font-extrabold tracking-[-0.02em] text-[#0E0E1A]">{t('auth.login.title')}</h2>
-              <p className="text-[15px] text-[#6B6B7B]">{t('auth.login.subtitle')}</p>
+              <h2 className="text-[32px] font-extrabold tracking-[-0.02em] text-ink">{t('auth.login.title')}</h2>
+              <p className="text-[15px] text-subtle">{t('auth.login.subtitle')}</p>
             </div>
 
             <AuthError>{authError}</AuthError>
@@ -238,16 +238,16 @@ function LoginPageInner() {
               )}
             />
 
-            <label className="flex min-h-11 items-center gap-2.5 text-sm text-[#0E0E1A]">
-              <input type="checkbox" className="size-5 accent-[#5B3FE6]" {...register('remember')} />
+            <label className="flex min-h-11 items-center gap-2.5 text-sm text-ink">
+              <input type="checkbox" className="size-5 accent-brand-500" {...register('remember')} />
               {t('auth.login.rememberMe')}
             </label>
 
             <SubmitButton isSubmitting={isSubmitting} idleLabel={t('auth.login.submitIdle')} busyLabel={t('auth.login.submitBusy')} />
 
-            <p className="text-center text-sm text-[#6B6B7B]">
+            <p className="text-center text-sm text-subtle">
               {t('auth.login.noAccount')}{' '}
-              <Link href="/signup" className="font-bold text-[#0E0E1A]">
+              <Link href="/signup" className="font-bold text-ink">
                 {t('auth.login.createAccount')}
               </Link>
             </p>
@@ -256,7 +256,7 @@ function LoginPageInner() {
       </div>
 
       {/* ============================= MOBILE (< 768px / md) ============================= */}
-      <div className="flex min-h-screen flex-col bg-[#F3F3F7] md:hidden">
+      <div className="flex min-h-screen flex-col bg-canvas md:hidden">
         <div
           className="flex flex-col gap-7 rounded-b-[32px] px-7 pb-10 text-white"
           style={{
@@ -269,7 +269,7 @@ function LoginPageInner() {
             <h1 className="text-[32px] font-bold leading-[1.1] tracking-[-0.02em]">
               {t('auth.login.heroTitle')}
             </h1>
-            <p className="text-[15px] text-[#C8C8F0]">{t('auth.login.heroSubtitleMobile')}</p>
+            <p className="text-[15px] text-navy-text">{t('auth.login.heroSubtitleMobile')}</p>
           </div>
         </div>
 
@@ -313,9 +313,9 @@ function LoginPageInner() {
 
           <div className="flex-1" />
 
-          <p className="text-center text-sm text-[#6B6B7B]">
+          <p className="text-center text-sm text-subtle">
             {t('auth.login.noAccount')}{' '}
-            <Link href="/signup" className="font-bold text-[#0E0E1A]">
+            <Link href="/signup" className="font-bold text-ink">
               {t('auth.login.createAccount')}
             </Link>
           </p>

@@ -134,7 +134,7 @@ function SignupPageInner() {
   }
 
   const emailTakenNotice = emailTakenEmail ? (
-    <p className="text-xs font-semibold text-[#A3213A]">
+    <p className="text-xs font-semibold text-danger-strong">
       {t('auth.signup.emailTakenNotice')}{' '}
       <Link href={`/login?email=${encodeURIComponent(emailTakenEmail)}`} className="underline">
         {t('auth.signup.signIn')}
@@ -144,7 +144,7 @@ function SignupPageInner() {
 
   const termsCheckbox = (idPrefix: string) => (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={`${idPrefix}-terms`} className="flex items-start gap-2.5 text-sm leading-[1.45] text-[#0E0E1A]">
+      <label htmlFor={`${idPrefix}-terms`} className="flex items-start gap-2.5 text-sm leading-[1.45] text-ink">
         <Controller
           control={control}
           name="terms"
@@ -152,7 +152,7 @@ function SignupPageInner() {
             <input
               id={`${idPrefix}-terms`}
               type="checkbox"
-              className="mt-0.5 size-5 shrink-0 accent-[#5B3FE6]"
+              className="mt-0.5 size-5 shrink-0 accent-brand-500"
               checked={value}
               onChange={(e) => onChange(e.target.checked)}
               {...field}
@@ -170,21 +170,21 @@ function SignupPageInner() {
           </Link>
         </span>
       </label>
-      {errors.terms ? <p className="text-xs font-semibold text-[#A3213A]">{errors.terms.message}</p> : null}
+      {errors.terms ? <p className="text-xs font-semibold text-danger-strong">{errors.terms.message}</p> : null}
     </div>
   )
 
   return (
     <>
       {/* ============================= ORDINATEUR (≥ 768px / md) ============================= */}
-      <div className="hidden min-h-screen flex-wrap gap-5 bg-[#F3F3F7] p-5 md:flex">
+      <div className="hidden min-h-screen flex-wrap gap-5 bg-canvas p-5 md:flex">
         <div className="flex flex-[1_1_440px] items-center justify-center px-5 py-10">
           <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex w-full max-w-[440px] flex-col gap-4">
-            <AuthLogo size={36} className="mb-2" textClassName="text-[#0E0E1A]" />
+            <AuthLogo size={36} className="mb-2" textClassName="text-ink" />
 
             <div className="flex flex-col gap-1">
-              <h1 className="text-[32px] font-extrabold text-[#0E0E1A] tracking-[-0.02em]">{t('auth.signup.title')}</h1>
-              <p className="text-[15px] text-[#6B6B7B]">{t('auth.signup.subtitle')}</p>
+              <h1 className="text-[32px] font-extrabold text-ink tracking-[-0.02em]">{t('auth.signup.title')}</h1>
+              <p className="text-[15px] text-subtle">{t('auth.signup.subtitle')}</p>
             </div>
 
             <AuthError>{authError}</AuthError>
@@ -243,9 +243,9 @@ function SignupPageInner() {
 
             <SubmitButton isSubmitting={isSubmitting} idleLabel={t('auth.signup.submitIdle')} busyLabel={t('auth.signup.submitBusy')} />
 
-            <p className="text-center text-sm text-[#6B6B7B]">
+            <p className="text-center text-sm text-subtle">
               {t('auth.signup.alreadyRegistered')}{' '}
-              <Link href="/login" className="font-bold text-[#0E0E1A]">
+              <Link href="/login" className="font-bold text-ink">
                 {t('auth.signup.signIn')}
               </Link>
             </p>
@@ -264,7 +264,7 @@ function SignupPageInner() {
       </div>
 
       {/* ============================= MOBILE (< 768px / md) — aucune maquette dédiée ============================= */}
-      <div className="flex min-h-screen flex-col bg-[#F3F3F7] md:hidden">
+      <div className="flex min-h-screen flex-col bg-canvas md:hidden">
         <div
           className="flex flex-col gap-6 rounded-b-[32px] px-6 pb-7 text-white"
           style={{
@@ -334,9 +334,9 @@ function SignupPageInner() {
           <Divider>{t('auth.signup.or')}</Divider>
           <SocialButtons />
 
-          <p className="text-center text-sm text-[#6B6B7B]">
+          <p className="text-center text-sm text-subtle">
             {t('auth.signup.alreadyRegistered')}{' '}
-            <Link href="/login" className="font-bold text-[#0E0E1A]">
+            <Link href="/login" className="font-bold text-ink">
               {t('auth.signup.signIn')}
             </Link>
           </p>

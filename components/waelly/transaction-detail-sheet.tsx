@@ -236,7 +236,7 @@ function TransactionDetailSheet({ transaction, onOpenChange, invoiceEntry, onReq
               type="button"
               onClick={() => onRequestDelete(transaction)}
               className="flex min-h-11 items-center justify-center rounded-full border text-sm font-bold"
-              style={{ color: '#A3213A', borderColor: '#F3C7CF' }}
+              style={{ color: 'var(--color-danger-strong)', borderColor: 'var(--color-danger-border)' }}
             >
               {t('wallet.detail.deleteOperation')}
             </button>

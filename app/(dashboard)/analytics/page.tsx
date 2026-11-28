@@ -110,7 +110,7 @@ function comparisonText(t: (key: string) => string, periodId: PeriodId): string 
 }
 
 const Y_STEPS = [100_000, 300_000, 600_000, 2_000_000, 3_000_000]
-const DONUT_COLORS = ['#2A1A9E', '#6A4CF0', '#A58CFF', '#DCD4FF']
+const DONUT_COLORS = ['var(--color-chart-1)', 'var(--color-chart-2)', 'var(--color-chart-3)', 'var(--color-chart-4)']
 
 function snapYMax(max: number): number {
   if (max <= 0) return Y_STEPS[0]
@@ -327,7 +327,7 @@ function buildTypeOptions(t: (key: string) => string) {
   ]
 }
 
-const KPI_COLOR = { positive: '#0B8A43', negative: '#D92D20' }
+const KPI_COLOR = { positive: 'var(--color-success)', negative: 'var(--color-danger)' }
 
 function kpiDeltaPct(change: number | undefined, goodWhenIncreasing: boolean, language: AppLanguage, suffix?: string) {
   if (change === undefined || Number.isNaN(change)) return undefined
@@ -957,7 +957,7 @@ export default function AnalyticsPage() {
               type="button"
               onClick={() => setShowAllTx((v) => !v)}
               className="self-center rounded-full border border-line-strong bg-surface px-5 py-2.5 text-sm font-bold"
-              style={{ color: '#3A20B8' }}
+              style={{ color: 'var(--color-brand-700)' }}
             >
               {showAllTx ? t('analytics.page.collapse') : t('analytics.page.viewTransactionsCount', { count: filteredTx.length })}
             </button>
@@ -1207,7 +1207,7 @@ export default function AnalyticsPage() {
               type="button"
               onClick={() => setShowAllTx((v) => !v)}
               className="mt-2.5 min-h-[46px] rounded-full border border-line-strong bg-surface text-sm font-bold"
-              style={{ color: '#3A20B8' }}
+              style={{ color: 'var(--color-brand-700)' }}
             >
               {showAllTx ? t('analytics.page.collapse') : t('analytics.page.viewTransactionsCount', { count: filteredTx.length })}
             </button>

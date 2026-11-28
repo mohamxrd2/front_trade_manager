@@ -181,7 +181,7 @@ export default function OnboardingPreferencesPage() {
   if (loadingExisting) {
     return (
       <div className="flex min-h-screen items-center justify-center">
-        <Loader2 className="size-8 animate-spin text-[#5B3FE6]" />
+        <Loader2 className="size-8 animate-spin text-brand-500" />
       </div>
     )
   }
@@ -193,23 +193,23 @@ export default function OnboardingPreferencesPage() {
         className="hidden min-h-screen flex-wrap items-start gap-5 p-5 md:flex"
         style={{
           background:
-            'radial-gradient(700px 480px at 0% 0%, rgba(106,76,240,.22), transparent 70%), radial-gradient(800px 560px at 100% 100%, rgba(58,58,240,.14), transparent 70%), #F1F2F7',
+            'radial-gradient(700px 480px at 0% 0%, var(--bg-desktop-halo-1), transparent 70%), radial-gradient(800px 560px at 100% 100%, var(--bg-desktop-halo-2), transparent 70%), var(--bg-desktop-base)',
         }}
       >
         <div className="mx-auto flex w-full max-w-[1240px] flex-wrap items-start gap-5">
           <StepsAside current={3} />
 
-          <main className="flex flex-[999_1_560px] flex-col gap-[26px] rounded-[28px] bg-white p-9 shadow-[0_4px_18px_rgba(17,17,80,0.05)]">
+          <main className="flex flex-[999_1_560px] flex-col gap-[26px] rounded-[28px] bg-surface p-9 shadow-card">
             <div className="flex flex-col gap-1.5">
-              <span className="text-[13px] font-bold text-[#4B2FD6]">{t('onboarding.preferences.stepLabel')}</span>
+              <span className="text-[13px] font-bold text-brand-600">{t('onboarding.preferences.stepLabel')}</span>
               <h1
                 ref={h1Ref}
                 tabIndex={-1}
-                className="text-[30px] font-extrabold tracking-[-0.02em] text-[#0E0E1A] outline-none"
+                className="text-[30px] font-extrabold tracking-[-0.02em] text-ink outline-none"
               >
                 {t('onboarding.preferences.title')}
               </h1>
-              <p className="text-[15px] text-[#6B6B7B]">{t('onboarding.preferences.subtitle')}</p>
+              <p className="text-[15px] text-subtle">{t('onboarding.preferences.subtitle')}</p>
             </div>
 
             <div
@@ -247,7 +247,7 @@ export default function OnboardingPreferencesPage() {
             </div>
 
             <div className="flex flex-col gap-2">
-              <span className="text-[13px] font-semibold text-[#0E0E1A]">{t('onboarding.preferences.lowStockLabel')}</span>
+              <span className="text-[13px] font-semibold text-ink">{t('onboarding.preferences.lowStockLabel')}</span>
               <Controller
                 control={control}
                 name="lowStockThreshold"
@@ -255,14 +255,14 @@ export default function OnboardingPreferencesPage() {
                   <StockThresholdStepper value={field.value} onChange={field.onChange} />
                 )}
               />
-              <p className="text-xs text-[#6B6B7B]">{t('onboarding.preferences.lowStockHint')}</p>
+              <p className="text-xs text-subtle">{t('onboarding.preferences.lowStockHint')}</p>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#F0F0F4] pt-[18px]">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-divider pt-[18px]">
               <button
                 type="button"
                 onClick={() => router.push('/onboarding/entreprise')}
-                className="flex h-[50px] items-center rounded-full border border-[#E2E2EA] px-5 text-[15px] font-bold text-[#0E0E1A]"
+                className="flex h-[50px] items-center rounded-full border border-line-strong px-5 text-[15px] font-bold text-ink"
               >
                 {t('onboarding.preferences.back')}
               </button>
@@ -270,7 +270,7 @@ export default function OnboardingPreferencesPage() {
                 <button
                   type="button"
                   onClick={() => setSkipDialogOpen(true)}
-                  className="flex h-[50px] items-center px-5 text-[15px] font-semibold text-[#4B4B5C]"
+                  className="flex h-[50px] items-center px-5 text-[15px] font-semibold text-ink-3"
                 >
                   {t('onboarding.preferences.skipForNow')}
                 </button>
@@ -278,7 +278,7 @@ export default function OnboardingPreferencesPage() {
                   isSubmitting={isSubmitting}
                   idleLabel={t('onboarding.preferences.finish')}
                   busyLabel={t('onboarding.preferences.saving')}
-                  className="h-[50px] w-auto px-[26px] shadow-[0_10px_24px_rgba(75,47,214,0.3)]"
+                  className="h-[50px] w-auto px-[26px] shadow-[0_10px_24px_rgba(75,47,214,0.3)] dark:shadow-button"
                 />
               </div>
             </div>
@@ -287,17 +287,17 @@ export default function OnboardingPreferencesPage() {
       </div>
 
       {/* ============================= MOBILE (< 768px / md) ============================= */}
-      <div className="flex min-h-[100dvh] flex-col bg-[#F3F3F7] md:hidden">
+      <div className="flex min-h-[100dvh] flex-col bg-canvas md:hidden">
         <div
           className="flex flex-col gap-[22px] px-6 pb-5"
           style={{ paddingTop: 'calc(56px + env(safe-area-inset-top))' }}
         >
           <div className="flex items-center justify-between">
-            <span className="text-[13px] font-semibold text-[#6B6B7B]">{t('onboarding.preferences.stepLabel')}</span>
+            <span className="text-[13px] font-semibold text-subtle">{t('onboarding.preferences.stepLabel')}</span>
             <button
               type="button"
               onClick={() => setSkipDialogOpen(true)}
-              className="py-3 text-sm font-semibold text-[#5B3FE6]"
+              className="py-3 text-sm font-semibold text-brand-500"
             >
               {t('onboarding.company.skip')}
             </button>
@@ -306,8 +306,8 @@ export default function OnboardingPreferencesPage() {
           <StepsBar current={3} />
 
           <div className="flex flex-col gap-1">
-            <h1 className="text-[28px] font-bold leading-[1.1] text-[#0E0E1A] tracking-[-0.02em]">{t('onboarding.preferences.title')}</h1>
-            <p className="text-[15px] text-[#6B6B7B]">{t('onboarding.preferences.subtitle')}</p>
+            <h1 className="text-[28px] font-bold leading-[1.1] text-ink tracking-[-0.02em]">{t('onboarding.preferences.title')}</h1>
+            <p className="text-[15px] text-subtle">{t('onboarding.preferences.subtitle')}</p>
           </div>
 
           <Controller
@@ -339,26 +339,26 @@ export default function OnboardingPreferencesPage() {
             )}
           />
           <div className="flex flex-col gap-2">
-            <span className="text-[13px] font-semibold text-[#0E0E1A]">{t('onboarding.preferences.lowStockLabel')}</span>
+            <span className="text-[13px] font-semibold text-ink">{t('onboarding.preferences.lowStockLabel')}</span>
             <Controller
               control={control}
               name="lowStockThreshold"
               render={({ field }) => <StockThresholdStepper value={field.value} onChange={field.onChange} />}
             />
-            <p className="text-xs text-[#6B6B7B]">{t('onboarding.preferences.lowStockHint')}</p>
+            <p className="text-xs text-subtle">{t('onboarding.preferences.lowStockHint')}</p>
           </div>
 
           <button
             type="button"
             onClick={() => router.push('/onboarding/entreprise')}
-            className="flex h-[50px] items-center justify-center rounded-full border border-[#E2E2EA] px-5 text-[15px] font-bold text-[#0E0E1A]"
+            className="flex h-[50px] items-center justify-center rounded-full border border-line-strong px-5 text-[15px] font-bold text-ink"
           >
             {t('onboarding.preferences.back')}
           </button>
         </div>
 
         <div
-          className="sticky bottom-0 border-t border-[#ECECF2] bg-[#F3F3F7] px-6 pt-3.5"
+          className="sticky bottom-0 border-t border-line bg-canvas px-6 pt-3.5"
           style={{ paddingBottom: 'calc(32px + env(safe-area-inset-bottom))' }}
         >
           <SubmitButton isSubmitting={isSubmitting} idleLabel={t('onboarding.preferences.finish')} busyLabel={t('onboarding.preferences.saving')} />

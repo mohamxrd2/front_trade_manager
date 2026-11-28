@@ -94,11 +94,15 @@
   --radius-nav: 36px;
 
   /* Ombres */
-  --shadow-card: 0 4px 18px rgba(17,17,80,0.05);
-  --shadow-hero: 0 18px 40px rgba(16,16,120,0.28);
-  --shadow-button: 0 8px 20px rgba(75,47,214,0.35);
-  --shadow-float: 0 14px 34px rgba(17,17,80,0.18), 0 2px 6px rgba(17,17,80,0.08);
-  --shadow-seg: 0 2px 6px rgba(17,17,80,0.1);
+  /* Ombres : valeurs dans :root et .dark (--waelly-shadow-*). Tailwind v4
+     recopie la valeur d'une ombre dans l'utilitaire (.shadow-card {…}) au
+     lieu de référencer la variable : une valeur littérale ici rendait
+     l'override .dark sans effet. Via var(), l'utilitaire suit le thème. */
+  --shadow-card: var(--waelly-shadow-card);
+  --shadow-hero: var(--waelly-shadow-hero);
+  --shadow-button: var(--waelly-shadow-button);
+  --shadow-float: var(--waelly-shadow-float);
+  --shadow-seg: var(--waelly-shadow-seg);
 
   /* Dégradés (bg-hero, bg-button, bg-orb, bg-violet) */
   --background-image-hero: radial-gradient(120% 90% at 100% 100%, #3A3AF0 0%, #1717A0 35%, #0A0A4A 70%, #06062A 100%);
@@ -211,6 +215,22 @@
   --bg-desktop-halo-2: rgba(58, 58, 240, 0.14);
   --bg-desktop-halo-3: rgba(165, 140, 255, 0.16);
   --bg-desktop-base: #f1f2f7;
+
+  --waelly-shadow-card: 0 4px 18px rgba(17,17,80,0.05);
+  --waelly-shadow-hero: 0 18px 40px rgba(16,16,120,0.28);
+  --waelly-shadow-button: 0 8px 20px rgba(75,47,214,0.35);
+  --waelly-shadow-float: 0 14px 34px rgba(17,17,80,0.18), 0 2px 6px rgba(17,17,80,0.08);
+  --waelly-shadow-seg: 0 2px 6px rgba(17,17,80,0.1);
+
+  /* Pages d'authentification / onboarding (ordinateur) : halos du fond et
+     carte en verre (/verify, mot de passe oublié). */
+  --auth-halo-1: rgba(106, 76, 240, 0.28);
+  --auth-halo-2: rgba(58, 58, 240, 0.22);
+  --glass-card-border: rgba(255, 255, 255, 0.9);
+  --glass-card-shadow: rgba(17, 17, 80, 0.14);
+
+  /* Interrupteur désactivé (Paramètres, Notifications). */
+  --toggle-off: #C9C9D6;
 }
 
 /* Thème sombre — couvre à la fois les variables shadcn/Radix (ci-dessus)
@@ -307,11 +327,11 @@
 
   /* Ombres : plus de noir, moins de teinte indigo (qui ne se voit plus sur
      fond déjà sombre) */
-  --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.4);
-  --shadow-hero: 0 18px 40px rgba(0, 0, 0, 0.55);
-  --shadow-button: 0 8px 24px rgba(140, 116, 255, 0.45);
-  --shadow-float: 0 14px 34px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.3);
-  --shadow-seg: 0 2px 6px rgba(0, 0, 0, 0.35);
+  --waelly-shadow-card: 0 4px 18px rgba(0, 0, 0, 0.4);
+  --waelly-shadow-hero: 0 18px 40px rgba(0, 0, 0, 0.55);
+  --waelly-shadow-button: 0 8px 24px rgba(140, 116, 255, 0.45);
+  --waelly-shadow-float: 0 14px 34px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.3);
+  --waelly-shadow-seg: 0 2px 6px rgba(0, 0, 0, 0.35);
 
   /* Verre : le blanc translucide du mode clair ressortirait comme un flash
      sur fond #0B0B16 — variantes sombres des mêmes variables. */
@@ -338,4 +358,11 @@
   --bg-desktop-halo-2: rgba(58, 58, 240, 0.16);
   --bg-desktop-halo-3: rgba(165, 140, 255, 0.12);
   --bg-desktop-base: #0b0b16;
+
+  --auth-halo-1: rgba(140, 116, 255, 0.18);
+  --auth-halo-2: rgba(58, 58, 240, 0.16);
+  --glass-card-border: rgba(255, 255, 255, 0.1);
+  --glass-card-shadow: rgba(0, 0, 0, 0.5);
+
+  --toggle-off: #34345A;
 }

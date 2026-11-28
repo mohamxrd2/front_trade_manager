@@ -64,12 +64,12 @@ function ChartTooltip({ active, payload, primaryLabel, secondaryLabel, secondary
   return (
     <div className="flex flex-col gap-1 rounded-2xl border border-line-strong bg-surface px-3 py-2 text-xs font-bold text-ink shadow-card">
       <span className="flex items-center gap-1.5">
-        <span className="size-2 rounded-full" style={{ background: "#5B3FE6" }} />
+        <span className="size-2 rounded-full" style={{ background: "var(--color-brand-500)" }} />
         {secondaryLabel ? `${primaryLabel} : ` : ""}{formatBubbleValue(point.value, language, hidden)}
       </span>
       {secondaryLabel && point.value2 !== undefined ? (
         <span className="flex items-center gap-1.5">
-          <span className="size-2 rounded-full" style={{ background: secondaryColor ?? "#D92D20" }} />
+          <span className="size-2 rounded-full" style={{ background: secondaryColor ?? "var(--color-danger)" }} />
           {secondaryLabel} : {formatBubbleValue(point.value2, language, hidden)}
         </span>
       ) : null}
@@ -120,7 +120,7 @@ function LastPointMarker(
         width={pillWidth}
         height={pillHeight}
         rx={pillHeight / 2}
-        fill="#0E0E1A"
+        fill="var(--color-active)"
       />
       <text
         x={pillX + pillWidth / 2}
@@ -132,7 +132,7 @@ function LastPointMarker(
       >
         {label}
       </text>
-      <circle cx={cx} cy={cy} r={6} fill="#FFFFFF" stroke="#5B3FE6" strokeWidth={3} />
+      <circle cx={cx} cy={cy} r={6} fill="var(--color-surface)" stroke="var(--color-brand-500)" strokeWidth={3} />
     </g>
   )
 }
@@ -143,7 +143,7 @@ function SecondaryLastPointMarker(
 ) {
   const { cx, cy, index, dataLength, color } = props
   if (index !== dataLength - 1 || cx == null || cy == null) return null
-  return <circle cx={cx} cy={cy} r={5} fill="#FFFFFF" stroke={color} strokeWidth={3} />
+  return <circle cx={cx} cy={cy} r={5} fill="var(--color-surface)" stroke={color} strokeWidth={3} />
 }
 
 function AreaTrendChart({
@@ -165,7 +165,7 @@ function AreaTrendChart({
   const resolvedPrimaryLabel = primaryLabel ?? t("chart.defaultPrimaryLabel")
   const resolvedSecondaryLabel = secondarySeries?.label ?? (secondarySeries ? t("chart.defaultSecondaryLabel") : undefined)
   const gradientId = React.useId().replace(/:/g, "")
-  const secondaryColor = secondarySeries?.color ?? "#D92D20"
+  const secondaryColor = secondarySeries?.color ?? "var(--color-danger)"
   const mergedData: MergedPoint[] = data.map((p, i) => ({
     ...p,
     value2: secondarySeries?.data[i]?.value,
@@ -181,9 +181,9 @@ function AreaTrendChart({
       )}
 
       {secondarySeries ? (
-        <div className="flex gap-4 text-xs" style={{ color: "#4B4B5C" }}>
+        <div className="flex gap-4 text-xs" style={{ color: "var(--color-ink-3)" }}>
           <span className="flex items-center gap-1.5">
-            <span className="h-2 w-3 rounded" style={{ background: "#5B3FE6" }} />
+            <span className="h-2 w-3 rounded" style={{ background: "var(--color-brand-500)" }} />
             {resolvedPrimaryLabel}
           </span>
           <span className="flex items-center gap-1.5">
@@ -215,7 +215,7 @@ function AreaTrendChart({
             <CartesianGrid
               horizontal
               vertical={false}
-              stroke="#ECECF2"
+              stroke="var(--color-line)"
               strokeDasharray="3 4"
             />
             <XAxis
@@ -232,7 +232,7 @@ function AreaTrendChart({
                     textAnchor="middle"
                     fontSize={11}
                     fontWeight={isLast ? 700 : 400}
-                    fill={isLast ? "#0E0E1A" : "#6B6B7B"}
+                    fill={isLast ? "var(--color-ink)" : "var(--color-subtle)"}
                   >
                     {payload.value}
                   </text>
@@ -242,7 +242,7 @@ function AreaTrendChart({
             <YAxis
               axisLine={false}
               tickLine={false}
-              tick={{ fontSize: 10, fill: "#6B6B7B" }}
+              tick={{ fontSize: 10, fill: "var(--color-subtle)" }}
               tickFormatter={(value: number) => formatAbbreviated(value, language, hidden)}
               width={36}
               domain={yMax ? [0, yMax] : undefined}
@@ -259,7 +259,7 @@ function AreaTrendChart({
                     hidden={hidden}
                   />
                 }
-                cursor={{ stroke: "#ECECF2" }}
+                cursor={{ stroke: "var(--color-line)" }}
               />
             ) : null}
             {secondarySeries ? (
@@ -278,20 +278,20 @@ function AreaTrendChart({
                     color={secondaryColor}
                   />
                 )}
-                activeDot={showTooltip ? { r: 4, fill: secondaryColor, stroke: "#FFFFFF", strokeWidth: 2 } : false}
+                activeDot={showTooltip ? { r: 4, fill: secondaryColor, stroke: "var(--color-surface)", strokeWidth: 2 } : false}
               />
             ) : null}
             <Area
               type="monotone"
               dataKey="value"
-              stroke="#5B3FE6"
+              stroke="var(--color-brand-500)"
               strokeWidth={3}
               fill={`url(#${gradientId})`}
               isAnimationActive={false}
               dot={({ key, ...dotProps }) => (
                 <LastPointMarker key={key ?? dotProps.index} {...dotProps} dataLength={mergedData.length} language={language} hidden={hidden} />
               )}
-              activeDot={showTooltip ? { r: 5, fill: "#5B3FE6", stroke: "#FFFFFF", strokeWidth: 2 } : false}
+              activeDot={showTooltip ? { r: 5, fill: "var(--color-brand-500)", stroke: "var(--color-surface)", strokeWidth: 2 } : false}
             />
           </AreaChart>
         </ResponsiveContainer>

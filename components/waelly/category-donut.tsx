@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils"
  * Anneau des catégories — design/DESIGN.md § 9 et maquette Web-Tableau.dc.html.
  * PieChart, innerRadius ≈ 70 %, total au centre, légende en dessous.
  */
-const DEFAULT_COLORS = ["#2A1A9E", "#6A4CF0", "#A58CFF", "#DCD4FF"]
+const DEFAULT_COLORS = ["var(--color-chart-1)", "var(--color-chart-2)", "var(--color-chart-3)", "var(--color-chart-4)"]
 
 interface CategoryDonutSlice {
   label: string

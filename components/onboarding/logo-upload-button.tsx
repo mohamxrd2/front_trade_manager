@@ -57,9 +57,9 @@ export function LogoUploadButton({ previewUrl, onSelect, error, onRetry, classNa
       <button
         type="button"
         onClick={() => inputRef.current?.click()}
-        className="flex w-full items-center gap-3.5 rounded-[18px] border border-dashed border-[#B9B9C8] bg-[#F6F5FB] p-3.5 text-left md:w-auto md:self-start md:rounded-[22px] md:py-3.5 md:pr-5 md:pl-3.5"
+        className="flex w-full items-center gap-3.5 rounded-[18px] border border-dashed border-[#B9B9C8] dark:border-line-strong bg-surface-soft p-3.5 text-left md:w-auto md:self-start md:rounded-[22px] md:py-3.5 md:pr-5 md:pl-3.5"
       >
-        <span className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-[#EEEAFE] text-[#4B2FD6] md:size-16 md:rounded-[18px]">
+        <span className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-brand-100 text-brand-600 md:size-16 md:rounded-[18px]">
           {previewUrl ? (
             // eslint-disable-next-line @next/next/no-img-element -- aperçu local (object URL), pas une image distante
             <img src={previewUrl} alt="" className="size-full object-cover" />
@@ -68,10 +68,10 @@ export function LogoUploadButton({ previewUrl, onSelect, error, onRetry, classNa
           )}
         </span>
         <span className="flex flex-col gap-0.5">
-          <span className="text-[15px] font-bold text-[#0E0E1A]">
+          <span className="text-[15px] font-bold text-ink">
             {previewUrl ? t('onboarding.logoUpload.change') : t('onboarding.logoUpload.add')}
           </span>
-          <span className="text-[13px] text-[#6B6B7B]">{t('onboarding.logoUpload.hint')}</span>
+          <span className="text-[13px] text-subtle">{t('onboarding.logoUpload.hint')}</span>
         </span>
       </button>
       <input
@@ -82,13 +82,13 @@ export function LogoUploadButton({ previewUrl, onSelect, error, onRetry, classNa
         onChange={handleChange}
       />
       {shownError ? (
-        <div role="alert" className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#A3213A]">
+        <div role="alert" className="flex flex-wrap items-center gap-2 text-xs font-semibold text-danger-strong">
           <span>{shownError}</span>
           {onRetry ? (
             <button
               type="button"
               onClick={onRetry}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#E2E2EA] bg-white px-3.5 text-[13px] text-[#0E0E1A]"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line-strong bg-surface px-3.5 text-[13px] text-ink"
             >
               <RotateCcw className="size-3.5" aria-hidden="true" />
               {t('media.retry')}

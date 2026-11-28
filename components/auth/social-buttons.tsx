@@ -42,7 +42,7 @@ export function SocialButtons({ className, onBeforeNavigate }: SocialButtonsProp
         aria-disabled={loading !== null}
         aria-label={t('common.continueWithGoogle')}
         className={cn(
-          'flex h-[52px] items-center justify-center gap-2 rounded-full border border-[#E2E2EA] bg-white text-[15px] font-semibold text-[#0E0E1A] transition-opacity',
+          'flex h-[52px] items-center justify-center gap-2 rounded-full border border-line-strong bg-surface text-[15px] font-semibold text-ink transition-opacity',
           loading !== null && loading !== 'google' && 'pointer-events-none opacity-50'
         )}
       >
@@ -61,7 +61,7 @@ export function SocialButtons({ className, onBeforeNavigate }: SocialButtonsProp
         aria-disabled={loading !== null}
         aria-label={t('common.continueWithFacebook')}
         className={cn(
-          'flex h-[52px] items-center justify-center gap-2 rounded-full border border-[#E2E2EA] bg-white text-[15px] font-semibold text-[#0E0E1A] transition-opacity',
+          'flex h-[52px] items-center justify-center gap-2 rounded-full border border-line-strong bg-surface text-[15px] font-semibold text-ink transition-opacity',
           loading !== null && loading !== 'facebook' && 'pointer-events-none opacity-50'
         )}
       >

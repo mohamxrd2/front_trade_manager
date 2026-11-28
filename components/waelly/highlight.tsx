@@ -24,7 +24,7 @@ function Highlight({ text, query, className }: HighlightProps) {
     <span className={className}>
       {segments.map((segment, i) =>
         segment.matched ? (
-          <mark key={i} className="rounded bg-[#EEEAFE] text-inherit">
+          <mark key={i} className="rounded bg-brand-100 text-inherit">
             {segment.text}
           </mark>
         ) : (

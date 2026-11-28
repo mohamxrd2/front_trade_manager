@@ -534,7 +534,7 @@ function ReceiptSettingsFields({
                         height: 30,
                         borderRadius: 15,
                         justifyContent: on ? 'flex-end' : 'flex-start',
-                        background: on ? '#5B3FE6' : '#C9C9D6',
+                        background: on ? 'var(--color-brand-500)' : 'var(--toggle-off)',
                       }}
                     >
                       <span className="rounded-full bg-white" style={{ width: 24, height: 24, boxShadow: '0 1px 2px rgba(0,0,0,0.2)' }} />
@@ -644,7 +644,7 @@ function DeviceAutoPrintToggle({ idPrefix, t }: { idPrefix: string; t: ReturnTyp
           setDevicePreference(!on)
         }}
         className="flex shrink-0 p-[3px] disabled:cursor-not-allowed disabled:opacity-50"
-        style={{ width: 50, height: 30, borderRadius: 15, justifyContent: on ? 'flex-end' : 'flex-start', background: on ? '#5B3FE6' : '#C9C9D6' }}
+        style={{ width: 50, height: 30, borderRadius: 15, justifyContent: on ? 'flex-end' : 'flex-start', background: on ? 'var(--color-brand-500)' : 'var(--toggle-off)' }}
       >
         <span className="rounded-full bg-white" style={{ width: 24, height: 24, boxShadow: '0 1px 2px rgba(0,0,0,0.2)' }} />
       </button>
@@ -815,7 +815,7 @@ function BluetoothPrinterSection({
           height: 30,
           borderRadius: 15,
           justifyContent: value ? 'flex-end' : 'flex-start',
-          background: value ? '#5B3FE6' : '#C9C9D6',
+          background: value ? 'var(--color-brand-500)' : 'var(--toggle-off)',
         }}
       >
         <span className="rounded-full bg-white" style={{ width: 24, height: 24, boxShadow: '0 1px 2px rgba(0,0,0,0.2)' }} />
@@ -1597,14 +1597,15 @@ export default function SettingsPage() {
             className="size-14 shrink-0 rounded-full bg-brand-500 text-lg font-bold text-white"
             fallback={avatarInitials}
           />
-          <span className="flex flex-1 flex-col gap-0.5">
-            <span className="text-base font-bold text-ink">{sourceFullName || user?.username}</span>
-            <span className="text-[13px] text-subtle">{user?.email ?? user?.username}</span>
+          {/* min-w-0 + truncate : un e-mail long est coupé avec « … » au lieu de pousser le bouton hors de l'écran. */}
+          <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+            <span className="truncate text-base font-bold text-ink">{sourceFullName || user?.username}</span>
+            <span className="truncate text-[13px] text-subtle" title={user?.email ?? user?.username}>{user?.email ?? user?.username}</span>
           </span>
           <button
             type="button"
             onClick={() => setMobileEditProfileOpen(true)}
-            className="flex min-h-10 items-center rounded-[10px] border border-line-strong px-3 text-[13px] font-semibold text-ink"
+            className="flex min-h-10 shrink-0 items-center rounded-[10px] border border-line-strong px-3 text-[13px] font-semibold text-ink"
           >
             {t('settings.mobile.edit')}
           </button>
@@ -1791,7 +1792,7 @@ export default function SettingsPage() {
                   height: 32,
                   borderRadius: 16,
                   justifyContent: mountedTheme && resolvedTheme === 'dark' ? 'flex-end' : 'flex-start',
-                  background: mountedTheme && resolvedTheme === 'dark' ? '#5B3FE6' : '#C9C9D6',
+                  background: mountedTheme && resolvedTheme === 'dark' ? 'var(--color-brand-500)' : 'var(--toggle-off)',
                 }}
               >
                 <span

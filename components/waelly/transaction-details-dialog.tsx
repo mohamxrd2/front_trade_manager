@@ -234,7 +234,7 @@ function TransactionDetailsDialog({ transaction, onOpenChange, invoiceNumber, in
                   type="button"
                   onClick={() => onRequestDelete(transaction)}
                   className="flex min-h-11 flex-1 items-center justify-center rounded-full border text-sm font-bold"
-                  style={{ color: '#A3213A', borderColor: '#F3C7CF' }}
+                  style={{ color: 'var(--color-danger-strong)', borderColor: 'var(--color-danger-border)' }}
                 >
                   {t('common.delete')}
                 </button>

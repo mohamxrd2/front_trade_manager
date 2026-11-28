@@ -131,25 +131,25 @@ function ResetVerifyInner() {
             error={!!codeError}
             disabled={verifying}
             legend={t('auth.forgot.codeLegend')}
-            legendClassName="mb-2.5 block text-[13px] font-semibold text-[#0E0E1A]"
+            legendClassName="mb-2.5 block text-[13px] font-semibold text-ink"
             containerClassName="gap-2"
             boxClassName="h-[58px] w-[46px] rounded-[14px] text-2xl md:h-16 md:w-16 md:rounded-[18px] md:text-[26px]"
           />
-          <p role="alert" aria-live="assertive" className="mt-2 min-h-5 text-sm font-semibold text-[#A3213A]">
+          <p role="alert" aria-live="assertive" className="mt-2 min-h-5 text-sm font-semibold text-danger-strong">
             {codeError}
           </p>
         </div>
 
-        <p className="text-sm text-[#6B6B7B]" aria-live="polite">
+        <p className="text-sm text-subtle" aria-live="polite">
           {t('auth.verify.notReceived')}{' '}
           {secondsLeft > 0 ? (
-            <span className="text-[#8A8A9A]">{t('auth.verify.resendIn', { time: formatCountdown(secondsLeft) })}</span>
+            <span className="text-[#8A8A9A] dark:text-subtle">{t('auth.verify.resendIn', { time: formatCountdown(secondsLeft) })}</span>
           ) : (
             <button
               type="button"
               onClick={handleResend}
               disabled={resending}
-              className="relative font-semibold text-[#5B3FE6] after:absolute after:-inset-3 disabled:opacity-60"
+              className="relative font-semibold text-brand-500 after:absolute after:-inset-3 disabled:opacity-60"
             >
               {t('auth.verify.resend')}
             </button>
@@ -159,7 +159,7 @@ function ResetVerifyInner() {
         <div className="flex-1 md:hidden" />
         <SubmitButton isSubmitting={verifying} idleLabel={t('auth.forgot.verifyIdle')} busyLabel={t('auth.forgot.verifyBusy')} />
 
-        <Link href={withEmail(FORGOT_PATH, email)} className="flex min-h-11 items-center self-start text-sm font-semibold text-[#4B4B5C]">
+        <Link href={withEmail(FORGOT_PATH, email)} className="flex min-h-11 items-center self-start text-sm font-semibold text-ink-3">
           {t('auth.forgot.changeEmail')}
         </Link>
       </form>
