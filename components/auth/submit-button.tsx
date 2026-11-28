@@ -23,7 +23,10 @@ export function SubmitButton({ isSubmitting, idleLabel, busyLabel, className, di
       disabled={isSubmitting || disabled}
       aria-busy={isSubmitting}
       className={cn(
-        'flex h-[54px] items-center justify-center gap-2 rounded-full text-[16px] font-bold text-white transition-[filter] disabled:cursor-not-allowed disabled:opacity-80',
+        // w-full : un <button> en display:flex dans un bloc prend la largeur de
+        // son texte (bouton « Continuer » de l'onboarding mobile, collé à
+        // gauche). Les boutons ordinateur de l'onboarding passent w-auto.
+        'flex h-[54px] w-full items-center justify-center gap-2 rounded-full text-[16px] font-bold text-white transition-[filter] disabled:cursor-not-allowed disabled:opacity-80',
         'bg-[radial-gradient(100%_140%_at_20%_0%,#8C74FF_0%,#5B3FE6_50%,#3420B8_100%)]',
         'shadow-[0_8px_20px_rgba(75,47,214,0.3)] md:shadow-[0_10px_24px_rgba(75,47,214,0.32)]',
         'enabled:hover:brightness-105',
