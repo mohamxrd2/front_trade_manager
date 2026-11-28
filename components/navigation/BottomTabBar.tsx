@@ -106,7 +106,7 @@ function BottomTabBarInner() {
         y: scrollShrink.y,
         bottom: 'calc(22px + env(safe-area-inset-bottom))',
       }}
-      className="glass fixed inset-x-3.5 z-40 flex h-[72px] gap-0.5 rounded-nav p-1.5 md:hidden"
+      className="glass fixed inset-x-3.5 z-40 flex h-[72px] gap-0.5 rounded-nav p-1.5 lg:hidden"
     >
       <m.div
         aria-hidden="true"

@@ -72,7 +72,10 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
     <OnboardingGuard>
       <div className="bg-canvas min-h-screen lg:bg-desktop">
         <div className="mx-auto flex max-w-[1480px] flex-wrap items-start gap-5 p-5">
-          <div className="sticky top-5 hidden max-h-[calc(100vh-40px)] lg:block lg:flex-[1_1_240px]">
+          {/* Hauteur de la fenêtre moins les marges (p-5 en haut et en bas) : 100dvh,
+              repli 100vh. Hauteur définie (pas seulement max-h) pour que le menu
+              puisse s'y limiter et faire défiler ses liens — voir GlassSidebar. */}
+          <div className="sticky top-5 hidden h-[calc(100vh-2.5rem)] supports-[height:100dvh]:h-[calc(100dvh-2.5rem)] lg:block lg:flex-[1_1_240px]">
             <GlassSidebar
               user={{
                 initials,
@@ -88,7 +91,7 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
               onLogout={logout}
             />
           </div>
-          <main className="min-w-0 flex-[999_1_560px] pb-nav-safe md:pb-6" aria-busy={isBusy}>
+          <main className="min-w-0 flex-[999_1_560px] pb-nav-safe lg:pb-6" aria-busy={isBusy}>
             <AmountVisibilityProvider>
               <TabPageTransition>
                 {routeRule ? (

@@ -151,6 +151,21 @@
   box-shadow: inset 0 1px 1px var(--glass-shine), 0 6px 18px var(--glass-active-glow-shadow);
 }
 
+/* Barre de défilement fine et discrète, couleur du thème (clair et sombre).
+   scrollbar-gutter réserve sa place : sous Windows (barres classiques, qui
+   prennent de la largeur) le contenu ne saute pas quand elle apparaît. */
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-ink) 18%, transparent) transparent;
+  scrollbar-gutter: stable;
+  &::-webkit-scrollbar { width: 6px; height: 6px; }
+  &::-webkit-scrollbar-track { background: transparent; }
+  &::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--color-ink) 18%, transparent);
+    border-radius: 9999px;
+  }
+}
+
 /* Fond ordinateur avec halos */
 @utility bg-desktop {
   background:

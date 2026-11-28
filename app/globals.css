@@ -4,6 +4,12 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Hauteur de fenêtre faible (PC Windows à 125-150 %, fenêtre réduite) :
+   menu latéral compact sous ~760 px, et sous ~600 px le bloc du bas défile
+   avec les liens (components/waelly/glass-sidebar.tsx). */
+@custom-variant short (@media (max-height: 760px));
+@custom-variant very-short (@media (max-height: 600px));
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
