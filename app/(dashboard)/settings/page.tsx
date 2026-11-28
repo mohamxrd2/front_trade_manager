@@ -1597,14 +1597,15 @@ export default function SettingsPage() {
             className="size-14 shrink-0 rounded-full bg-brand-500 text-lg font-bold text-white"
             fallback={avatarInitials}
           />
-          <span className="flex flex-1 flex-col gap-0.5">
-            <span className="text-base font-bold text-ink">{sourceFullName || user?.username}</span>
-            <span className="text-[13px] text-subtle">{user?.email ?? user?.username}</span>
+          {/* min-w-0 + truncate : un e-mail long est coupé avec « … » au lieu de pousser le bouton hors de l'écran. */}
+          <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+            <span className="truncate text-base font-bold text-ink">{sourceFullName || user?.username}</span>
+            <span className="truncate text-[13px] text-subtle" title={user?.email ?? user?.username}>{user?.email ?? user?.username}</span>
           </span>
           <button
             type="button"
             onClick={() => setMobileEditProfileOpen(true)}
-            className="flex min-h-10 items-center rounded-[10px] border border-line-strong px-3 text-[13px] font-semibold text-ink"
+            className="flex min-h-10 shrink-0 items-center rounded-[10px] border border-line-strong px-3 text-[13px] font-semibold text-ink"
           >
             {t('settings.mobile.edit')}
           </button>
