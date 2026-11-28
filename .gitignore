@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Playwright (e2e) : session du compte de test et rapports
+/e2e/.auth/
+/test-results/
+/playwright-report/

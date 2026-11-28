@@ -20,6 +20,7 @@ import {
 import type { LucideIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { revealInContainer } from "@/lib/scroll-into-container"
 import { useTranslation } from "@/lib/i18n/hooks/useTranslation"
 import { usePermissions } from "@/hooks/usePermissions"
 import { roleLabelKey } from "@/lib/permissions/role-labels"
@@ -125,7 +126,7 @@ function NavLink({
       href={item.href}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "flex min-h-11 flex-1 basis-[200px] items-center gap-3 rounded-2xl px-3 text-sm",
+        "flex min-h-11 flex-1 basis-[200px] items-center gap-3 rounded-2xl px-3 text-sm short:min-h-9",
         active ? "glass-active" : "font-semibold text-ink-2"
       )}
     >
@@ -161,6 +162,19 @@ function GlassSidebar({
   const homeHref = homeRouteForUser({ is_owner: isOwner, role, permissions })
   const isActive = (href: string) => pathname === href || pathname?.startsWith(`${href}/`)
   const [logoutDialogOpen, setLogoutDialogOpen] = React.useState(false)
+  const asideRef = React.useRef<HTMLElement>(null)
+  const navRef = React.useRef<HTMLElement>(null)
+
+  // Lien actif toujours visible : si la liste défile (petite hauteur) et
+  // qu'il est en dessous, on la fait défiler jusqu'à lui — la liste seule,
+  // ou tout le menu sous ~600 px (very-short), jamais la page.
+  React.useEffect(() => {
+    const nav = navRef.current
+    const aside = asideRef.current
+    const active = nav?.querySelector<HTMLElement>('[aria-current="page"]')
+    if (!nav || !aside || !active) return
+    revealInContainer(active, nav.scrollHeight > nav.clientHeight ? nav : aside)
+  }, [pathname])
 
   const canSell = can("sales.create")
 
@@ -177,19 +191,26 @@ function GlassSidebar({
   )
 
   return (
+    // Colonne : logo et « Nouvelle vente » en haut, bloc profil en bas, fixes ;
+    // seule la liste des liens défile quand la hauteur manque (max-h-full :
+    // le menu garde la hauteur de son contenu quand il y a la place). Sous
+    // ~600 px (very-short), c'est tout le menu qui défile, bloc du bas compris,
+    // pour ne jamais réduire la liste à rien. Sous ~760 px (short) : compact.
     <aside
+      ref={asideRef}
       aria-label={t('nav.menu')}
       data-slot="waelly-glass-sidebar"
       className={cn(
-        "glass-panel hidden h-full w-full flex-col gap-4.5 overflow-y-auto rounded-hero p-3.5 lg:flex",
+        "glass-panel hidden max-h-full w-full flex-col gap-4.5 overflow-hidden rounded-hero p-3.5 lg:flex",
+        "short:gap-3 short:p-2.5 very-short:overflow-y-auto very-short:scrollbar-thin",
         className
       )}
     >
-      <Link href={homeHref} className="flex items-center gap-2.5 px-2">
-        <span className="flex size-[38px] items-center justify-center rounded-xl bg-orb text-[19px] font-extrabold text-white">
+      <Link href={homeHref} className="flex shrink-0 items-center gap-2.5 px-2">
+        <span className="flex size-[38px] items-center justify-center rounded-xl bg-orb text-[19px] font-extrabold text-white short:size-8 short:text-base">
           W
         </span>
-        <span className="text-xl font-extrabold tracking-tight text-ink">
+        <span className="text-xl font-extrabold tracking-tight text-ink short:text-lg">
           Waelly
         </span>
       </Link>
@@ -197,22 +218,26 @@ function GlassSidebar({
       {canSell ? (
         <Link
           href="/wallet/new?type=sale"
-          className="flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-button text-sm font-bold text-white shadow-button"
+          className="flex min-h-[46px] shrink-0 items-center justify-center gap-2 rounded-full bg-button text-sm font-bold text-white shadow-button short:min-h-10"
         >
           <Plus className="size-[18px]" strokeWidth={2.2} />
           {t('nav.newSale')}
         </Link>
       ) : null}
 
-      <nav aria-label={t('nav.mainNav')} className="flex flex-wrap gap-0.5">
-        <span className="basis-full px-3 pb-1 pt-1.5 text-[11px] font-bold uppercase tracking-wide text-subtle">
+      <nav
+        ref={navRef}
+        aria-label={t('nav.mainNav')}
+        className="scrollbar-thin -mr-1 flex min-h-0 flex-initial flex-wrap content-start gap-0.5 overflow-y-auto overflow-x-hidden pr-1 very-short:shrink-0 very-short:overflow-visible"
+      >
+        <span className="basis-full px-3 pb-1 pt-1.5 text-[11px] font-bold uppercase tracking-wide text-subtle short:pt-0.5">
           {t('nav.activitySection')}
         </span>
         {activityItems.map((item) => (
           <NavLink key={item.href} item={item} active={isActive(item.href)} label={t(item.labelKey)} />
         ))}
 
-        <span className="basis-full px-3 pb-1 pt-3.5 text-[11px] font-bold uppercase tracking-wide text-subtle">
+        <span className="basis-full px-3 pb-1 pt-3.5 text-[11px] font-bold uppercase tracking-wide text-subtle short:pt-2">
           {t('nav.accountSection')}
         </span>
         {accountItems.map((item) => (
@@ -220,12 +245,12 @@ function GlassSidebar({
         ))}
       </nav>
 
-      <div className="glass flex items-center gap-2.5 rounded-tile p-3">
+      <div className="glass flex shrink-0 items-center gap-2.5 rounded-tile p-3 short:p-2">
         <MediaImage
           src={user.photoUrl || user.logoUrl}
           alt=""
           sizes="40px"
-          className="size-10 shrink-0 rounded-full bg-gradient-to-br from-brand-400 to-brand-700 text-sm font-bold text-white"
+          className="size-10 shrink-0 rounded-full short:size-8 bg-gradient-to-br from-brand-400 to-brand-700 text-sm font-bold text-white"
           fallback={user.initials}
         />
         <span className="flex min-w-0 flex-1 flex-col gap-px">
@@ -244,7 +269,7 @@ function GlassSidebar({
           type="button"
           onClick={() => setLogoutDialogOpen(true)}
           aria-label={t('nav.logout')}
-          className="flex size-10 shrink-0 items-center justify-center rounded-full text-ink-3"
+          className="flex size-10 shrink-0 items-center justify-center rounded-full text-ink-3 short:size-9"
         >
           <LogOut className="size-[18px]" strokeWidth={1.9} />
         </button>
