@@ -61,8 +61,8 @@ function ChangeCodeForm({ onSuccess }: ChangeCodeFormProps) {
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex w-full max-w-[420px] flex-col gap-[18px]">
       <div className="flex flex-col gap-1">
-        <h2 className="text-[26px] font-extrabold tracking-[-0.02em] text-[#0E0E1A]">{t('auth.changeCode.title')}</h2>
-        <p className="text-[15px] text-[#6B6B7B]">{t('auth.changeCode.subtitle')}</p>
+        <h2 className="text-[26px] font-extrabold tracking-[-0.02em] text-ink">{t('auth.changeCode.title')}</h2>
+        <p className="text-[15px] text-subtle">{t('auth.changeCode.subtitle')}</p>
       </div>
 
       <AuthError>{authError}</AuthError>

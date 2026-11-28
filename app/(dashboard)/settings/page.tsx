@@ -534,7 +534,7 @@ function ReceiptSettingsFields({
                         height: 30,
                         borderRadius: 15,
                         justifyContent: on ? 'flex-end' : 'flex-start',
-                        background: on ? '#5B3FE6' : '#C9C9D6',
+                        background: on ? 'var(--color-brand-500)' : 'var(--toggle-off)',
                       }}
                     >
                       <span className="rounded-full bg-white" style={{ width: 24, height: 24, boxShadow: '0 1px 2px rgba(0,0,0,0.2)' }} />
@@ -644,7 +644,7 @@ function DeviceAutoPrintToggle({ idPrefix, t }: { idPrefix: string; t: ReturnTyp
           setDevicePreference(!on)
         }}
         className="flex shrink-0 p-[3px] disabled:cursor-not-allowed disabled:opacity-50"
-        style={{ width: 50, height: 30, borderRadius: 15, justifyContent: on ? 'flex-end' : 'flex-start', background: on ? '#5B3FE6' : '#C9C9D6' }}
+        style={{ width: 50, height: 30, borderRadius: 15, justifyContent: on ? 'flex-end' : 'flex-start', background: on ? 'var(--color-brand-500)' : 'var(--toggle-off)' }}
       >
         <span className="rounded-full bg-white" style={{ width: 24, height: 24, boxShadow: '0 1px 2px rgba(0,0,0,0.2)' }} />
       </button>
@@ -815,7 +815,7 @@ function BluetoothPrinterSection({
           height: 30,
           borderRadius: 15,
           justifyContent: value ? 'flex-end' : 'flex-start',
-          background: value ? '#5B3FE6' : '#C9C9D6',
+          background: value ? 'var(--color-brand-500)' : 'var(--toggle-off)',
         }}
       >
         <span className="rounded-full bg-white" style={{ width: 24, height: 24, boxShadow: '0 1px 2px rgba(0,0,0,0.2)' }} />
@@ -1792,7 +1792,7 @@ export default function SettingsPage() {
                   height: 32,
                   borderRadius: 16,
                   justifyContent: mountedTheme && resolvedTheme === 'dark' ? 'flex-end' : 'flex-start',
-                  background: mountedTheme && resolvedTheme === 'dark' ? '#5B3FE6' : '#C9C9D6',
+                  background: mountedTheme && resolvedTheme === 'dark' ? 'var(--color-brand-500)' : 'var(--toggle-off)',
                 }}
               >
                 <span

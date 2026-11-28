@@ -28,7 +28,7 @@ export const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputPro
   return (
     <div className="flex flex-col gap-2">
       <div className="flex items-center justify-between gap-2">
-        <label htmlFor={id} className="text-[13px] font-semibold text-[#0E0E1A]">
+        <label htmlFor={id} className="text-[13px] font-semibold text-ink">
           {label}
         </label>
         {labelRight}
@@ -41,10 +41,10 @@ export const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputPro
           aria-invalid={!!error}
           aria-describedby={error ? `${id}-error` : undefined}
           className={cn(
-            'h-[52px] w-full rounded-[14px] border border-[#E2E2EA] bg-white py-0 pl-4 pr-[52px] text-[16px] text-[#0E0E1A] outline-none transition-colors placeholder:text-[#6B6B7B] md:rounded-2xl',
-            'focus:border-2 focus:border-[#5B3FE6] focus:pl-[15px] focus:ring-4 focus:ring-[rgba(91,63,230,0.15)]',
+            'h-[52px] w-full rounded-[14px] border border-line-strong bg-surface py-0 pl-4 pr-[52px] text-[16px] text-ink outline-none transition-colors placeholder:text-subtle md:rounded-2xl',
+            'focus:border-2 focus:border-brand-500 focus:pl-[15px] focus:ring-4 focus:ring-[rgba(91,63,230,0.15)]',
             error &&
-              'border-2 border-[#D92D20] pl-[15px] focus:border-[#D92D20] focus:ring-[rgba(217,45,32,0.12)]',
+              'border-2 border-danger pl-[15px] focus:border-danger focus:ring-[rgba(217,45,32,0.12)]',
             className
           )}
           {...props}
@@ -53,13 +53,13 @@ export const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputPro
           type="button"
           onClick={() => setShow((v) => !v)}
           aria-label={show ? t('common.hidePassword') : t('common.showPassword')}
-          className="absolute right-1 top-1 flex size-11 items-center justify-center rounded-full text-[#6B6B7B] transition-colors hover:text-[#0E0E1A]"
+          className="absolute right-1 top-1 flex size-11 items-center justify-center rounded-full text-subtle transition-colors hover:text-ink"
         >
           {show ? <EyeOff className="size-5" /> : <Eye className="size-5" />}
         </button>
       </div>
       {error ? (
-        <p id={`${id}-error`} className="text-xs font-semibold text-[#A3213A]">
+        <p id={`${id}-error`} className="text-xs font-semibold text-danger-strong">
           {error}
         </p>
       ) : null}

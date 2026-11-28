@@ -352,7 +352,7 @@ function TeamPageContent() {
         ? t(roleLabelKey(member.role))
         : t('team.partnerRole')
     const amountClass = amount < 0 ? '' : 'text-success'
-    const amountStyle = amount < 0 ? { color: '#A3213A' } : undefined
+    const amountStyle = amount < 0 ? { color: 'var(--color-danger-strong)' } : undefined
     const avatar = (
       <MediaImage
         src={member.photo}
@@ -434,7 +434,7 @@ function TeamPageContent() {
             </>
           ) : null}
           <dt className="text-subtle">{t('collaborators.share')}</dt>
-          <dd className="m-0 font-bold" style={{ color: '#3A20B8' }}>
+          <dd className="m-0 font-bold" style={{ color: 'var(--color-brand-700)' }}>
             {formatShare(share, language)}
           </dd>
           <dt className="text-subtle">{t('transactions.amount')}</dt>
@@ -584,7 +584,7 @@ function TeamPageContent() {
 
         {sharesLoading ? <div className="h-[140px] animate-pulse rounded-panel bg-surface-soft" /> : <ShareBar compact={false} />}
         {!sharesLoading && isNegativeBase ? (
-          <p className="text-sm font-semibold" style={{ color: '#A3213A' }}>
+          <p className="text-sm font-semibold" style={{ color: 'var(--color-danger-strong)' }}>
             {t('collaborators.negativeResultPeriod', { amount: formatAmount(base, language) })}
           </p>
         ) : null}
@@ -632,7 +632,7 @@ function TeamPageContent() {
 
         {sharesLoading ? <div className="h-[120px] animate-pulse rounded-[24px] bg-surface-soft" /> : <ShareBar compact />}
         {!sharesLoading && isNegativeBase ? (
-          <p className="text-sm font-semibold" style={{ color: '#A3213A' }}>
+          <p className="text-sm font-semibold" style={{ color: 'var(--color-danger-strong)' }}>
             {t('collaborators.negativeResultPeriod', { amount: formatAmount(base, language) })}
           </p>
         ) : null}

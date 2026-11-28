@@ -19,10 +19,10 @@ export function PasswordStrengthGauge({ password }: { password: string }) {
     <div className="flex flex-col gap-1.5">
       <div className="grid grid-cols-4 gap-1.5" aria-hidden="true">
         {[0, 1, 2, 3].map((i) => (
-          <span key={i} className={cn('h-[5px] rounded-[3px]', i < score ? 'bg-[#5B3FE6]' : 'bg-[#E2E2EA]')} />
+          <span key={i} className={cn('h-[5px] rounded-[3px]', i < score ? 'bg-brand-500' : 'bg-line-strong')} />
         ))}
       </div>
-      <p className="text-xs text-[#4B4B5C]" aria-live="polite">
+      <p className="text-xs text-ink-3" aria-live="polite">
         {scoreLabels[score]} · {t('auth.signup.passwordHint')}
       </p>
     </div>

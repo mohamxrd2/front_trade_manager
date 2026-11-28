@@ -122,10 +122,10 @@ export function OtpInput({
             onKeyDown={(e) => handleKeyDown(i, e)}
             onPaste={handlePaste}
             className={cn(
-              'border text-center font-bold text-[#0E0E1A] outline-none transition-colors',
+              'border text-center font-bold text-ink outline-none transition-colors',
               error
-                ? 'border-2 border-[#D92D20] motion-safe:animate-[otp-shake_0.3s_ease-in-out]'
-                : 'border-[#E2E2EA] focus:border-2 focus:border-[#5B3FE6]',
+                ? 'border-2 border-danger motion-safe:animate-[otp-shake_0.3s_ease-in-out]'
+                : 'border-line-strong focus:border-2 focus:border-brand-500',
               boxClassName
             )}
           />

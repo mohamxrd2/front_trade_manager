@@ -22,9 +22,9 @@ export const OnboardingInput = React.forwardRef<HTMLInputElement, OnboardingInpu
 ) {
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={id} className="text-[13px] font-semibold text-[#0E0E1A]">
+      <label htmlFor={id} className="text-[13px] font-semibold text-ink">
         {label}
-        {optionalHint ? <span className="font-medium text-[#6B6B7B]"> {optionalHint}</span> : null}
+        {optionalHint ? <span className="font-medium text-subtle"> {optionalHint}</span> : null}
       </label>
       <input
         ref={ref}
@@ -32,15 +32,15 @@ export const OnboardingInput = React.forwardRef<HTMLInputElement, OnboardingInpu
         aria-invalid={!!error}
         aria-describedby={error ? `${id}-error` : undefined}
         className={cn(
-          'h-[52px] rounded-[14px] border border-[#E2E2EA] bg-white px-4 text-[16px] text-[#0E0E1A] outline-none transition-colors placeholder:text-[#6B6B7B] md:h-[50px] md:text-[15px]',
-          'focus:border-2 focus:border-[#5B3FE6] focus:px-[15px] focus:ring-4 focus:ring-[rgba(91,63,230,0.15)]',
-          error && 'border-2 border-[#D92D20] px-[15px] focus:border-[#D92D20]',
+          'h-[52px] rounded-[14px] border border-line-strong bg-surface px-4 text-[16px] text-ink outline-none transition-colors placeholder:text-subtle md:h-[50px] md:text-[15px]',
+          'focus:border-2 focus:border-brand-500 focus:px-[15px] focus:ring-4 focus:ring-[rgba(91,63,230,0.15)]',
+          error && 'border-2 border-danger px-[15px] focus:border-danger',
           className
         )}
         {...props}
       />
       {error ? (
-        <p id={`${id}-error`} className="text-xs font-semibold text-[#A3213A]">
+        <p id={`${id}-error`} className="text-xs font-semibold text-danger-strong">
           {error}
         </p>
       ) : null}
@@ -61,7 +61,7 @@ export const OnboardingSelect = React.forwardRef<HTMLSelectElement, OnboardingSe
 ) {
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={id} className="text-[13px] font-semibold text-[#0E0E1A]">
+      <label htmlFor={id} className="text-[13px] font-semibold text-ink">
         {label}
       </label>
       <select
@@ -70,9 +70,9 @@ export const OnboardingSelect = React.forwardRef<HTMLSelectElement, OnboardingSe
         aria-invalid={!!error}
         aria-describedby={error ? `${id}-error` : undefined}
         className={cn(
-          'h-[52px] rounded-[14px] border border-[#E2E2EA] bg-white px-4 text-[16px] text-[#0E0E1A] outline-none transition-colors md:h-[50px] md:text-[15px]',
-          'focus:border-2 focus:border-[#5B3FE6] focus:px-[15px] focus:ring-4 focus:ring-[rgba(91,63,230,0.15)]',
-          error && 'border-2 border-[#D92D20] px-[15px] focus:border-[#D92D20]',
+          'h-[52px] rounded-[14px] border border-line-strong bg-surface px-4 text-[16px] text-ink outline-none transition-colors md:h-[50px] md:text-[15px]',
+          'focus:border-2 focus:border-brand-500 focus:px-[15px] focus:ring-4 focus:ring-[rgba(91,63,230,0.15)]',
+          error && 'border-2 border-danger px-[15px] focus:border-danger',
           className
         )}
         {...props}
@@ -84,7 +84,7 @@ export const OnboardingSelect = React.forwardRef<HTMLSelectElement, OnboardingSe
         ))}
       </select>
       {error ? (
-        <p id={`${id}-error`} className="text-xs font-semibold text-[#A3213A]">
+        <p id={`${id}-error`} className="text-xs font-semibold text-danger-strong">
           {error}
         </p>
       ) : null}
@@ -153,9 +153,9 @@ export function SectorPills({ value, onChange, variant, className }: SectorPills
               'min-h-11 rounded-full px-[18px] text-sm font-semibold transition-colors',
               active
                 ? variant === 'ink'
-                  ? 'bg-[#0E0E1A] text-white'
-                  : 'bg-[#5B3FE6] text-white'
-                : 'border border-[#E2E2EA] bg-white text-[#3F3F50]'
+                  ? 'bg-active text-white'
+                  : 'bg-brand-500 text-white'
+                : 'border border-line-strong bg-surface text-ink-2'
             )}
           >
             {sector}
@@ -183,18 +183,18 @@ export function StockThresholdStepper({ value, onChange, min = 0, max = 100 }: S
         type="button"
         aria-label={t('onboarding.thresholdDecrease')}
         onClick={() => onChange(Math.max(min, value - 1))}
-        className="flex size-[42px] shrink-0 items-center justify-center rounded-full border border-[#E2E2EA] bg-white text-[#0E0E1A]"
+        className="flex size-[42px] shrink-0 items-center justify-center rounded-full border border-line-strong bg-surface text-ink"
       >
         <Minus className="size-4" />
       </button>
-      <span className="min-w-14 text-center text-lg font-bold text-[#0E0E1A]" aria-live="polite">
+      <span className="min-w-14 text-center text-lg font-bold text-ink" aria-live="polite">
         {value}%
       </span>
       <button
         type="button"
         aria-label={t('onboarding.thresholdIncrease')}
         onClick={() => onChange(Math.min(max, value + 1))}
-        className="flex size-[42px] shrink-0 items-center justify-center rounded-full bg-[#5B3FE6] text-white"
+        className="flex size-[42px] shrink-0 items-center justify-center rounded-full bg-brand-500 text-white"
       >
         <Plus className="size-4" />
       </button>

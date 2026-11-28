@@ -7,7 +7,7 @@ export function AuthError({ children }: AuthErrorProps) {
   if (!children) return null
 
   return (
-    <div role="alert" className="rounded-[14px] bg-[#FDE8EC] px-3.5 py-3 text-sm font-semibold text-[#A3213A]">
+    <div role="alert" className="rounded-[14px] bg-danger-bg px-3.5 py-3 text-sm font-semibold text-danger-strong">
       {children}
     </div>
   )

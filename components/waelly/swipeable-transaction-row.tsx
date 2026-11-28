@@ -168,7 +168,7 @@ function SwipeableTransactionRow({ children, onRequestDelete, disabled = false, 
         tabIndex={dragX === 0 ? -1 : 0}
         aria-label={t('common.delete')}
         className="absolute inset-y-0 right-0 flex items-center justify-center gap-1.5 text-sm font-bold text-white"
-        style={{ width: ACTION_WIDTH, backgroundColor: '#D92D20' }}
+        style={{ width: ACTION_WIDTH, backgroundColor: 'var(--color-danger)' }}
       >
         <Trash2 className="size-4" strokeWidth={2.2} />
         {t('common.delete')}

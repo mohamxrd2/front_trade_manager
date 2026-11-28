@@ -46,14 +46,14 @@ export default function ChangePasswordPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-10 bg-[#F3F3F7] px-5 py-10">
+    <div className="flex min-h-screen flex-col items-center justify-center gap-10 bg-canvas px-5 py-10">
       <AuthLogo size={40} />
       <ChangeCodeForm onSuccess={handleSuccess} />
       {/* Seule autre action possible avant d'avoir changé de code. */}
       <button
         type="button"
         onClick={() => void logout()}
-        className="text-[14px] font-semibold text-[#6B6B7B] underline-offset-4 hover:text-[#0E0E1A] hover:underline"
+        className="text-[14px] font-semibold text-subtle underline-offset-4 hover:text-ink hover:underline"
       >
         {t('nav.logout')}
       </button>

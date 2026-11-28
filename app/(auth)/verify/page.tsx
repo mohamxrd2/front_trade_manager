@@ -128,13 +128,13 @@ function VerifyPageInner() {
     <p className={`text-sm ${textColorClass}`}>
       {t('auth.verify.notReceived')}{' '}
       {secondsLeft > 0 ? (
-        <span className="text-[#B9B9C8]">{t('auth.verify.resendIn', { time: formatCountdown(secondsLeft) })}</span>
+        <span className="text-[#B9B9C8] dark:text-subtle">{t('auth.verify.resendIn', { time: formatCountdown(secondsLeft) })}</span>
       ) : (
         <button
           type="button"
           onClick={handleResend}
           disabled={resending}
-          className="font-semibold text-[#5B3FE6] disabled:opacity-60"
+          className="font-semibold text-brand-500 disabled:opacity-60"
         >
           {t('auth.verify.resend')}
         </button>
@@ -149,17 +149,17 @@ function VerifyPageInner() {
         className="hidden min-h-screen items-center justify-center p-5 md:flex"
         style={{
           background:
-            'radial-gradient(700px 500px at 20% 10%, rgba(106,76,240,.28), transparent 70%), radial-gradient(800px 600px at 90% 90%, rgba(58,58,240,.22), transparent 70%), #F1F2F7',
+            'radial-gradient(700px 500px at 20% 10%, var(--auth-halo-1), transparent 70%), radial-gradient(800px 600px at 90% 90%, var(--auth-halo-2), transparent 70%), var(--bg-desktop-base)',
         }}
       >
         <div
           className="flex w-full max-w-[500px] flex-col items-center gap-[22px] rounded-[32px] p-10 text-center"
           style={{
-            background: 'linear-gradient(180deg, rgba(255,255,255,0.78), rgba(255,255,255,0.5))',
+            background: 'linear-gradient(180deg, color-mix(in srgb, var(--color-surface) 78%, transparent), color-mix(in srgb, var(--color-surface) 50%, transparent))',
             backdropFilter: 'blur(24px) saturate(180%)',
             WebkitBackdropFilter: 'blur(24px) saturate(180%)',
-            border: '1px solid rgba(255,255,255,0.9)',
-            boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.95), 0 30px 70px rgba(17,17,80,0.14)',
+            border: '1px solid var(--glass-card-border)',
+            boxShadow: 'inset 0 1px 1px var(--glass-shine), 0 30px 70px var(--glass-card-shadow)',
           }}
         >
           <div
@@ -172,9 +172,9 @@ function VerifyPageInner() {
             <Mail className="size-8" />
           </div>
 
-          <h1 className="text-[30px] font-extrabold text-[#0E0E1A] tracking-[-0.02em]">{t('auth.verify.title')}</h1>
-          <p className="text-[15px] text-[#4B4B5C]">
-            {t('auth.verify.subtitleDesktopPrefix')} <strong className="text-[#0E0E1A]">{email}</strong>
+          <h1 className="text-[30px] font-extrabold text-ink tracking-[-0.02em]">{t('auth.verify.title')}</h1>
+          <p className="text-[15px] text-ink-3">
+            {t('auth.verify.subtitleDesktopPrefix')} <strong className="text-ink">{email}</strong>
           </p>
 
           <form onSubmit={handleManualSubmit} className="flex w-full flex-col items-center gap-[22px]">
@@ -191,18 +191,18 @@ function VerifyPageInner() {
               boxClassName="h-16 w-16 rounded-[18px] text-[26px]"
             />
             {codeErrorMessage ? (
-              <p role="alert" className="text-sm font-semibold text-[#A3213A]">
+              <p role="alert" className="text-sm font-semibold text-danger-strong">
                 {codeErrorMessage}
               </p>
             ) : null}
             <SubmitButton isSubmitting={isVerifying} idleLabel={t('auth.verify.submitIdle')} busyLabel={t('auth.verify.submitBusy')} className="w-full" />
           </form>
 
-          {resendText('text-[#4B4B5C]')}
+          {resendText('text-ink-3')}
 
           <Link
             href={backHref}
-            className="rounded-[10px] px-2.5 py-2.5 text-sm font-semibold text-[#4B4B5C]"
+            className="rounded-[10px] px-2.5 py-2.5 text-sm font-semibold text-ink-3"
           >
             {t('auth.verify.editEmail')}
           </Link>
@@ -211,7 +211,7 @@ function VerifyPageInner() {
 
       {/* ============================= MOBILE (< 768px / md) ============================= */}
       <div
-        className="flex min-h-[100dvh] flex-col gap-7 bg-[#F3F3F7] px-6 md:hidden"
+        className="flex min-h-[100dvh] flex-col gap-7 bg-canvas px-6 md:hidden"
         style={{
           paddingTop: 'calc(56px + env(safe-area-inset-top))',
           paddingBottom: 'calc(36px + env(safe-area-inset-bottom))',
@@ -220,17 +220,17 @@ function VerifyPageInner() {
         <Link
           href={backHref}
           aria-label={t('auth.verify.back')}
-          className="flex size-11 items-center justify-center rounded-full border border-[#ECECF2] bg-white"
+          className="flex size-11 items-center justify-center rounded-full border border-line bg-surface"
         >
-          <ArrowLeft className="size-5 text-[#0E0E1A]" />
+          <ArrowLeft className="size-5 text-ink" />
         </Link>
 
         <div className="flex flex-col items-start gap-3">
-          <div className="flex size-16 items-center justify-center rounded-[20px] bg-[#EEEAFE] text-[#5B3FE6]">
+          <div className="flex size-16 items-center justify-center rounded-[20px] bg-brand-100 text-brand-500">
             <Mail className="size-7" />
           </div>
-          <h1 className="text-[30px] font-bold leading-[1.1] text-[#0E0E1A] tracking-[-0.02em]">{t('auth.verify.title')}</h1>
-          <p className="text-[15px] text-[#6B6B7B]">
+          <h1 className="text-[30px] font-bold leading-[1.1] text-ink tracking-[-0.02em]">{t('auth.verify.title')}</h1>
+          <p className="text-[15px] text-subtle">
             {t('auth.verify.subtitleMobilePrefix')} {email}
           </p>
         </div>
@@ -245,18 +245,18 @@ function VerifyPageInner() {
               error={codeError}
               disabled={isVerifying}
               legend={t('auth.verify.legend')}
-              legendClassName="mb-2.5 block text-[13px] font-semibold text-[#0E0E1A]"
+              legendClassName="mb-2.5 block text-[13px] font-semibold text-ink"
               containerClassName="gap-2"
               boxClassName="h-[58px] w-[46px] rounded-[14px] text-2xl"
             />
             {codeErrorMessage ? (
-              <p role="alert" className="mt-2 text-sm font-semibold text-[#A3213A]">
+              <p role="alert" className="mt-2 text-sm font-semibold text-danger-strong">
                 {codeErrorMessage}
               </p>
             ) : null}
           </div>
 
-          {resendText('text-[#6B6B7B]')}
+          {resendText('text-subtle')}
 
           <div className="flex-1" />
 

@@ -721,7 +721,7 @@ export default function WalletPage() {
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
                 placeholder={t('wallet.search.placeholder')}
-                className="h-11 w-full rounded-full border border-[#E2E2EA] bg-surface pl-11 pr-10 text-sm text-ink outline-none focus:ring-2 focus:ring-brand-500"
+                className="h-11 w-full rounded-full border border-line-strong bg-surface pl-11 pr-10 text-sm text-ink outline-none focus:ring-2 focus:ring-brand-500"
               />
               {searchInput ? (
                 <button
@@ -979,7 +979,7 @@ export default function WalletPage() {
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
                 placeholder={t('wallet.search.placeholder')}
-                className="h-12 w-full rounded-full border border-[#E2E2EA] bg-surface pl-11 pr-10 text-sm text-ink outline-none focus:ring-2 focus:ring-brand-500"
+                className="h-12 w-full rounded-full border border-line-strong bg-surface pl-11 pr-10 text-sm text-ink outline-none focus:ring-2 focus:ring-brand-500"
               />
               {searchInput ? (
                 <button

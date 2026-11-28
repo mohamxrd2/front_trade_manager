@@ -4,7 +4,7 @@ import { Loader2 } from 'lucide-react'
 export function FullPageSpinner() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-background">
-      <Loader2 className="size-9 animate-spin text-[#5B3FE6]" />
+      <Loader2 className="size-9 animate-spin text-brand-500" />
     </div>
   )
 }

@@ -9,9 +9,9 @@ interface DividerProps {
 export function Divider({ children, className }: DividerProps) {
   return (
     <div className={cn('flex items-center gap-3', className)}>
-      <span className="h-px flex-1 bg-[#E2E2EA]" />
-      <span className="shrink-0 text-[13px] text-[#6B6B7B]">{children}</span>
-      <span className="h-px flex-1 bg-[#E2E2EA]" />
+      <span className="h-px flex-1 bg-line-strong" />
+      <span className="shrink-0 text-[13px] text-subtle">{children}</span>
+      <span className="h-px flex-1 bg-line-strong" />
     </div>
   )
 }
