@@ -18,6 +18,29 @@ const ZOOMS = [1.1, 1.25, 1.5, 2]
 
 const sidebar = (page: Page) => page.locator('[data-slot="waelly-glass-sidebar"]')
 
+// Test instable sous WebKit (1 échec sur ~600 exécutions, non reproduit) : une
+// étape est restée bloquée jusqu'à la limite du test (60 s, puis 2 min avec la
+// fermeture). Les clics, défilements et navigations n'avaient pas de délai
+// propre (0 = celui du test). Chaque étape a maintenant le sien : un blocage
+// échoue vite, en nommant l'étape, avec une trace (playwright.config.ts).
+const STEP = { timeout: 10_000 }
+test.use({ actionTimeout: 10_000, navigationTimeout: 20_000 })
+
+/**
+ * Après la fermeture de la fenêtre de déconnexion, Radix rend les clics à la
+ * page (retire `pointer-events: none` du body). On le vérifie : si cela ne se
+ * fait pas, c'est un vrai bug (la page ne répond plus aux clics), signalé
+ * comme tel au lieu d'un clic qui attend sans fin.
+ */
+async function expectPageClickable(page: Page) {
+  await expect
+    .poll(() => page.evaluate(() => getComputedStyle(document.body).pointerEvents), {
+      message: 'la page doit redevenir cliquable après la fermeture de la fenêtre',
+      timeout: 5_000,
+    })
+    .not.toBe('none')
+}
+
 async function expectReachable(page: Page) {
   const aside = sidebar(page)
   await expect(aside).toBeVisible()
@@ -26,18 +49,20 @@ async function expectReachable(page: Page) {
 
   // Atteignables : défilement de la barre si besoin, puis clic réel
   // (Playwright vérifie que rien ne les recouvre).
-  await logout.scrollIntoViewIfNeeded()
+  await logout.scrollIntoViewIfNeeded(STEP)
   await expect(logout).toBeInViewport({ ratio: 1 })
-  await logout.click()
+  await logout.click(STEP)
   await expect(page.getByRole('alertdialog')).toBeVisible()
-  await page.getByRole('button', { name: 'Annuler' }).click()
+  await page.getByRole('button', { name: 'Annuler' }).click(STEP)
   await expect(page.getByRole('alertdialog')).toBeHidden()
+  await expectPageClickable(page)
 
-  await lastLink.scrollIntoViewIfNeeded()
+  await lastLink.scrollIntoViewIfNeeded(STEP)
   await expect(lastLink).toBeInViewport({ ratio: 1 })
-  const href = await lastLink.getAttribute('href')
-  await lastLink.click()
-  await page.waitForURL((u) => u.pathname === href)
+  const href = await lastLink.getAttribute('href', STEP)
+  expect(href, 'le dernier lien du menu a une adresse').toBeTruthy()
+  await lastLink.click(STEP)
+  await expect(page, `navigation vers ${href}`).toHaveURL((u) => u.pathname === href, { timeout: 20_000 })
 
   // Lien actif (le dernier) visible sans action après la navigation.
   await expect(aside.locator('nav a[aria-current="page"]')).toBeInViewport({ ratio: 1 })
@@ -52,7 +77,7 @@ for (const [width, height] of SIZES) {
     test.describe(`${width}×${height} @${scale}`, () => {
       test.use({ viewport: { width, height }, deviceScaleFactor: scale })
       test('dernier lien et déconnexion atteignables et cliquables', async ({ page }) => {
-        await page.goto('/dashboard')
+        await page.goto('/dashboard', { timeout: 20_000 })
         await expectReachable(page)
       })
     })
