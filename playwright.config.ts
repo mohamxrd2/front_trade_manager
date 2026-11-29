@@ -18,6 +18,9 @@ export default defineConfig({
     baseURL: process.env.E2E_BASE_URL ?? 'http://localhost:3000',
     storageState: 'e2e/.auth/state.json',
     locale: 'fr-FR',
+    // Trace gardée pour tout test en échec (étapes, DOM, réseau) : un échec
+    // rare reste analysable (npx playwright show-trace test-results/…/trace.zip).
+    trace: 'retain-on-failure',
   },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
