@@ -25,6 +25,7 @@ import { useCurrency } from '@/lib/utils/currency'
 import { useTranslation } from '@/lib/i18n/hooks/useTranslation'
 import { formatNumber } from '@/lib/i18n/format'
 import type { AppLanguage } from '@/lib/i18n/current-language'
+import { useIsDesktop } from '@/hooks/useIsDesktop'
 import { useCartStore, cartTotal, cartItemCount, type CartLine } from '@/lib/stores/cart'
 import { readLastPaymentMethod, writeLastPaymentMethod } from '@/lib/wallet/last-payment-method'
 import { Amount, Button, Card, SegmentedControl } from '@/components/waelly'
@@ -605,34 +606,37 @@ function VariationPickerPopup({
   const { t } = useTranslation()
   const open = article !== null
 
+  const isDesktop = useIsDesktop()
+
   const content = article ? (
     <VariationPicker variations={article.variations ?? []} selectedVariationId={null} onSelect={onSelect} />
   ) : null
 
+  // UNE seule fenêtre : Dialog et Drawer passent par un portail, un wrapper
+  // `lg:hidden` / `hidden lg:block` les laisserait ouverts tous les deux.
+  if (!isDesktop) {
+    return (
+      <Drawer open={open} onOpenChange={(next) => !next && onClose()}>
+        <DrawerContent className="px-5 pb-8 pt-2.5">
+          <DrawerHeader className="mt-1.5">
+            <DrawerTitle>{article?.name ?? t('products.variationPicker.title')}</DrawerTitle>
+          </DrawerHeader>
+          <div className="mt-3.5">{content}</div>
+        </DrawerContent>
+      </Drawer>
+    )
+  }
+
   return (
-    <>
-      <div className="lg:hidden">
-        <Drawer open={open} onOpenChange={(next) => !next && onClose()}>
-          <DrawerContent className="px-5 pb-8 pt-2.5">
-            <DrawerHeader className="mt-1.5">
-              <DrawerTitle>{article?.name ?? t('products.variationPicker.title')}</DrawerTitle>
-            </DrawerHeader>
-            <div className="mt-3.5">{content}</div>
-          </DrawerContent>
-        </Drawer>
-      </div>
-      <div className="hidden lg:block">
-        <Dialog open={open} onOpenChange={(next) => !next && onClose()}>
-          <DialogPortal>
-            <DialogOverlay className="bg-[rgba(14,14,26,0.42)] backdrop-blur-[4px]" />
-            <DialogContent className="w-[calc(100%-2.5rem)] max-w-[480px] rounded-[26px] border-none bg-surface p-6 shadow-[0_40px_90px_rgba(10,10,60,0.35)]">
-              <DialogTitle className="text-lg font-bold text-ink">{article?.name ?? t('products.variationPicker.title')}</DialogTitle>
-              {content}
-            </DialogContent>
-          </DialogPortal>
-        </Dialog>
-      </div>
-    </>
+    <Dialog open={open} onOpenChange={(next) => !next && onClose()}>
+      <DialogPortal>
+        <DialogOverlay className="bg-[rgba(14,14,26,0.42)] backdrop-blur-[4px]" />
+        <DialogContent className="w-[calc(100%-2.5rem)] max-w-[480px] rounded-[26px] border-none bg-surface p-6 shadow-[0_40px_90px_rgba(10,10,60,0.35)]">
+          <DialogTitle className="text-lg font-bold text-ink">{article?.name ?? t('products.variationPicker.title')}</DialogTitle>
+          {content}
+        </DialogContent>
+      </DialogPortal>
+    </Dialog>
   )
 }
 
@@ -837,7 +841,7 @@ function SaleConfirmation({ operation, onNewSale }: { operation: Operation; onNe
       <ReceiptActions operation={operation} autoPrintOnSuccess />
 
       <div className="flex w-full flex-col gap-2.5 lg:flex-row">
-        <Button variant="secondary" className="h-14 w-full flex-1 rounded-full text-base" onClick={onNewSale}>
+        <Button variant="secondary" className="h-14 w-full rounded-full text-base lg:flex-1" onClick={onNewSale}>
           {t('wallet.confirmation.newSale')}
         </Button>
       </div>
@@ -914,7 +918,7 @@ function ExpenseForm({
         <div className="flex w-full flex-col gap-2.5 lg:flex-row">
           <Button
             variant="secondary"
-            className="h-14 w-full flex-1 rounded-full text-base"
+            className="h-14 w-full rounded-full text-base lg:flex-1"
             onClick={() => {
               setExpenseName('')
               setExpenseAmount('')
@@ -923,7 +927,7 @@ function ExpenseForm({
           >
             {t('wallet.confirmation.newExpense')}
           </Button>
-          <Button variant="primary" className="h-14 w-full flex-1 rounded-full text-base" onClick={() => router.push('/wallet')}>
+          <Button variant="primary" className="h-14 w-full rounded-full text-base lg:flex-1" onClick={() => router.push('/wallet')}>
             {t('wallet.confirmation.viewTransaction')}
           </Button>
         </div>
