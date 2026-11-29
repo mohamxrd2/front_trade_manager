@@ -279,11 +279,11 @@ function ReceiptActions({ operation, duplicate = false, autoPrintOnSuccess = fal
         />
       ) : (
       <div className="flex w-full flex-col gap-2.5 sm:flex-row">
-        <Button variant="secondary" className="h-12 min-h-11 flex-1 rounded-full" onClick={handlePrint}>
+        <Button variant="secondary" className="h-12 min-h-11 rounded-full sm:flex-1" onClick={handlePrint}>
           <Printer className="size-4" />
           {t('wallet.receipt.printButton')}
         </Button>
-        <Button variant="secondary" className="h-12 min-h-11 flex-1 rounded-full" onClick={handleShare} disabled={sharing}>
+        <Button variant="secondary" className="h-12 min-h-11 rounded-full sm:flex-1" onClick={handleShare} disabled={sharing}>
           <Share2 className="size-4" />
           {sharing ? t('wallet.receipt.sharing') : t('wallet.receipt.shareButton')}
         </Button>
