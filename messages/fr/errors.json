@@ -19,6 +19,8 @@
     "validation": "Données invalides.",
     "csrf": "Jeton de sécurité expiré. Rafraîchissez la page.",
     "unknown": "Une erreur inattendue s'est produite.",
-    "reference": "(réf. {{id}})"
+    "reference": "(réf. {{id}})",
+    "noInternet": "Pas de connexion Internet. Vérifiez votre réseau, puis réessayez.",
+    "serverUnreachable": "Serveur injoignable. Internet fonctionne, mais Waelly ne répond pas pour le moment. Réessayez dans un instant."
   }
 }
