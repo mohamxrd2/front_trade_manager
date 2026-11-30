@@ -73,5 +73,6 @@
     "accountMismatch": "Votre session a changé, rechargez la page.",
     "accountSwitched": "Vous êtes maintenant connecté en tant que {{email}}.",
     "reload": "Recharger"
-  }
+  },
+  "fullAmount": "Montant complet : {{amount}}"
 }

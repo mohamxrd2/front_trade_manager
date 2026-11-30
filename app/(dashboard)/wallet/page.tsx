@@ -64,6 +64,7 @@ import {
   DepositWithdrawalSheet,
   type DateRangeValue,
 } from '@/components/waelly'
+import { FitText } from '@/components/waelly/fit-text'
 
 const SEARCH_PAGE_SIZE = 10
 
@@ -642,7 +643,7 @@ export default function WalletPage() {
             <span className="text-[13px] text-navy-text">{t('wallet.list.balanceLabel', { period: periodLabel })}</span>
             <AmountVisibilityToggle variant="hero" />
           </div>
-          <span className="text-2xl font-bold tracking-[-0.02em]"><Amount value={summary.balance} /> F</span>
+          <span className="text-2xl font-bold tracking-[-0.02em]"><FitText><Amount value={summary.balance} /> F</FitText></span>
           {summary.deposits > 0 ? (
             <span className="text-xs text-navy-text">{t('wallet.list.ofWhichDeposits', { amount: formatAmount(summary.deposits, language) })}</span>
           ) : null}
@@ -695,19 +696,19 @@ export default function WalletPage() {
         </div>
 
         <div className="grid grid-cols-2 gap-2.5">
-          <div className="flex flex-col gap-1.5 rounded-tile border border-line bg-surface p-3.5">
+          <div className="flex min-w-0 flex-col gap-1.5 rounded-tile border border-line bg-surface p-3.5">
             <span className="flex items-center gap-1.5 text-[13px] text-subtle">
               <span className="size-2 rounded-full bg-brand-500" />
               {t('wallet.list.entriesLabelWithPeriod', { period: periodShort })}
             </span>
-            <span className="text-xl font-bold text-success"><Amount value={summary.entries} /></span>
+            <span className="text-xl font-bold text-success"><FitText><Amount value={summary.entries} /></FitText></span>
           </div>
-          <div className="flex flex-col gap-1.5 rounded-tile border border-line bg-surface p-3.5">
+          <div className="flex min-w-0 flex-col gap-1.5 rounded-tile border border-line bg-surface p-3.5">
             <span className="flex items-center gap-1.5 text-[13px] text-subtle">
               <span className="size-2 rounded-full bg-danger" />
               {t('wallet.list.exitsLabelWithPeriod', { period: periodShort })}
             </span>
-            <span className="text-xl font-bold text-danger"><Amount value={summary.exits} /></span>
+            <span className="text-xl font-bold text-danger"><FitText><Amount value={summary.exits} /></FitText></span>
           </div>
         </div>
 
@@ -958,21 +959,21 @@ export default function WalletPage() {
               <span className="text-[13px] text-navy-text">{t('wallet.list.balanceLabel', { period: periodLabel })}</span>
               <AmountVisibilityToggle variant="hero" />
             </div>
-            <span className="text-[30px] font-bold tracking-[-0.02em]"><Amount value={summary.balance} /> F</span>
+            <span className="text-[30px] font-bold tracking-[-0.02em]"><FitText><Amount value={summary.balance} /> F</FitText></span>
             {summary.deposits > 0 ? (
               <span className="text-xs text-navy-text">{t('wallet.list.ofWhichDeposits', { amount: formatAmount(summary.deposits, language) })}</span>
             ) : null}
           </div>
-          <div className="flex flex-col gap-1.5 rounded-[24px] bg-surface p-5 shadow-card">
+          <div className="flex min-w-0 flex-col gap-1.5 rounded-[24px] bg-surface p-5 shadow-card">
             <span className="text-[13px] text-subtle">{t('wallet.list.entriesLabel')}</span>
             <span className="text-[30px] font-bold tracking-[-0.02em] text-success">
-              +<Amount value={summary.entries} /> F
+              <FitText>+<Amount value={summary.entries} /> F</FitText>
             </span>
           </div>
-          <div className="flex flex-col gap-1.5 rounded-[24px] bg-surface p-5 shadow-card">
+          <div className="flex min-w-0 flex-col gap-1.5 rounded-[24px] bg-surface p-5 shadow-card">
             <span className="text-[13px] text-subtle">{t('wallet.list.exitsLabel')}</span>
             <span className="text-[30px] font-bold tracking-[-0.02em] text-danger">
-              −<Amount value={summary.exits} /> F
+              <FitText>−<Amount value={summary.exits} /> F</FitText>
             </span>
           </div>
         </div>

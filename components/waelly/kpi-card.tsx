@@ -2,6 +2,7 @@ import * as React from "react"
 import { ArrowDown, ArrowUp } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { FitText } from "@/components/waelly/fit-text"
 
 /**
  * Carte KPI — design/DESIGN.md § 7 et maquette Web-Tableau.dc.html.
@@ -38,7 +39,7 @@ function KpiCard({
     <div
       data-slot="waelly-kpi-card"
       className={cn(
-        "flex flex-col gap-2 rounded-card bg-surface p-[18px] shadow-card",
+        "flex min-w-0 flex-col gap-2 rounded-card bg-surface p-[18px] shadow-card",
         className
       )}
     >
@@ -52,7 +53,7 @@ function KpiCard({
         ) : null}
       </div>
       <span className="text-[26px] font-bold tracking-[-0.02em] text-ink md:text-[28px]">
-        {value}
+        <FitText>{value}</FitText>
       </span>
       {delta ? (
         <span

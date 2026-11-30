@@ -1,6 +1,7 @@
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
+import { FitText } from "@/components/waelly/fit-text"
 
 /**
  * Carte « héros » (solde, total) — design/DESIGN.md § 7 et maquettes
@@ -63,14 +64,16 @@ function HeroCard({
         </span>
       </div>
 
-      <div className="flex flex-wrap items-baseline gap-2">
-        <span className="text-[38px] font-bold tracking-tight md:text-[46px]">
-          {amount}
+      <FitText>
+        <span className="inline-flex items-baseline gap-2">
+          <span className="text-[38px] font-bold tracking-tight md:text-[46px]">
+            {amount}
+          </span>
+          <span className="text-base font-semibold text-navy-text">
+            {currency}
+          </span>
         </span>
-        <span className="text-base font-semibold text-navy-text">
-          {currency}
-        </span>
-      </div>
+      </FitText>
 
       {progress ? (
         <div className="flex flex-col gap-2.5 rounded-tile border border-white/16 bg-white/10 px-4 py-3.5">
@@ -96,10 +99,12 @@ function HeroCard({
           {stats.map((stat) => (
             <div
               key={stat.label}
-              className="flex flex-col gap-1 rounded-tile bg-white/10 p-3"
+              className="flex min-w-0 flex-col gap-1 rounded-tile bg-white/10 p-3"
             >
               <span className="text-xs text-navy-text">{stat.label}</span>
-              <span className="text-base font-bold">{stat.value}</span>
+              <span className="text-base font-bold">
+                <FitText>{stat.value}</FitText>
+              </span>
             </div>
           ))}
         </div>

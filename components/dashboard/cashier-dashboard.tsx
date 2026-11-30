@@ -52,7 +52,8 @@ function CashierDashboard({ myDay: initialMyDay }: { myDay: MyDay }) {
 
   const expensesTotal = myDay.expenses_total ?? 0
   const balance = myDay.balance ?? myDay.total - expensesTotal
-  const averageBasket = myDay.sales_count > 0 ? myDay.total / myDay.sales_count : 0
+  // Montant entier, comme tous les montants affichés (jamais « 90 909 090,818 »).
+  const averageBasket = myDay.sales_count > 0 ? Math.round(myDay.total / myDay.sales_count) : 0
   const topPayment = [...myDay.by_payment_method].sort((a, b) => b.amount - a.amount)[0]
 
   const todayLabel = formatDate(new Date().toISOString(), language, language === 'en' ? 'dddd, MMMM D' : 'dddd D MMMM')
@@ -227,7 +228,7 @@ function CashierDashboard({ myDay: initialMyDay }: { myDay: MyDay }) {
 
       <div className="flex flex-wrap items-start gap-5">
         {/* --- Par moyen de paiement --- */}
-        <Card className="flex-[2_1_320px]">
+        <Card className="min-w-0 flex-[2_1_320px]">
           <CardTitle>{t('dashboard.cashier.byPaymentMethod')}</CardTitle>
           {myDay.by_payment_method.length === 0 ? (
             <p className="mt-3 text-sm text-subtle">{t('dashboard.cashier.noSalesYet')}</p>
@@ -244,9 +245,9 @@ function CashierDashboard({ myDay: initialMyDay }: { myDay: MyDay }) {
                     >
                       <Icon className="size-4" strokeWidth={2} />
                     </span>
-                    <span className="flex-1 text-sm font-semibold text-ink">{t(meta.labelKey)}</span>
-                    <span className="text-xs text-subtle">{t('team.salesCount', { count: row.count })}</span>
-                    <span className="text-sm font-bold text-ink">
+                    <span className="min-w-0 flex-1 truncate text-sm font-semibold text-ink">{t(meta.labelKey)}</span>
+                    <span className="shrink-0 text-xs text-subtle">{t('team.salesCount', { count: row.count })}</span>
+                    <span className="shrink-0 text-sm font-bold text-ink">
                       <Amount value={row.amount} currency />
                     </span>
                   </div>
@@ -257,7 +258,7 @@ function CashierDashboard({ myDay: initialMyDay }: { myDay: MyDay }) {
         </Card>
 
         {/* --- Ses dernières ventes --- */}
-        <Card className="flex-[3_1_420px] p-0">
+        <Card className="min-w-0 flex-[3_1_420px] p-0">
           <div className="flex items-center justify-between p-5 pb-0">
             <CardTitle>{t('dashboard.cashier.recentSales')}</CardTitle>
             <Link href="/wallet" className="text-sm font-semibold text-brand-600">

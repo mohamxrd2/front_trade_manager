@@ -3,6 +3,7 @@
 import * as React from 'react'
 
 import { Amount } from './amount'
+import { FitText } from "@/components/waelly/fit-text"
 import type { SummaryTreasury } from '@/lib/services/analytics'
 import { useTranslation } from '@/lib/i18n/hooks/useTranslation'
 
@@ -27,22 +28,22 @@ function TreasurySection({ treasury, isLoading }: TreasurySectionProps) {
         <div className="h-16 animate-pulse rounded-tile bg-surface" />
       ) : (
         <div className="grid grid-cols-3 gap-3 text-sm">
-          <div className="flex flex-col gap-0.5">
+          <div className="flex min-w-0 flex-col gap-0.5">
             <span className="text-xs text-subtle">{t('analytics.page.treasury.deposits')}</span>
             <span className="font-bold text-success-strong">
-              +<Amount value={treasury?.deposits ?? 0} /> F
+              <FitText>+<Amount value={treasury?.deposits ?? 0} /> F</FitText>
             </span>
           </div>
-          <div className="flex flex-col gap-0.5">
+          <div className="flex min-w-0 flex-col gap-0.5">
             <span className="text-xs text-subtle">{t('analytics.page.treasury.withdrawals')}</span>
             <span className="font-bold text-danger-strong">
-              −<Amount value={treasury?.withdrawals ?? 0} /> F
+              <FitText>−<Amount value={treasury?.withdrawals ?? 0} /> F</FitText>
             </span>
           </div>
-          <div className="flex flex-col gap-0.5">
+          <div className="flex min-w-0 flex-col gap-0.5">
             <span className="text-xs text-subtle">{t('analytics.page.treasury.balance')}</span>
             <span className="font-bold text-ink">
-              <Amount value={treasury?.balance ?? 0} /> F
+              <FitText><Amount value={treasury?.balance ?? 0} /> F</FitText>
             </span>
           </div>
         </div>
