@@ -124,6 +124,10 @@
       "restock": {
         "label": "Réapprovisionner",
         "description": "Peut ajouter du stock aux articles"
+      },
+      "costs": {
+        "label": "Voir les prix d’achat",
+        "description": "Voit et modifie le prix d’achat des articles"
       }
     },
     "expenses": {

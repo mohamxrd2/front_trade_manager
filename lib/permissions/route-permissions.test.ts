@@ -9,12 +9,12 @@ const ROLES: Record<string, string[]> = {
   manager: [
     'sales.create', 'sales.view_own', 'sales.view_all', 'sales.delete_own_recent', 'sales.delete_any', 'expenses.create',
     'expenses.view', 'deposits.manage', 'wallet.view_balance', 'analytics.view', 'dashboard.full', 'stock.view',
-    'stock.edit', 'stock.restock', 'invoices.view', 'invoices.manage', 'clients.view', 'clients.manage', 'partners.view',
+    'stock.edit', 'stock.restock', 'stock.costs', 'invoices.view', 'invoices.manage', 'clients.view', 'clients.manage', 'partners.view',
     'exports.download',
   ],
   cashier: ['sales.create', 'sales.view_own', 'stock.view', 'clients.view', 'expenses.create'],
-  stock_manager: ['stock.view', 'stock.edit', 'stock.restock'],
-  accountant: ['wallet.view_balance', 'analytics.view', 'expenses.view', 'invoices.view', 'sales.view_all', 'exports.download'],
+  stock_manager: ['stock.view', 'stock.edit', 'stock.restock', 'stock.costs'],
+  accountant: ['stock.costs', 'wallet.view_balance', 'analytics.view', 'expenses.view', 'invoices.view', 'sales.view_all', 'exports.download'],
 }
 
 const canFor = (perms: string[]) => (p: string) => perms.includes(p)

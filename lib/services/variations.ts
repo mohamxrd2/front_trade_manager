@@ -15,6 +15,7 @@ export interface Variation {
   name: string
   quantity: number
   price: number
+  /** Prix d'achat — absent de la réponse sans la permission stock.costs. */
   cost_price?: number | null
   low_stock_threshold?: number | null
   image?: string | null
