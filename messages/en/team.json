@@ -124,6 +124,10 @@
       "restock": {
         "label": "Restock",
         "description": "Can add stock to items"
+      },
+      "costs": {
+        "label": "See purchase prices",
+        "description": "Sees and edits the purchase price of items"
       }
     },
     "expenses": {

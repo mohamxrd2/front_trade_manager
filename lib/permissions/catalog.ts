@@ -38,6 +38,7 @@ export const PERMISSION_CATALOG: PermissionDef[] = [
   { key: 'stock.view', group: 'stock', labelKey: 'team.permission.stock.view.label', descriptionKey: 'team.permission.stock.view.description' },
   { key: 'stock.edit', group: 'stock', labelKey: 'team.permission.stock.edit.label', descriptionKey: 'team.permission.stock.edit.description' },
   { key: 'stock.restock', group: 'stock', labelKey: 'team.permission.stock.restock.label', descriptionKey: 'team.permission.stock.restock.description' },
+  { key: 'stock.costs', group: 'stock', labelKey: 'team.permission.stock.costs.label', descriptionKey: 'team.permission.stock.costs.description' },
 
   { key: 'expenses.create', group: 'finance', labelKey: 'team.permission.expenses.create.label', descriptionKey: 'team.permission.expenses.create.description' },
   { key: 'expenses.view', group: 'finance', labelKey: 'team.permission.expenses.view.label', descriptionKey: 'team.permission.expenses.view.description' },
