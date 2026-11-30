@@ -101,7 +101,9 @@ test('format court (999 999 999 999 à 320 px) : le montant complet au toucher',
 })
 
 test('WebKit : /wallet avec 999 999 999 partout', async ({ page, browserName }) => {
-  test.fixme(browserName === 'webkit', 'La page se bloque dans WebKit avec ces montants simulés, déjà avant fix/kpi-overflow — à analyser à part.')
+  // Propre à WebKit (Chromium : couvert par les tests ci-dessus).
+  test.skip(browserName !== 'webkit')
+  test.fixme(true, 'La page se bloque dans WebKit avec ces montants simulés, déjà avant fix/kpi-overflow — à analyser à part.')
   await page.setViewportSize({ width: 390, height: 844 })
   await withBigAmounts(page)
   await page.goto('/wallet')
