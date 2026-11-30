@@ -6,7 +6,9 @@
     "rejected": "{count, plural, one {# envoi refusé} other {# envois refusés}}",
     "syncing": "Synchronisation…",
     "upToDate": "À jour",
-    "aria": "État de la synchronisation : {{status}}"
+    "aria": "État de la synchronisation : {{status}}",
+    "noInternet": "Pas de connexion Internet",
+    "serverUnreachable": "Serveur injoignable"
   },
   "savedOffline": "Vente enregistrée sur le téléphone — envoyée dès le retour du réseau",
   "pendingReview": "{count, plural, one {# vente envoyée attend la validation du propriétaire} other {# ventes envoyées attendent la validation du propriétaire}}",

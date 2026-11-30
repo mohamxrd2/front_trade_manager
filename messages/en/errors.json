@@ -19,6 +19,8 @@
     "validation": "Invalid data.",
     "csrf": "Security token expired. Refresh the page.",
     "unknown": "An unexpected error occurred.",
-    "reference": "(ref. {{id}})"
+    "reference": "(ref. {{id}})",
+    "noInternet": "No Internet connection. Check your network, then try again.",
+    "serverUnreachable": "Server unreachable. The Internet works, but Waelly isn't responding right now. Try again in a moment."
   }
 }
