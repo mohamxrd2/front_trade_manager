@@ -30,6 +30,7 @@ import { Amount } from '@/components/waelly/amount'
 import { computeKpiDelta } from '@/lib/analytics/kpi-delta'
 import { Button, Card, CardTitle, KpiCard, SegmentedControl, FilterChips } from '@/components/waelly'
 import { FitText } from '@/components/waelly/fit-text'
+import { useAmountVisibility } from '@/contexts/AmountVisibilityContext'
 import { FitNumber } from '@/components/waelly/fit-number'
 import { useTranslation } from '@/lib/i18n/hooks/useTranslation'
 import { formatDate, formatNumber } from '@/lib/i18n/format'
@@ -124,6 +125,8 @@ const pctFmt = (n: number, language: AppLanguage) => formatNumber(Math.abs(n), l
 
 function short(n: number, language: AppLanguage): string {
   const decimalSeparator = language === 'en' ? '.' : ','
+  // Milliards : « 1,2 Md » / « 1.2 B » (avant : « 1000,0 M »).
+  if (Math.abs(n) >= 999_950_000) return `${(Math.round(n / 100_000_000) / 10).toFixed(1).replace('.', decimalSeparator)} ${language === 'en' ? 'B' : 'Md'}`
   if (Math.abs(n) >= 1_000_000) return `${(Math.round(n / 100_000) / 10).toFixed(1).replace('.', decimalSeparator)} M`
   if (Math.abs(n) >= 1_000) return `${Math.round(n / 1_000)}k`
   return String(Math.round(n))
@@ -342,6 +345,7 @@ function kpiDeltaPct(change: number | undefined, goodWhenIncreasing: boolean, la
 
 export default function AnalyticsPage() {
   const { t, language } = useTranslation()
+  const { hidden: amountsHidden } = useAmountVisibility()
   const router = useRouter()
   const queryClient = useQueryClient()
   const searchParams = useSearchParams()
@@ -796,7 +800,7 @@ export default function AnalyticsPage() {
               ) : donutData.length > 0 ? (
                 <CategoryDonut
                   data={donutData}
-                  centerValue={short(summary?.kpis.revenue.value ?? 0, language)}
+                  centerValue={<Amount value={summary?.kpis.revenue.value ?? 0} />}
                   centerLabel={t('analytics.page.totalSalesLabel')}
                 />
               ) : (
@@ -864,7 +868,10 @@ export default function AnalyticsPage() {
             }}
           >
             <h2 className="text-lg font-bold">{t('analytics.page.forecastTitle')}</h2>
-            <span className="text-[34px] font-extrabold tracking-tight">≈ {short(forecastNextMonth, language)} F</span>
+            <span className="text-[34px] font-extrabold tracking-tight">
+              {/* Estimation arrondie ; masquée avec les autres montants (œil). */}
+              <FitText>≈ {amountsHidden ? '••••••' : short(forecastNextMonth, language)} F</FitText>
+            </span>
             <p className="text-sm leading-relaxed" style={{ color: '#DCDCF7' }}>
               {t('analytics.page.forecastDescription', { month: nextMonthLabel })}
             </p>
@@ -1072,7 +1079,7 @@ export default function AnalyticsPage() {
             ) : donutData.length > 0 ? (
               <CategoryDonut
                 data={donutData}
-                centerValue={short(summary?.kpis.revenue.value ?? 0, language)}
+                centerValue={<Amount value={summary?.kpis.revenue.value ?? 0} />}
                 centerLabel={t('analytics.page.totalSalesLabel')}
                 size={128}
                 layout="row"

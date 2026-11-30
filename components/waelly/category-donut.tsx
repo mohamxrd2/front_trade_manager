@@ -4,6 +4,7 @@ import * as React from "react"
 import { Cell, Pie, PieChart, ResponsiveContainer } from "recharts"
 
 import { cn } from "@/lib/utils"
+import { FitText } from "@/components/waelly/fit-text"
 
 /**
  * Anneau des catégories — design/DESIGN.md § 9 et maquette Web-Tableau.dc.html.
@@ -79,7 +80,11 @@ function CategoryDonut({
           </PieChart>
         </ResponsiveContainer>
         <div className="pointer-events-none absolute inset-6 flex flex-col items-center justify-center rounded-full bg-surface">
-          <span className="text-lg font-bold text-ink">{centerValue}</span>
+          {/* Montant du centre : jamais hors de l'anneau (réduit, puis format
+              court avec le montant complet au survol / toucher). */}
+          <span className="pointer-events-auto w-full px-4 text-lg font-bold text-ink">
+            <FitText className="text-center">{centerValue}</FitText>
+          </span>
           <span className="text-xs text-subtle">{centerLabel}</span>
         </div>
       </div>

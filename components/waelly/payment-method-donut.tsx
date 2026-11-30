@@ -5,6 +5,7 @@ import { Cell, Pie, PieChart, ResponsiveContainer, Sector } from 'recharts'
 import type { PieSectorDataItem } from 'recharts/types/polar/Pie'
 
 import { Amount } from './amount'
+import { FitText } from './fit-text'
 import { PAYMENT_METHODS, type PaymentMethod } from '@/lib/payments/methods'
 import type { PaymentMethodRow } from '@/lib/services/analytics'
 import { useTranslation } from '@/lib/i18n/hooks/useTranslation'
@@ -89,8 +90,10 @@ function PaymentMethodDonut({ rows, totalRevenue, onSelect, size = 180 }: Paymen
         </PieChart>
       </ResponsiveContainer>
       <div className="pointer-events-none absolute inset-7 flex flex-col items-center justify-center rounded-full bg-surface text-center">
-        <span className="text-lg font-bold text-ink">
-          <Amount value={totalRevenue} />
+        <span className="pointer-events-auto w-full px-4 text-lg font-bold text-ink">
+          <FitText className="text-center">
+            <Amount value={totalRevenue} />
+          </FitText>
         </span>
         <span className="text-xs text-subtle">{t('analytics.page.paymentMethods.totalLabel')}</span>
       </div>
