@@ -111,7 +111,14 @@ export default function NewTransactionPage() {
             <PrinterStatus />
           </div>
         ) : null}
-        <SegmentedControl options={modeOptions} value={mode} onChange={(v) => setMode(v as 'sale' | 'expense')} />
+        {/* ml-auto : sur un écran étroit (320 px), seul sur sa ligne, il va à
+            droite — le bouton Fermer, fixe à gauche, ne le recouvre plus. */}
+        <SegmentedControl
+          className="ml-auto"
+          options={modeOptions}
+          value={mode}
+          onChange={(v) => setMode(v as 'sale' | 'expense')}
+        />
       </div>
 
       {mode === 'sale' ? (

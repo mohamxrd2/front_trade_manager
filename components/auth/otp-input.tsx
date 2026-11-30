@@ -103,7 +103,7 @@ export function OtpInput({
   }
 
   return (
-    <fieldset disabled={disabled} className="m-0 border-0 p-0">
+    <fieldset disabled={disabled} className="m-0 min-w-0 border-0 p-0">
       <legend className={legendClassName}>{legend}</legend>
       <div className={cn('flex', containerClassName)}>
         {digits.map((digit, i) => (
@@ -122,7 +122,9 @@ export function OtpInput({
             onKeyDown={(e) => handleKeyDown(i, e)}
             onPaste={handlePaste}
             className={cn(
-              'border text-center font-bold text-ink outline-none transition-colors',
+              // min-w-0 : sur un écran étroit (320 px), les cases rétrécissent
+              // à parts égales au lieu de dépasser de l'écran.
+              'min-w-0 border text-center font-bold text-ink outline-none transition-colors',
               error
                 ? 'border-2 border-danger motion-safe:animate-[otp-shake_0.3s_ease-in-out]'
                 : 'border-line-strong focus:border-2 focus:border-brand-500',
