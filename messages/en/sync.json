@@ -1,0 +1,61 @@
+{
+  "status": {
+    "offline": "Offline",
+    "pendingSales": "{count, plural, one {# sale waiting} other {# sales waiting}}",
+    "pendingOperations": "{count, plural, one {# operation waiting} other {# operations waiting}}",
+    "rejected": "{count, plural, one {# upload refused} other {# uploads refused}}",
+    "syncing": "Syncing…",
+    "upToDate": "Up to date",
+    "aria": "Sync status: {{status}}"
+  },
+  "savedOffline": "Sale saved on the phone — it will be sent as soon as the network is back",
+  "pendingReview": "{count, plural, one {# sent sale is waiting for the owner's approval} other {# sent sales are waiting for the owner's approval}}",
+  "pending": {
+    "title": "Pending sales",
+    "subtitle": "{count, plural, one {# operation saved on this phone is not on the server yet} other {# operations saved on this phone are not on the server yet}}",
+    "back": "Back",
+    "empty": "Everything has been sent",
+    "emptyHint": "Sales made without a network appear here until they are sent.",
+    "offlineHint": "Offline: sent automatically as soon as the network is back.",
+    "statusPending": "Waiting",
+    "statusRejected": "Refused",
+    "ticket": "Ticket {{code}}",
+    "recordedOn": "Saved on {{date}}",
+    "attempts": "{count, plural, one {# attempt} other {# attempts}}",
+    "newClient": "New client",
+    "retry": "Retry",
+    "delete": "Delete",
+    "sendNow": "Send now",
+    "reason": {
+      "forbidden": "Refused: you are no longer allowed to record this operation.",
+      "validation": "Refused: some information was not accepted by the server.",
+      "id_conflict": "Refused: this identifier is already used by another operation.",
+      "server_error": "Server error — send again later."
+    },
+    "deleteDialog": {
+      "title": "Delete this operation?",
+      "description": "It will never be sent to the server and will disappear from this phone. The displayed stock will be restored.",
+      "confirm": "Delete",
+      "keep": "Keep"
+    }
+  },
+  "signOutBlocked": {
+    "title": "Can’t sign out",
+    "offlineSales": "{count, plural, one {# sale not sent yet. Reconnect to the Internet to send it before signing out.} other {# sales not sent yet. Reconnect to the Internet to send them before signing out.}}",
+    "offlineOperations": "{count, plural, one {# operation not sent yet. Reconnect to the Internet to send it before signing out.} other {# operations not sent yet. Reconnect to the Internet to send them before signing out.}}",
+    "rejected": "{count, plural, one {# operation was rejected by the server. Fix or delete it in “Pending sales” before signing out.} other {# operations were rejected by the server. Fix or delete them in “Pending sales” before signing out.}}",
+    "ok": "Got it",
+    "seePending": "See pending sales",
+    "force": "Force sign-out"
+  },
+  "signOutForce": {
+    "title": "These operations will be lost",
+    "description": "{count, plural, one {# unsent operation, totalling {{amount}}, will be permanently deleted from this phone. It will never be recorded on the server.} other {# unsent operations, totalling {{amount}}, will be permanently deleted from this phone. They will never be recorded on the server.}}",
+    "cancel": "Keep the sales",
+    "continue": "Continue",
+    "confirmTitle": "Final confirmation",
+    "confirmDescription": "Permanently delete {{amount}} of unsent sales and sign out? This cannot be undone.",
+    "confirm": "Delete and sign out"
+  },
+  "foreignQueue": "{count, plural, one {# operation from another account is kept on this phone. It will be sent when a user of that account signs in.} other {# operations from another account are kept on this phone. They will be sent when a user of that account signs in.}}"
+}

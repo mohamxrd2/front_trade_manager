@@ -1,0 +1,61 @@
+{
+  "status": {
+    "offline": "Hors ligne",
+    "pendingSales": "{count, plural, one {# vente en attente} other {# ventes en attente}}",
+    "pendingOperations": "{count, plural, one {# opération en attente} other {# opérations en attente}}",
+    "rejected": "{count, plural, one {# envoi refusé} other {# envois refusés}}",
+    "syncing": "Synchronisation…",
+    "upToDate": "À jour",
+    "aria": "État de la synchronisation : {{status}}"
+  },
+  "savedOffline": "Vente enregistrée sur le téléphone — envoyée dès le retour du réseau",
+  "pendingReview": "{count, plural, one {# vente envoyée attend la validation du propriétaire} other {# ventes envoyées attendent la validation du propriétaire}}",
+  "pending": {
+    "title": "Ventes en attente",
+    "subtitle": "{count, plural, one {# opération enregistrée sur ce téléphone n’est pas encore sur le serveur} other {# opérations enregistrées sur ce téléphone ne sont pas encore sur le serveur}}",
+    "back": "Retour",
+    "empty": "Tout est envoyé",
+    "emptyHint": "Les ventes faites sans réseau apparaissent ici jusqu’à leur envoi.",
+    "offlineHint": "Hors ligne : envoi automatique dès le retour du réseau.",
+    "statusPending": "En attente",
+    "statusRejected": "Refusée",
+    "ticket": "Ticket {{code}}",
+    "recordedOn": "Enregistrée le {{date}}",
+    "attempts": "{count, plural, one {# essai} other {# essais}}",
+    "newClient": "Nouveau client",
+    "retry": "Réessayer",
+    "delete": "Supprimer",
+    "sendNow": "Envoyer maintenant",
+    "reason": {
+      "forbidden": "Refusée : vous n’avez plus le droit d’enregistrer cette opération.",
+      "validation": "Refusée : des informations ne sont pas acceptées par le serveur.",
+      "id_conflict": "Refusée : cet identifiant est déjà utilisé par une autre opération.",
+      "server_error": "Erreur du serveur — renvoyez plus tard."
+    },
+    "deleteDialog": {
+      "title": "Supprimer cette opération ?",
+      "description": "Elle ne sera jamais envoyée au serveur et disparaîtra de ce téléphone. Le stock affiché sera remis.",
+      "confirm": "Supprimer",
+      "keep": "Garder"
+    }
+  },
+  "signOutBlocked": {
+    "title": "Déconnexion impossible",
+    "offlineSales": "{count, plural, one {# vente pas encore envoyée. Reconnectez-vous à Internet pour l’envoyer avant de vous déconnecter.} other {# ventes pas encore envoyées. Reconnectez-vous à Internet pour les envoyer avant de vous déconnecter.}}",
+    "offlineOperations": "{count, plural, one {# opération pas encore envoyée. Reconnectez-vous à Internet pour l’envoyer avant de vous déconnecter.} other {# opérations pas encore envoyées. Reconnectez-vous à Internet pour les envoyer avant de vous déconnecter.}}",
+    "rejected": "{count, plural, one {# opération a été refusée par le serveur. Corrigez-la ou supprimez-la dans « Ventes en attente » avant de vous déconnecter.} other {# opérations ont été refusées par le serveur. Corrigez-les ou supprimez-les dans « Ventes en attente » avant de vous déconnecter.}}",
+    "ok": "Compris",
+    "seePending": "Voir les ventes en attente",
+    "force": "Forcer la déconnexion"
+  },
+  "signOutForce": {
+    "title": "Ces opérations seront perdues",
+    "description": "{count, plural, one {# opération non envoyée, pour un total de {{amount}}, sera définitivement supprimée de ce téléphone. Elle ne sera jamais enregistrée sur le serveur.} other {# opérations non envoyées, pour un total de {{amount}}, seront définitivement supprimées de ce téléphone. Elles ne seront jamais enregistrées sur le serveur.}}",
+    "cancel": "Garder les ventes",
+    "continue": "Continuer",
+    "confirmTitle": "Dernière confirmation",
+    "confirmDescription": "Supprimer définitivement {{amount}} de ventes non envoyées et se déconnecter ? Cette action est irréversible.",
+    "confirm": "Supprimer et se déconnecter"
+  },
+  "foreignQueue": "{count, plural, one {# opération d’un autre compte est gardée sur ce téléphone. Elle sera envoyée à la connexion d’un utilisateur de ce compte.} other {# opérations d’un autre compte sont gardées sur ce téléphone. Elles seront envoyées à la connexion d’un utilisateur de ce compte.}}"
+}
