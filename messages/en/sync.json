@@ -1,0 +1,48 @@
+{
+  "status": {
+    "offline": "Offline",
+    "pendingSales": "{count, plural, one {# sale waiting} other {# sales waiting}}",
+    "pendingOperations": "{count, plural, one {# operation waiting} other {# operations waiting}}",
+    "rejected": "{count, plural, one {# upload refused} other {# uploads refused}}",
+    "syncing": "Syncing…",
+    "upToDate": "Up to date",
+    "aria": "Sync status: {{status}}"
+  },
+  "savedOffline": "Sale saved on the phone — it will be sent as soon as the network is back",
+  "pendingReview": "{count, plural, one {# sent sale is waiting for the owner's approval} other {# sent sales are waiting for the owner's approval}}",
+  "pending": {
+    "title": "Pending sales",
+    "subtitle": "{count, plural, one {# operation saved on this phone is not on the server yet} other {# operations saved on this phone are not on the server yet}}",
+    "back": "Back",
+    "empty": "Everything has been sent",
+    "emptyHint": "Sales made without a network appear here until they are sent.",
+    "offlineHint": "Offline: sent automatically as soon as the network is back.",
+    "statusPending": "Waiting",
+    "statusRejected": "Refused",
+    "ticket": "Ticket {{code}}",
+    "recordedOn": "Saved on {{date}}",
+    "attempts": "{count, plural, one {# attempt} other {# attempts}}",
+    "newClient": "New client",
+    "retry": "Retry",
+    "delete": "Delete",
+    "sendNow": "Send now",
+    "reason": {
+      "forbidden": "Refused: you are no longer allowed to record this operation.",
+      "validation": "Refused: some information was not accepted by the server.",
+      "id_conflict": "Refused: this identifier is already used by another operation.",
+      "server_error": "Server error — send again later."
+    },
+    "deleteDialog": {
+      "title": "Delete this operation?",
+      "description": "It will never be sent to the server and will disappear from this phone. The displayed stock will be restored.",
+      "confirm": "Delete",
+      "keep": "Keep"
+    }
+  },
+  "signOutPending": {
+    "title": "Some sales have not been sent yet",
+    "description": "{count, plural, one {# operation is not on the server yet. Signing out will permanently delete it from this phone.} other {# operations are not on the server yet. Signing out will permanently delete them from this phone.}}",
+    "confirm": "Sign out anyway",
+    "keep": "Stay signed in"
+  }
+}

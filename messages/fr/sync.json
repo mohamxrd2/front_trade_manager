@@ -1,0 +1,48 @@
+{
+  "status": {
+    "offline": "Hors ligne",
+    "pendingSales": "{count, plural, one {# vente en attente} other {# ventes en attente}}",
+    "pendingOperations": "{count, plural, one {# opération en attente} other {# opérations en attente}}",
+    "rejected": "{count, plural, one {# envoi refusé} other {# envois refusés}}",
+    "syncing": "Synchronisation…",
+    "upToDate": "À jour",
+    "aria": "État de la synchronisation : {{status}}"
+  },
+  "savedOffline": "Vente enregistrée sur le téléphone — envoyée dès le retour du réseau",
+  "pendingReview": "{count, plural, one {# vente envoyée attend la validation du propriétaire} other {# ventes envoyées attendent la validation du propriétaire}}",
+  "pending": {
+    "title": "Ventes en attente",
+    "subtitle": "{count, plural, one {# opération enregistrée sur ce téléphone n’est pas encore sur le serveur} other {# opérations enregistrées sur ce téléphone ne sont pas encore sur le serveur}}",
+    "back": "Retour",
+    "empty": "Tout est envoyé",
+    "emptyHint": "Les ventes faites sans réseau apparaissent ici jusqu’à leur envoi.",
+    "offlineHint": "Hors ligne : envoi automatique dès le retour du réseau.",
+    "statusPending": "En attente",
+    "statusRejected": "Refusée",
+    "ticket": "Ticket {{code}}",
+    "recordedOn": "Enregistrée le {{date}}",
+    "attempts": "{count, plural, one {# essai} other {# essais}}",
+    "newClient": "Nouveau client",
+    "retry": "Réessayer",
+    "delete": "Supprimer",
+    "sendNow": "Envoyer maintenant",
+    "reason": {
+      "forbidden": "Refusée : vous n’avez plus le droit d’enregistrer cette opération.",
+      "validation": "Refusée : des informations ne sont pas acceptées par le serveur.",
+      "id_conflict": "Refusée : cet identifiant est déjà utilisé par une autre opération.",
+      "server_error": "Erreur du serveur — renvoyez plus tard."
+    },
+    "deleteDialog": {
+      "title": "Supprimer cette opération ?",
+      "description": "Elle ne sera jamais envoyée au serveur et disparaîtra de ce téléphone. Le stock affiché sera remis.",
+      "confirm": "Supprimer",
+      "keep": "Garder"
+    }
+  },
+  "signOutPending": {
+    "title": "Des ventes ne sont pas encore envoyées",
+    "description": "{count, plural, one {# opération n’est pas encore sur le serveur. Se déconnecter la supprimera définitivement de ce téléphone.} other {# opérations ne sont pas encore sur le serveur. Se déconnecter les supprimera définitivement de ce téléphone.}}",
+    "confirm": "Se déconnecter quand même",
+    "keep": "Rester connecté"
+  }
+}
