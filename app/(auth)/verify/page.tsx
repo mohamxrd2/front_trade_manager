@@ -98,7 +98,9 @@ function VerifyPageInner() {
         )
       }
     },
-    [email, isVerifying, router, verifyRegistration]
+    // `t` : messages d'erreur dans la langue active (identité stable tant que
+    // la langue ne change pas — voir useTranslation).
+    [email, isVerifying, router, verifyRegistration, t]
   )
 
   const handleManualSubmit = (e: React.FormEvent) => {
