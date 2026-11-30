@@ -1,4 +1,4 @@
-import type { Transaction } from '@/lib/services/transactions'
+import type { OperationReview, Transaction } from '@/lib/services/transactions'
 import { getTransactionVisual } from './transaction-visual'
 
 type TranslateFn = (key: string, params?: Record<string, string | number>) => string
@@ -31,6 +31,8 @@ export interface OperationGroup {
   lines: Transaction[]
   /** Auteur réel de l'opération (même sur toutes les lignes d'un panier) — `null` si non chargé côté serveur. */
   createdBy: { id: string; name: string | null; role: string | null } | null
+  /** Étape D5 — état hors ligne de l'opération (même sur toutes ses lignes). */
+  review: OperationReview | null
 }
 
 export function groupTransactionsByOperation(transactions: Transaction[]): OperationGroup[] {
@@ -59,6 +61,7 @@ export function groupTransactionsByOperation(transactions: Transaction[]): Opera
         amount: tx.amount ?? 0,
         lines: [tx],
         createdBy: tx.createdBy ?? null,
+        review: tx.operationReview ?? null,
       })
     }
   }

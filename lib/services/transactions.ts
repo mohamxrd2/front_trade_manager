@@ -41,6 +41,8 @@ export interface ApiTransaction {
   operation_code?: string | null
   /** Chantier "Équipe" étape 3 — { id, name, role } de l'auteur réel (Transaction::getCreatedByAttribute()) ; `null` si non chargé côté serveur (voir ce commentaire backend). */
   created_by?: { id: string; name: string | null; role: string | null } | null
+  /** Étape D5 — état de l'opération reçue hors ligne (Transaction::getOperationReviewAttribute()) ; `null` pour une opération ordinaire. */
+  operation_review?: OperationReview | null
   created_at: string
   updated_at: string
   article?: {
@@ -80,6 +82,20 @@ export interface Transaction {
   operation_id?: string | null
   operation_code?: string | null
   createdBy?: { id: string; name: string | null; role: string | null } | null
+  operationReview?: OperationReview | null
+}
+
+/**
+ * Étape D5 — vente reçue hors ligne : « à valider » (raisons séparées par une
+ * virgule côté serveur : too_old, future_date, article_deleted,
+ * variation_deleted), écart avec le prix catalogue, stock devenu négatif.
+ */
+export interface OperationReview {
+  review_status: 'pending' | 'validated' | 'cancelled' | null
+  review_reason: string | null
+  price_mismatch: boolean
+  stock_conflict: boolean
+  offline_code: string | null
 }
 
 /**
@@ -218,6 +234,7 @@ function mapApiTransactionToTransaction(apiTransaction: ApiTransaction): Transac
     operation_id: apiTransaction.operation_id ?? null,
     operation_code: apiTransaction.operation_code ?? null,
     createdBy: apiTransaction.created_by ?? null,
+    operationReview: apiTransaction.operation_review ?? null,
   }
 }
 
