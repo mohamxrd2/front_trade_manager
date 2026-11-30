@@ -10,6 +10,8 @@ vi.mock("sonner", () => ({
   },
 }))
 
+vi.mock("@/components/theme-provider", () => ({ useTheme: () => ({ theme: "dark" }) }))
+
 import { AppToaster } from "./app-toaster"
 
 function mockScreen(phone: boolean) {
@@ -30,7 +32,13 @@ describe("AppToaster", () => {
   it("téléphone : toasts en haut (ne couvrent jamais « Encaisser » ni les onglets)", () => {
     mockScreen(true)
     render(<AppToaster />)
-    expect(toasterProps).toHaveBeenLastCalledWith(expect.objectContaining({ position: "top-center", richColors: true }))
+    expect(toasterProps).toHaveBeenLastCalledWith(expect.objectContaining({ position: "top-center", richColors: true, theme: "dark" }))
+  })
+
+  it("thème de l’app transmis (toast sombre en thème sombre)", () => {
+    mockScreen(true)
+    render(<AppToaster />)
+    expect(toasterProps).toHaveBeenLastCalledWith(expect.objectContaining({ theme: "dark", icons: expect.objectContaining({ error: expect.anything() }) }))
   })
 
   it("ordinateur : inchangé, en bas à droite", () => {
