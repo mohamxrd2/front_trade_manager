@@ -79,7 +79,18 @@ for (const width of [320, 390, 1440]) {
           await expect(page.locator('[data-slot="fit-text"]:visible').first()).toBeVisible({ timeout: 20000 })
           await page.waitForTimeout(800)
           expect(await overflowing(page), path).toEqual([])
-          if (hidden) await expect(page.locator('[data-compact]')).toHaveCount(0)
+          if (hidden) {
+            await expect(page.locator('[data-compact]')).toHaveCount(0)
+            // Centres des donuts et prévision : jamais de chiffre quand l'œil est fermé.
+            const revealed = await page.evaluate(() =>
+              [...document.querySelectorAll<HTMLElement>('.recharts-responsive-container ~ div.rounded-full, .recharts-responsive-container + div')]
+                .filter((e) => e.offsetParent !== null)
+                .map((e) => (e.firstElementChild as HTMLElement | null)?.innerText ?? '')
+                .concat([...document.querySelectorAll<HTMLElement>('span')].filter((e) => e.offsetParent !== null && e.innerText.startsWith('≈')).map((e) => e.innerText))
+                .filter((txt) => /\d/.test(txt))
+            )
+            expect(revealed, path).toEqual([])
+          }
         }
         await page.unrouteAll({ behavior: 'ignoreErrors' })
       })
