@@ -7,7 +7,7 @@ import { SettingsProvider } from "@/contexts/SettingsContext";
 import { LanguageProvider } from "@/lib/i18n/context/LanguageContext";
 import type { AppLanguage } from "@/lib/i18n/current-language";
 import { resolveInitialLanguage } from "@/lib/i18n/resolve-initial-language";
-import { Toaster } from "sonner";
+import { AppToaster } from "@/components/app-toaster";
 import { Providers } from "@/app/providers";
 import { StaleClientListener } from "@/components/stale-client-listener";
 import { AccountMismatchListener } from "@/components/account-mismatch-listener";
@@ -114,7 +114,7 @@ export default async function RootLayout({
               <LanguageProvider initialLanguage={initialLanguage}>
                 <Providers>
                   {children}
-                  <Toaster position="bottom-right" richColors />
+                  <AppToaster />
                   <StaleClientListener />
                   <AccountMismatchListener />
                   <SessionSwitchListener />
