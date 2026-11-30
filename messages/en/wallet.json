@@ -310,7 +310,9 @@
       "too_old": "Received more than 7 days after the sale",
       "future_date": "Phone date in the future",
       "article_deleted": "Item deleted in the meantime",
-      "variation_deleted": "Variant deleted in the meantime"
+      "variation_deleted": "Variant deleted in the meantime",
+      "seller_suspended": "Seller suspended since the sale",
+      "seller_permission_revoked": "Seller’s permission to sell removed since the sale"
     },
     "cancelDialog": {
       "title": "Cancel this sale?",

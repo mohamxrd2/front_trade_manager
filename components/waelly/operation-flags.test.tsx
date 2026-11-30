@@ -52,6 +52,13 @@ describe('badges d’une vente reçue hors ligne (étape D5)', () => {
     ])
   })
 
+  test('raisons liées au vendeur d’origine (synchro) : suspendu, permission retirée', () => {
+    expect(reviewReasonLabels(['seller_suspended', 'seller_permission_revoked'], t)).toEqual([
+      'Vendeur suspendu depuis la vente',
+      'Permission de vendre retirée au vendeur depuis la vente',
+    ])
+  })
+
   test('détail : badges, raisons et code provisoire du ticket ; rien pour une opération ordinaire', () => {
     const { container, rerender } = render(<OperationReviewDetails operation={operation()} />)
     expect(container.innerHTML).toBe('')
