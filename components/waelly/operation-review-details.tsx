@@ -7,7 +7,7 @@ import type { Operation } from '@/lib/services/operations'
 import { useTranslation } from '@/lib/i18n/hooks/useTranslation'
 import { formatDate } from '@/lib/i18n/format'
 
-const KNOWN_REASONS = ['too_old', 'future_date', 'article_deleted', 'variation_deleted']
+const KNOWN_REASONS = ['too_old', 'future_date', 'article_deleted', 'variation_deleted', 'seller_suspended', 'seller_permission_revoked']
 
 /** Libellés des raisons « à valider » (inconnues ignorées). */
 export function reviewReasonLabels(reasons: string[], t: (key: string) => string): string[] {

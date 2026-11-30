@@ -310,7 +310,9 @@
       "too_old": "Reçue plus de 7 jours après la vente",
       "future_date": "Date du téléphone dans le futur",
       "article_deleted": "Article supprimé entre-temps",
-      "variation_deleted": "Variation supprimée entre-temps"
+      "variation_deleted": "Variation supprimée entre-temps",
+      "seller_suspended": "Vendeur suspendu depuis la vente",
+      "seller_permission_revoked": "Permission de vendre retirée au vendeur depuis la vente"
     },
     "cancelDialog": {
       "title": "Annuler cette vente ?",
