@@ -29,6 +29,8 @@ import { TreasurySection } from '@/components/waelly/treasury-section'
 import { Amount } from '@/components/waelly/amount'
 import { computeKpiDelta } from '@/lib/analytics/kpi-delta'
 import { Button, Card, CardTitle, KpiCard, SegmentedControl, FilterChips } from '@/components/waelly'
+import { FitText } from '@/components/waelly/fit-text'
+import { FitNumber } from '@/components/waelly/fit-number'
 import { useTranslation } from '@/lib/i18n/hooks/useTranslation'
 import { formatDate, formatNumber } from '@/lib/i18n/format'
 import type { AppLanguage } from '@/lib/i18n/current-language'
@@ -584,10 +586,10 @@ export default function AnalyticsPage() {
     },
     kpiRow(t('transactions.expenses'), summary ? <><Amount value={summary.kpis.expenses.value} /> F</> : '—', summary?.kpis.expenses, false),
     kpiRow(t('analytics.page.kpiNetProfit'), summary ? <><Amount value={summary.kpis.net_profit.value} /> F</> : '—', summary?.kpis.net_profit, true),
-    kpiRow(t('analytics.page.salesCountLabel'), summary ? formatNumber(summary.kpis.sales_count.value, language, { maximumFractionDigits: 0 }) : '—', summary?.kpis.sales_count, true),
+    kpiRow(t('analytics.page.salesCountLabel'), summary ? <FitNumber value={summary.kpis.sales_count.value} options={{ maximumFractionDigits: 0 }} /> : '—', summary?.kpis.sales_count, true),
     kpiRow(t('analytics.averageBasket'), summary ? <><Amount value={summary.kpis.average_basket.value} /> F</> : '—', summary?.kpis.average_basket, true),
-    kpiRow(t('analytics.page.itemsPerBasketLabel'), summary ? formatNumber(summary.kpis.items_per_basket.value, language, { maximumFractionDigits: 1 }) : '—', summary?.kpis.items_per_basket, true),
-    kpiRow(t('analytics.page.itemsSoldLabel'), summary ? formatNumber(summary.kpis.items_sold.value, language, { maximumFractionDigits: 0 }) : '—', summary?.kpis.items_sold, true),
+    kpiRow(t('analytics.page.itemsPerBasketLabel'), summary ? <FitNumber value={summary.kpis.items_per_basket.value} options={{ maximumFractionDigits: 1 }} /> : '—', summary?.kpis.items_per_basket, true),
+    kpiRow(t('analytics.page.itemsSoldLabel'), summary ? <FitNumber value={summary.kpis.items_sold.value} options={{ maximumFractionDigits: 0 }} /> : '—', summary?.kpis.items_sold, true),
   ]
 
   const compareRows = comparisons
@@ -735,10 +737,10 @@ export default function AnalyticsPage() {
                 k.hero ? (
                   <div
                     key={k.label}
-                    className="flex flex-col gap-2 rounded-hero bg-hero p-5 text-white shadow-hero"
+                    className="flex min-w-0 flex-col gap-2 rounded-hero bg-hero p-5 text-white shadow-hero"
                   >
                     <span className="text-[13px] text-navy-text">{k.label}</span>
-                    <span className="text-[28px] font-bold tracking-tight">{k.value}</span>
+                    <span className="text-[28px] font-bold tracking-tight"><FitText>{k.value}</FitText></span>
                     {k.delta ? <span className="text-[13px] font-bold" style={{ color: '#9FF0C4' }}>{k.delta}</span> : null}
                   </div>
                 ) : (
@@ -1012,9 +1014,9 @@ export default function AnalyticsPage() {
             ? [1, 2, 3, 4, 5, 6, 7].map((i) => <div key={i} className="h-[92px] animate-pulse rounded-tile bg-surface-soft" />)
             : summaryKpiCards.map((k) =>
                 k.hero ? (
-                  <div key={k.label} className="col-span-2 flex flex-col gap-2 rounded-hero bg-hero p-5 text-white shadow-hero">
+                  <div key={k.label} className="col-span-2 flex min-w-0 flex-col gap-2 rounded-hero bg-hero p-5 text-white shadow-hero">
                     <span className="text-[13px] text-navy-text">{k.label}</span>
-                    <span className="text-[28px] font-bold tracking-tight">{k.value}</span>
+                    <span className="text-[28px] font-bold tracking-tight"><FitText>{k.value}</FitText></span>
                     {k.delta ? <span className="text-[13px] font-bold" style={{ color: '#9FF0C4' }}>{k.delta}</span> : null}
                   </div>
                 ) : (
