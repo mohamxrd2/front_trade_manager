@@ -8,6 +8,7 @@ import { useQuery } from '@tanstack/react-query'
 import { Copy } from 'lucide-react'
 
 import type { Transaction } from '@/lib/services/transactions'
+import { OperationReviewDetails } from '@/components/waelly/operation-review-details'
 import { getOperation } from '@/lib/services/operations'
 import type { InvoiceLookupEntry } from '@/lib/hooks/useInvoiceLookup'
 import { isDeletableFromList } from '@/lib/transactions/can-delete'
@@ -202,6 +203,8 @@ function TransactionDetailSheet({ transaction, onOpenChange, invoiceEntry, onReq
               </span>
             </button>
           ) : null}
+
+          <OperationReviewDetails operation={operation} />
 
           {hasMultipleLines ? (
             <div className="flex flex-col divide-y divide-divider rounded-tile border border-line">

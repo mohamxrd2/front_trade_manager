@@ -94,4 +94,15 @@ describe('operationGroupTitle', () => {
     const groups = groupTransactionsByOperation([makeTx({ type: 'apport', name: 'Apport de fonds' })])
     expect(operationGroupTitle(groups[0], t)).toBe('Apport')
   })
+
+  test('étape D5 : l’état hors ligne de l’opération suit le groupe (null pour une opération ordinaire)', () => {
+    const review = { review_status: 'pending' as const, review_reason: 'too_old', price_mismatch: true, stock_conflict: false, offline_code: 'H-TEL1-0007' }
+    const groups = groupTransactionsByOperation([
+      makeTx({ id: 't1', operation_id: 'op-1', operationReview: review }),
+      makeTx({ id: 't2', operation_id: 'op-1', operationReview: review }),
+      makeTx({ id: 't3', operation_id: 'op-2' }),
+    ])
+    expect(groups[0].review).toEqual(review)
+    expect(groups[1].review).toBeNull()
+  })
 })

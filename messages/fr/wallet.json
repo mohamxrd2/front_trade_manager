@@ -278,5 +278,54 @@
     "connectAction": "Connecter l'imprimante",
     "shareAction": "Partager le ticket",
     "printFailed": "Le ticket n'a pas pu être imprimé"
+  },
+  "flags": {
+    "pending": "À valider",
+    "priceMismatch": "Écart de prix",
+    "stockConflict": "Stock négatif",
+    "offline": "Hors ligne"
+  },
+  "review": {
+    "title": "Ventes à valider",
+    "subtitle": "{count, plural, one {# vente reçue après une période hors ligne attend votre décision} other {# ventes reçues après une période hors ligne attendent votre décision}}",
+    "back": "Portefeuille",
+    "empty": "Aucune vente à valider",
+    "emptyHint": "Les ventes reçues plus de 7 jours après leur date, ou dont l’article a été supprimé entre-temps, apparaîtront ici.",
+    "banner": "{count, plural, one {# vente à valider} other {# ventes à valider}}",
+    "bannerHint": "Reçues après une période hors ligne",
+    "bannerAction": "Voir",
+    "flaggedHint": "{count, plural, one {# vente signalée (écart de prix ou stock négatif)} other {# ventes signalées (écart de prix ou stock négatif)}}",
+    "validate": "Valider",
+    "cancel": "Annuler la vente",
+    "validated": "Vente validée",
+    "cancelled": "Vente annulée — le stock a été remis",
+    "readOnly": "Seul le propriétaire peut valider ou annuler une vente.",
+    "soldOn": "Vendue le {{date}}",
+    "phoneDate": "Date indiquée par le téléphone : {{date}}",
+    "offlineCode": "Ticket {{code}}",
+    "by": "par {{name}}",
+    "catalogPrice": "Catalogue : {{price}}",
+    "shortfall": "{count, plural, one {# manquant en stock} other {# manquants en stock}}",
+    "reason": {
+      "too_old": "Reçue plus de 7 jours après la vente",
+      "future_date": "Date du téléphone dans le futur",
+      "article_deleted": "Article supprimé entre-temps",
+      "variation_deleted": "Variation supprimée entre-temps"
+    },
+    "cancelDialog": {
+      "title": "Annuler cette vente ?",
+      "description": "Le stock sera remis et la vente retirée de tous les totaux. Votre décision est notée avec la raison.",
+      "reasonLabel": "Raison",
+      "reasonPlaceholder": "Ex. vente saisie deux fois",
+      "reasonHint": "3 caractères minimum",
+      "confirm": "Annuler la vente",
+      "keep": "Garder la vente"
+    },
+    "errors": {
+      "notPending": "Cette vente a déjà été traitée.",
+      "forbidden": "Seul le propriétaire peut valider ou annuler une vente.",
+      "reasonRequired": "Indiquez une raison (3 caractères minimum).",
+      "generic": "L’action n’a pas pu être enregistrée. Réessayez."
+    }
   }
 }

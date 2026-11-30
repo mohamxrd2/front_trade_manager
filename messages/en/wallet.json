@@ -278,5 +278,54 @@
     "connectAction": "Connect the printer",
     "shareAction": "Share the receipt",
     "printFailed": "The receipt couldn't be printed"
+  },
+  "flags": {
+    "pending": "To review",
+    "priceMismatch": "Price difference",
+    "stockConflict": "Negative stock",
+    "offline": "Offline"
+  },
+  "review": {
+    "title": "Sales to review",
+    "subtitle": "{count, plural, one {# sale received after an offline period is waiting for your decision} other {# sales received after an offline period are waiting for your decision}}",
+    "back": "Wallet",
+    "empty": "No sales to review",
+    "emptyHint": "Sales received more than 7 days after their date, or whose item was deleted in the meantime, will appear here.",
+    "banner": "{count, plural, one {# sale to review} other {# sales to review}}",
+    "bannerHint": "Received after an offline period",
+    "bannerAction": "View",
+    "flaggedHint": "{count, plural, one {# flagged sale (price difference or negative stock)} other {# flagged sales (price difference or negative stock)}}",
+    "validate": "Approve",
+    "cancel": "Cancel sale",
+    "validated": "Sale approved",
+    "cancelled": "Sale cancelled — stock has been restored",
+    "readOnly": "Only the owner can approve or cancel a sale.",
+    "soldOn": "Sold on {{date}}",
+    "phoneDate": "Date given by the phone: {{date}}",
+    "offlineCode": "Ticket {{code}}",
+    "by": "by {{name}}",
+    "catalogPrice": "Catalogue: {{price}}",
+    "shortfall": "{count, plural, one {# missing from stock} other {# missing from stock}}",
+    "reason": {
+      "too_old": "Received more than 7 days after the sale",
+      "future_date": "Phone date in the future",
+      "article_deleted": "Item deleted in the meantime",
+      "variation_deleted": "Variant deleted in the meantime"
+    },
+    "cancelDialog": {
+      "title": "Cancel this sale?",
+      "description": "Stock will be restored and the sale removed from all totals. Your decision is recorded with the reason.",
+      "reasonLabel": "Reason",
+      "reasonPlaceholder": "E.g. sale entered twice",
+      "reasonHint": "At least 3 characters",
+      "confirm": "Cancel sale",
+      "keep": "Keep sale"
+    },
+    "errors": {
+      "notPending": "This sale has already been handled.",
+      "forbidden": "Only the owner can approve or cancel a sale.",
+      "reasonRequired": "Enter a reason (at least 3 characters).",
+      "generic": "The action could not be saved. Please try again."
+    }
   }
 }

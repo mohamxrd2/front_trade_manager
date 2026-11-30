@@ -75,6 +75,8 @@ export const keys = {
     all: ['operations'] as const,
     list: (params?: Record<string, unknown>) => ['operations', 'list', params ?? {}] as const,
     detail: (id: string) => ['operations', 'detail', id] as const,
+    // Étape D5 — compteurs des ventes « à valider » / signalées.
+    reviewSummary: () => ['operations', 'review-summary'] as const,
   },
 
   analytics: {

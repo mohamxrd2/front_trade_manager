@@ -64,6 +64,17 @@ const KIND_STYLE: Record<Kind, { glyph: string; bg: string; text: string }> = {
   team: { glyph: '+', bg: 'bg-info-bg', text: 'text-info' },
 }
 
+/**
+ * Étape D5 — alerte « Stock négatif » (vente reçue hors ligne alors que le
+ * stock ne suffisait plus) : même catégorie stock, mais ton « danger » pour
+ * la distinguer d'un simple stock faible.
+ */
+function styleFor(n: { kind: Kind; type: Notification['type'] }) {
+  return n.kind === 'stock' && n.type === 'error'
+    ? { glyph: '!', bg: 'bg-danger-bg', text: 'text-danger' }
+    : KIND_STYLE[n.kind]
+}
+
 function buildPrefDefs(t: ReturnType<typeof useTranslation>['t']): { key: PrefKey; label: string }[] {
   return [
     { key: 'notify_stock_low', label: t('notifications.prefStockLow') },
@@ -321,7 +332,7 @@ export default function NotificationsPage() {
             ) : (
               <ul className="m-0 flex list-none flex-col gap-3 p-0">
                 {filteredList.map((n) => {
-                  const style = KIND_STYLE[n.kind]
+                  const style = styleFor(n)
                   return (
                     <li
                       key={n.id}
@@ -509,7 +520,7 @@ function MobileNotificationCard({
   const { t, language } = useTranslation()
   const [dragX, setDragX] = React.useState(0)
   const startX = React.useRef<number | null>(null)
-  const style = KIND_STYLE[n.kind]
+  const style = styleFor(n)
 
   return (
     <li

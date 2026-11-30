@@ -25,6 +25,8 @@ import { useDeleteTransactionFlow } from '@/lib/hooks/useDeleteTransactionFlow'
 import { isDeletableFromList } from '@/lib/transactions/can-delete'
 import { getTransactionVisual, paymentMethodIcon } from '@/lib/transactions/transaction-visual'
 import { paymentMethodMeta } from '@/lib/payments/methods'
+import { OperationFlags } from '@/components/waelly/operation-flags'
+import { ReviewBanner } from '@/components/waelly/review-banner'
 import { groupTransactionsByOperation, operationGroupTitle, type OperationGroup } from '@/lib/transactions/group-by-operation'
 import { isSearchableQuery } from '@/lib/transactions/search-query'
 import { buildWalletSearchUrl, parseWalletSearchUrl, hasActiveSearchFilters as computeHasActiveSearchFilters } from '@/lib/transactions/wallet-search-url'
@@ -633,6 +635,8 @@ export default function WalletPage() {
           ) : null}
         </div>
 
+        <ReviewBanner enabled={canViewAllSales} />
+
         <div className="flex flex-col gap-1.5 rounded-tile bg-[radial-gradient(120%_120%_at_100%_100%,#3A3AF0_0%,#1717A0_40%,#0A0A4A_85%)] p-3.5 text-white">
           <div className="flex items-center justify-between gap-2">
             <span className="text-[13px] text-navy-text">{t('wallet.list.balanceLabel', { period: periodLabel })}</span>
@@ -874,6 +878,12 @@ export default function WalletPage() {
                         {canViewAllSales && authorLabel(opGroup.createdBy, t) ? (
                           <span className="truncate text-xs text-subtle">{authorLabel(opGroup.createdBy, t)}</span>
                         ) : null}
+                        <OperationFlags
+                          className="pt-1"
+                          reviewStatus={opGroup.review?.review_status}
+                          priceMismatch={opGroup.review?.price_mismatch}
+                          stockConflict={opGroup.review?.stock_conflict}
+                        />
                       </span>
                       <span className={`shrink-0 text-sm font-bold ${visual.amountClassName}`}>
                         {visual.sign}
@@ -939,6 +949,8 @@ export default function WalletPage() {
             ) : null}
           </div>
         </div>
+
+        <ReviewBanner enabled={canViewAllSales} />
 
         <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
           <div className="flex flex-col gap-1.5 rounded-[24px] bg-[radial-gradient(120%_120%_at_100%_100%,#3A3AF0_0%,#1717A0_40%,#0A0A4A_85%)] p-5 text-white shadow-[0_14px_30px_rgba(16,16,120,0.24)]">
@@ -1198,7 +1210,14 @@ export default function WalletPage() {
                             </span>
                           </td>
                           <td className="px-2 py-2.5">
-                            <StatusBadge tone={visual.badgeTone} label={t(visual.labelKey)} />
+                            <span className="flex flex-wrap items-center gap-1.5">
+                              <StatusBadge tone={visual.badgeTone} label={t(visual.labelKey)} />
+                              <OperationFlags
+                                reviewStatus={opGroup.review?.review_status}
+                                priceMismatch={opGroup.review?.price_mismatch}
+                                stockConflict={opGroup.review?.stock_conflict}
+                              />
+                            </span>
                           </td>
                           <td className="whitespace-nowrap px-2 py-2.5 text-ink-3">
                             {formatDate(opGroup.date, language, 'D MMM · HH:mm')}
