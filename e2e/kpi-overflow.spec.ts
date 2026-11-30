@@ -67,14 +67,11 @@ async function overflowing(page: Page): Promise<string[]> {
 for (const width of [320, 390, 1440]) {
   for (const dark of [false, true]) {
     for (const hidden of [false, true]) {
-      test(`${width} px ${dark ? 'sombre' : 'clair'}${hidden ? ', montants masqués' : ''} : aucun chiffre ne déborde`, async ({ page, browserName }) => {
+      test(`${width} px ${dark ? 'sombre' : 'clair'}${hidden ? ', montants masqués' : ''} : aucun chiffre ne déborde`, async ({ page }) => {
         test.slow()
         await page.setViewportSize({ width, height: width >= 1024 ? 900 : 844 })
         await withBigAmounts(page, { dark, hidden })
-        // WebKit : /wallet se bloque avec ces montants simulés, déjà sur main
-        // (voir le test « fixme » plus bas) — vérifié sur Chromium.
-        const paths = browserName === 'webkit' ? ['/dashboard', '/analytics'] : ['/dashboard', '/wallet', '/analytics']
-        for (const path of paths) {
+        for (const path of ['/dashboard', '/wallet', '/analytics']) {
           await page.goto(path)
           await expect(page.locator('[data-slot="fit-text"]:visible').first()).toBeVisible({ timeout: 20000 })
           await page.waitForTimeout(800)
@@ -100,14 +97,28 @@ test('format court (999 999 999 999 à 320 px) : le montant complet au toucher',
   await page.unrouteAll({ behavior: 'ignoreErrors' })
 })
 
-test('WebKit : /wallet avec 999 999 999 partout', async ({ page, browserName }) => {
-  // Propre à WebKit (Chromium : couvert par les tests ci-dessus).
-  test.skip(browserName !== 'webkit')
-  test.fixme(true, 'La page se bloque dans WebKit avec ces montants simulés, déjà avant fix/kpi-overflow — à analyser à part.')
+test('Portefeuille avec 999 999 999 pages : la page répond tout de suite (Safari gelait)', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
-  await withBigAmounts(page)
+  await page.route('**/api/**', async (route) => {
+    try {
+      const res = await route.fetch()
+      let body: unknown
+      try {
+        body = (res.headers()['content-type'] ?? '').includes('json') ? JSON.parse(await res.text()) : undefined
+      } catch {
+        body = undefined
+      }
+      const walk = (n: unknown): unknown =>
+        Array.isArray(n) ? n.map(walk) : n && typeof n === 'object' ? Object.fromEntries(Object.entries(n).map(([k, v]) => [k, k === 'total_pages' ? 999999999 : walk(v)])) : n
+      await route.fulfill(body === undefined ? { response: res } : { response: res, json: walk(body) })
+    } catch {
+      // Test terminé pendant la requête.
+    }
+  })
   await page.goto('/wallet')
-  await expect(page.locator('[data-slot="fit-text"]:visible').first()).toBeVisible({ timeout: 20000 })
-  expect(await overflowing(page)).toEqual([])
+  await page.waitForTimeout(1500)
+  const t0 = Date.now()
+  await page.evaluate(() => 1)
+  expect(Date.now() - t0).toBeLessThan(1000)
   await page.unrouteAll({ behavior: 'ignoreErrors' })
 })

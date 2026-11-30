@@ -20,13 +20,24 @@ interface PaginationProps {
   className?: string
 }
 
+/**
+ * Pages affichées : 1, la courante ±1 et la dernière, dans l'ordre, sans
+ * doublon — calculées directement, quel que soit le nombre de pages. (Avant :
+ * une liste de TOUTES les pages filtrée ensuite — avec un nombre de pages
+ * énorme, Safari gelait et Chrome bloquait la page plusieurs secondes.)
+ */
+export function visiblePageNumbers(page: number, pageCount: number): number[] {
+  const last = Math.max(1, Math.floor(pageCount))
+  const current = Math.min(Math.max(1, Math.floor(page)), last)
+  const pages = new Set([1, current - 1, current, current + 1, last])
+  return [...pages].filter((p) => p >= 1 && p <= last).sort((a, b) => a - b)
+}
+
 function Pagination({ page, pageCount, onPageChange, summary, className }: PaginationProps) {
   const { t } = useTranslation()
   if (pageCount <= 1) return null
 
-  const visiblePages = Array.from({ length: pageCount }, (_, i) => i + 1).filter(
-    (p) => p === 1 || p === pageCount || Math.abs(p - page) <= 1
-  )
+  const visiblePages = visiblePageNumbers(page, pageCount)
 
   return (
     <div
