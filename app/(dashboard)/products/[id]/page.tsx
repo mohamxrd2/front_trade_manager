@@ -629,28 +629,33 @@ export default function ProductDetailPage() {
                         </span>
                       ) : null}
                       <span className="text-sm font-bold text-ink">{variation.remaining_quantity}</span>
-                      {canRestock ? (
-                        <button
-                          type="button"
-                          aria-label={t('products.detail.restockVariationAria', { name: variation.name })}
-                          onClick={() => {
-                            setRestockingVariation(variation)
-                            setVariationRestockQty(10)
-                          }}
-                          className="flex size-8 shrink-0 items-center justify-center rounded-full border border-line-strong text-ink"
-                        >
-                          <Plus className="size-3.5" />
-                        </button>
-                      ) : null}
-                      {canEditStock ? (
-                        <button
-                          type="button"
-                          aria-label={t('products.detail.archiveVariationAria')}
-                          onClick={() => openDeleteVariationDialog(variation)}
-                          className="flex size-8 shrink-0 items-center justify-center rounded-full border border-danger-border text-danger-strong"
-                        >
-                          <X className="size-3.5" />
-                        </button>
+                      {/* + et ✕ l'un sous l'autre : à 320 px, côte à côte, ils écrasaient le nom et le prix. */}
+                      {canRestock || canEditStock ? (
+                        <span className="flex shrink-0 flex-col gap-1.5">
+                          {canRestock ? (
+                            <button
+                              type="button"
+                              aria-label={t('products.detail.restockVariationAria', { name: variation.name })}
+                              onClick={() => {
+                                setRestockingVariation(variation)
+                                setVariationRestockQty(10)
+                              }}
+                              className="flex size-8 shrink-0 items-center justify-center rounded-full border border-line-strong text-ink"
+                            >
+                              <Plus className="size-3.5" />
+                            </button>
+                          ) : null}
+                          {canEditStock ? (
+                            <button
+                              type="button"
+                              aria-label={t('products.detail.archiveVariationAria')}
+                              onClick={() => openDeleteVariationDialog(variation)}
+                              className="flex size-8 shrink-0 items-center justify-center rounded-full border border-danger-border text-danger-strong"
+                            >
+                              <X className="size-3.5" />
+                            </button>
+                          ) : null}
+                        </span>
                       ) : null}
                     </div>
                   ))}
@@ -718,7 +723,14 @@ export default function ProductDetailPage() {
                 </AlertDialogHeader>
                 <AlertDialogFooter>
                   <AlertDialogCancel disabled={deleting}>{t('products.cancel')}</AlertDialogCancel>
-                  <AlertDialogAction onClick={handleDeleteArticle} disabled={deleting}>
+                  <AlertDialogAction
+                    // Reste ouverte pendant la suppression (« Suppression… ») ; handleDeleteArticle la ferme.
+                    onClick={(e) => {
+                      e.preventDefault()
+                      void handleDeleteArticle()
+                    }}
+                    disabled={deleting}
+                  >
                     {deleting ? t('products.detail.deleting') : t('products.detail.deleteArticle')}
                   </AlertDialogAction>
                 </AlertDialogFooter>
@@ -1361,7 +1373,14 @@ export default function ProductDetailPage() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel disabled={deletingVariation}>{t('products.cancel')}</AlertDialogCancel>
-            <AlertDialogAction onClick={() => handleDeleteVariation(!!variationStockWarning)} disabled={deletingVariation}>
+            <AlertDialogAction
+              // Reste ouverte : si la variation a du stock, la seconde confirmation s'affiche ici.
+              onClick={(e) => {
+                e.preventDefault()
+                void handleDeleteVariation(!!variationStockWarning)
+              }}
+              disabled={deletingVariation}
+            >
               {deletingVariation ? '…' : variationStockWarning ? t('products.detail.confirmArchive') : t('products.detail.archive')}
             </AlertDialogAction>
           </AlertDialogFooter>
