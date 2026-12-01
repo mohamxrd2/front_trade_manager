@@ -642,6 +642,16 @@ export default function ProductDetailPage() {
                           <Plus className="size-3.5" />
                         </button>
                       ) : null}
+                      {canEditStock ? (
+                        <button
+                          type="button"
+                          aria-label={t('products.detail.archiveVariationAria')}
+                          onClick={() => openDeleteVariationDialog(variation)}
+                          className="flex size-8 shrink-0 items-center justify-center rounded-full border border-danger-border text-danger-strong"
+                        >
+                          <X className="size-3.5" />
+                        </button>
+                      ) : null}
                     </div>
                   ))}
                 </div>
@@ -1113,6 +1123,19 @@ export default function ProductDetailPage() {
                 }}
               >
                 {savingInfo ? t('products.saving') : t('products.save')}
+              </Button>
+            </div>
+            {/* Suppression (téléphone) : même confirmation que l'ordinateur, à part des autres boutons. */}
+            <div className="border-t border-divider pt-4">
+              <Button
+                variant="danger"
+                className="w-full border border-danger-border bg-surface"
+                onClick={() => {
+                  setMobileEditOpen(false)
+                  setDeleteDialogOpen(true)
+                }}
+              >
+                {t('products.detail.deleteArticle')}
               </Button>
             </div>
           </div>
