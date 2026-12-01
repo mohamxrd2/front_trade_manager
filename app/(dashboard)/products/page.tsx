@@ -10,6 +10,7 @@ import { useUserStats, useArticles } from '@/lib/hooks/useArticles'
 import { MediaImage } from '@/components/media/media-image'
 import { exportToExcel, formatProductsForExport } from '@/lib/utils/export'
 import { useCurrency } from '@/lib/utils/currency'
+import { useAmountVisibility } from '@/contexts/AmountVisibilityContext'
 import { useTranslation } from '@/lib/i18n/hooks/useTranslation'
 import { formatNumber } from '@/lib/i18n/format'
 import type { AppLanguage } from '@/lib/i18n/current-language'
@@ -66,6 +67,9 @@ export default function ProductsPage() {
   const { currency } = useCurrency()
   const { t, language } = useTranslation()
   const { can } = usePermissions()
+  // Œil « masquer les montants » : la valeur du stock est un montant comme les autres.
+  const { hidden: amountsHidden } = useAmountVisibility()
+  const stockValueLabel = amountsHidden ? '••••••' : formatAmount(stats?.total_stock_value ?? 0, language)
   const canEditStock = can('stock.edit')
   const canExport = can('exports.download')
 
@@ -199,7 +203,7 @@ export default function ProductsPage() {
           <span className="text-[13px] text-subtle">
             {t('products.list.subtitleMobile', {
               count: articles.length,
-              value: formatAmount(stats?.total_stock_value ?? 0, language),
+              value: stockValueLabel,
               currency,
             })}
           </span>
@@ -254,7 +258,7 @@ export default function ProductsPage() {
         <div className="flex flex-col gap-1.5 rounded-card bg-hero p-[18px] text-white">
           <span className="text-[13px] text-navy-text">{t('products.list.kpiStockValue')}</span>
           <span className="text-2xl font-bold tracking-[-0.02em]">
-            {formatAmount(stats?.total_stock_value ?? 0, language)} {currency}
+            {stockValueLabel} {currency}
           </span>
         </div>
         <div className="flex flex-col gap-1.5 rounded-card bg-surface p-[18px] shadow-card">

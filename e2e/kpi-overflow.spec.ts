@@ -133,3 +133,14 @@ test('Portefeuille avec 999 999 999 pages : la page répond tout de suite (Safar
   expect(Date.now() - t0).toBeLessThan(1000)
   await page.unrouteAll({ behavior: 'ignoreErrors' })
 })
+
+test('Stock, montants masqués : la valeur du stock suit l’œil', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await withBigAmounts(page, { hidden: true })
+  await page.goto('/products')
+  const tile = page.getByText('Valeur du stock').locator('..')
+  await expect(tile).toContainText('••••••')
+  await expect(tile).not.toContainText(/\d/)
+  await expect(page.getByText(/articles · valeur/)).toContainText('••••••')
+  await page.unrouteAll({ behavior: 'ignoreErrors' })
+})
