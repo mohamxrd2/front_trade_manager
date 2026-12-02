@@ -41,6 +41,8 @@ import { addScannedToCart, articleHasBarcode, findByBarcode, type ScannedProduct
 import { lookupBarcode, serverErrorMessage } from '@/lib/services/barcodes'
 import { useBarcodeWedge } from '@/hooks/useBarcodeWedge'
 import { usePermissions } from '@/hooks/usePermissions'
+import { useBottomTabBarVisible } from '@/hooks/useBottomTabBarVisible'
+import { cn } from '@/lib/utils'
 import { Drawer, DrawerContent, DrawerHeader, DrawerTitle } from '@/components/ui/drawer'
 import { Dialog, DialogContent, DialogOverlay, DialogPortal, DialogTitle } from '@/components/ui/dialog'
 
@@ -144,6 +146,8 @@ export default function NewTransactionPage() {
 // ============================================================================
 
 function SaleCart() {
+  // Caissier : « Vente » est un onglet, la barre du bas reste ; le pied fixe se pose au-dessus.
+  const tabBarVisible = useBottomTabBarVisible()
   const { t, language } = useTranslation()
   const router = useRouter()
   const { can } = usePermissions()
@@ -474,7 +478,7 @@ function SaleCart() {
 
       {/* --- Pied fixe mobile : total + Encaisser --- */}
       {lines.length > 0 ? (
-        <div className="fixed inset-x-0 bottom-0 z-30 flex flex-col gap-3 border-t border-line bg-surface p-4 pb-7 lg:hidden">
+        <div className={cn("fixed inset-x-0 z-30 flex flex-col gap-3 border-t border-line bg-surface p-4 lg:hidden", tabBarVisible ? "bottom-nav-safe" : "bottom-0 pb-7")}>
           <div className="flex items-baseline justify-between">
             <span className="text-sm font-semibold text-subtle">
               {t('wallet.cart.itemsAndTotal', { count: itemCount, total: formatAmount(total, language) })}
@@ -871,6 +875,7 @@ function ExpenseForm({
   router: ReturnType<typeof useRouter>
 }) {
   const { t } = useTranslation()
+  const tabBarVisible = useBottomTabBarVisible()
   const [expenseName, setExpenseName] = React.useState('')
   const [expenseAmount, setExpenseAmount] = React.useState('')
   const [paymentMethod, setPaymentMethod] = React.useState<TransactionPaymentMethod | ''>(() => readLastPaymentMethod() ?? '')
@@ -987,7 +992,7 @@ function ExpenseForm({
         </Button>
       </Card>
 
-      <div className="fixed inset-x-0 bottom-0 z-30 flex flex-col gap-3 border-t border-line bg-surface p-4 pb-7 lg:hidden">
+      <div className={cn("fixed inset-x-0 z-30 flex flex-col gap-3 border-t border-line bg-surface p-4 lg:hidden", tabBarVisible ? "bottom-nav-safe" : "bottom-0 pb-7")}>
         <Button variant="primary" className="h-[54px] rounded-full text-base" onClick={handleExpenseSubmit} disabled={submitting}>
           {submitting ? t('products.saving') : t('wallet.new.expenseSaveIdle')}
         </Button>
