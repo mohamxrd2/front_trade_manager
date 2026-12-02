@@ -338,10 +338,12 @@ export async function getClientsPaginated(params?: {
 
     return { clients: [], total: 0, pages: 1 }
   } catch (error) {
-    if (process.env.NODE_ENV !== 'production') {
-      console.error('❌ getClientsPaginated error:', error)
-    }
-    return { clients: [], total: 0, pages: 1 }
+    // 403 : refus métier attendu (entreprise incomplète) → liste vide, comme
+    // getInvoices. Toute autre erreur remonte : la page Clients affiche alors
+    // son état d'erreur avec « Réessayer » (avant : « Aucun client pour
+    // l'instant », trompeur quand le serveur est indisponible).
+    if (getErrorStatus(error) === 403) return { clients: [], total: 0, pages: 1 }
+    handleApiError(error, 'getClientsPaginated')
   }
 }
 
