@@ -11,7 +11,8 @@ test('une seule croix pour effacer la recherche', async ({ page, browserName }) 
   await page.goto('/wallet')
   const input = page.locator('#wallet-search-mobile')
   await input.fill('riz')
-  const clear = page.getByRole('button', { name: 'Effacer la recherche' })
+  // La croix du champ (l'état vide, pendant le chargement, a aussi un bouton « Effacer la recherche »).
+  const clear = page.getByRole('search').getByRole('button', { name: 'Effacer la recherche' })
   await expect(clear).toBeVisible()
 
   if (browserName === 'chromium') {
