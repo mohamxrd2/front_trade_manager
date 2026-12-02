@@ -52,7 +52,9 @@ function DrawerContent({
         )}
         {...props}
       >
-        <DrawerPrimitive.Handle className="mx-auto mt-2.5 h-[5px] w-10 shrink-0 rounded-full bg-line-strong" />
+        {/* vaul injecte [data-vaul-handle] { width: 32px; background: #e2e2e4 } après
+            nos styles : sans « ! », la poignée restait gris clair en thème sombre. */}
+        <DrawerPrimitive.Handle className="mx-auto mt-2.5 h-[5px] w-10! shrink-0 rounded-full bg-line-strong!" />
         {children}
       </DrawerPrimitive.Content>
     </DrawerPortal>
