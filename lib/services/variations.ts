@@ -1,4 +1,4 @@
-import api from '../api'
+import api, { type ApiError } from '../api'
 import type { AxiosError } from 'axios'
 import { isSilentError } from '../utils/error-handler'
 
@@ -360,7 +360,8 @@ export async function deleteVariation(
       message: response.data.message || 'Variation supprimée avec succès',
     }
   } catch (error: unknown) {
-    const axiosError = error as AxiosError<ApiResponse<unknown> & { remaining_quantity?: number }>
+    // Le client `api` rejette une ApiError (réponse d'origine dans originalError), pas l'AxiosError.
+    const axiosError = ((error as ApiError).originalError ?? error) as AxiosError<ApiResponse<unknown> & { remaining_quantity?: number }>
 
     // Erreur 422 avec remaining_quantity : stock restant, confirmation requise.
     if (axiosError.response?.status === 422 && typeof axiosError.response.data?.remaining_quantity === 'number') {
