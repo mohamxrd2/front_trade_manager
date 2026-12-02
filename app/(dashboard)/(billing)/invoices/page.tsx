@@ -11,6 +11,7 @@ import { AlertCircle, Download, Loader2, Plus, Search, Users } from 'lucide-reac
 import {
   getInvoiceDashboard,
   getInvoices,
+  getInvoicesStrict,
   getInvoiceById,
   updateInvoiceStatus,
   duplicateInvoice,
@@ -163,7 +164,7 @@ export default function InvoicesPage() {
   }
   const invoicesQuery = useQuery({
     queryKey: keys.invoices.list(listParams),
-    queryFn: () => getInvoices(listParams),
+    queryFn: () => getInvoicesStrict(listParams),
     // Changement de page ou de filtre : l'ancienne liste reste affichée
     // jusqu'à l'arrivée de la nouvelle (pas de retour au squelette).
     placeholderData: keepPreviousData,
@@ -171,9 +172,8 @@ export default function InvoicesPage() {
   const invoices = invoicesQuery.data?.invoices ?? EMPTY_INVOICES
   const totalCount = invoicesQuery.data?.total ?? 0
   const loadingInvoices = invoicesQuery.isLoading
-  const invoicesError = invoicesQuery.error
-    ? invoicesQuery.error.message || t('invoices.list.loadInvoicesError')
-    : null
+  // Message traduit (celui de l'erreur est technique et pas traduit).
+  const invoicesError = invoicesQuery.error ? t('invoices.list.loadInvoicesError') : null
 
   const mobileParams = {
     status: statusFilter === 'all' ? undefined : statusFilter,
@@ -182,7 +182,7 @@ export default function InvoicesPage() {
   }
   const mobileQuery = useInfiniteQuery({
     queryKey: [...keys.invoices.all, 'mobile', mobileParams],
-    queryFn: ({ pageParam }) => getInvoices({ ...mobileParams, page: pageParam }),
+    queryFn: ({ pageParam }) => getInvoicesStrict({ ...mobileParams, page: pageParam }),
     initialPageParam: 1,
     getNextPageParam: (last, all) => (all.length < last.pages ? all.length + 1 : undefined),
   })
@@ -505,7 +505,15 @@ export default function InvoicesPage() {
           />
         </div>
 
-        {mobileLoading ? (
+        {mobileQuery.error && mobileInvoices.length === 0 ? (
+          <div className="flex flex-col items-center gap-3 py-12 text-center">
+            <AlertCircle className="size-10 text-subtle" />
+            <p className="text-sm text-subtle">{t('invoices.list.loadInvoicesError')}</p>
+            <Button variant="secondary" onClick={() => void mobileQuery.refetch()}>
+              {t('wallet.list.retry')}
+            </Button>
+          </div>
+        ) : mobileLoading ? (
           <div className="flex flex-col gap-2.5">
             {[1, 2, 3].map((i) => (
               <div key={i} className="h-[76px] animate-pulse rounded-tile bg-surface-soft" />
