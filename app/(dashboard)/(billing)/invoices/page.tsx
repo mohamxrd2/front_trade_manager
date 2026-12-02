@@ -362,7 +362,7 @@ export default function InvoicesPage() {
         [colNumber]: inv.invoice_number,
         [colClient]: inv.client?.name ?? '',
         [colDate]: dayjs(inv.issued_at).format('DD/MM/YYYY'),
-        [colStatus]: getInvoiceStatusDisplay(inv).label,
+        [colStatus]: getInvoiceStatusDisplay(inv, t).label,
         [colAmount]: `${formatAmount(Number(inv.total), language)} F`,
       }))
       await exportToExcel(rows, `waelly-factures-${dayjs().format('YYYY-MM')}`, t('invoices.title'))
@@ -523,7 +523,7 @@ export default function InvoicesPage() {
         ) : (
           <div className="flex flex-col gap-2.5">
             {mobileInvoices.map((inv) => {
-              const statusDisplay = getInvoiceStatusDisplay(inv)
+              const statusDisplay = getInvoiceStatusDisplay(inv, t)
               return (
                 <Link
                   key={inv.id}
@@ -667,7 +667,7 @@ export default function InvoicesPage() {
                     </thead>
                     <tbody>
                       {invoices.map((inv, i) => {
-                        const statusDisplay = getInvoiceStatusDisplay(inv)
+                        const statusDisplay = getInvoiceStatusDisplay(inv, t)
                         const active = inv.id === selectedId
                         const tint = AVATAR_TINTS[i % AVATAR_TINTS.length]
                         return (
@@ -733,7 +733,7 @@ export default function InvoicesPage() {
               <h2 className="text-base font-bold text-ink">{t('invoices.preview')}</h2>
               {selectedInvoice ? (
                 (() => {
-                  const statusDisplay = getInvoiceStatusDisplay(selectedInvoice)
+                  const statusDisplay = getInvoiceStatusDisplay(selectedInvoice, t)
                   return (
                     <StatusBadge
                       tone={statusDisplay.tone}

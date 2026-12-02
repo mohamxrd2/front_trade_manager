@@ -194,7 +194,7 @@ export default function InvoiceDetailPage() {
     )
   }
 
-  const statusDisplay = getInvoiceStatusDisplay(invoice)
+  const statusDisplay = getInvoiceStatusDisplay(invoice, t)
 
   return (
     <div className="mx-auto flex max-w-xl flex-col gap-4 pb-28 lg:pb-0">
