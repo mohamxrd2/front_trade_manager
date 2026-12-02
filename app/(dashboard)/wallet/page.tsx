@@ -720,13 +720,15 @@ export default function WalletPage() {
                 {t('wallet.search.inputAria')}
               </label>
               <Search className="pointer-events-none absolute left-4 top-1/2 size-[18px] -translate-y-1/2 text-subtle" />
+              {/* Croix native de type="search" masquée : le bouton « Effacer » ci-dessous
+                  la remplace (sinon deux croix, et 14 px réservés même champ vide). */}
               <input
                 id="wallet-search-mobile"
                 type="search"
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
                 placeholder={t('wallet.search.placeholder')}
-                className="h-11 w-full rounded-full border border-line-strong bg-surface pl-11 pr-10 text-sm text-ink outline-none focus:ring-2 focus:ring-brand-500"
+                className="h-11 w-full rounded-full border border-line-strong bg-surface pl-11 pr-10 text-sm text-ink outline-none focus:ring-2 focus:ring-brand-500 [&::-webkit-search-cancel-button]:hidden"
               />
               {searchInput ? (
                 <button
@@ -992,7 +994,7 @@ export default function WalletPage() {
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
                 placeholder={t('wallet.search.placeholder')}
-                className="h-12 w-full rounded-full border border-line-strong bg-surface pl-11 pr-10 text-sm text-ink outline-none focus:ring-2 focus:ring-brand-500"
+                className="h-12 w-full rounded-full border border-line-strong bg-surface pl-11 pr-10 text-sm text-ink outline-none focus:ring-2 focus:ring-brand-500 [&::-webkit-search-cancel-button]:hidden"
               />
               {searchInput ? (
                 <button
