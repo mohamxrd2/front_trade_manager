@@ -11,6 +11,9 @@
     "serverUnreachable": "Server unreachable"
   },
   "savedOffline": "Sale saved on the phone — it will be sent as soon as the network is back",
+  "savedOfflineExpense": "Expense saved on the phone — it will be sent as soon as the network is back",
+  "savedOfflineDeposit": "Deposit saved on the phone — it will be sent as soon as the network is back",
+  "savedOfflineWithdrawal": "Withdrawal saved on the phone — it will be sent as soon as the network is back",
   "pendingReview": "{count, plural, one {# sent sale is waiting for the owner's approval} other {# sent sales are waiting for the owner's approval}}",
   "pending": {
     "title": "Pending sales",

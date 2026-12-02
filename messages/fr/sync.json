@@ -11,6 +11,9 @@
     "serverUnreachable": "Serveur injoignable"
   },
   "savedOffline": "Vente enregistrée sur le téléphone — envoyée dès le retour du réseau",
+  "savedOfflineExpense": "Dépense enregistrée sur le téléphone — envoyée dès le retour du réseau",
+  "savedOfflineDeposit": "Apport enregistré sur le téléphone — envoyé dès le retour du réseau",
+  "savedOfflineWithdrawal": "Retrait enregistré sur le téléphone — envoyé dès le retour du réseau",
   "pendingReview": "{count, plural, one {# vente envoyée attend la validation du propriétaire} other {# ventes envoyées attendent la validation du propriétaire}}",
   "pending": {
     "title": "Ventes en attente",
