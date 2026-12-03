@@ -215,7 +215,8 @@ function TeamPageContent() {
         <span className="flex flex-col gap-0.5">
           <span className={`font-bold ${compact ? 'text-base' : 'text-[17px]'}`}>{t('collaborators.shareDistribution')}</span>
           <span className="text-xs" style={{ color: '#C8C8F0' }}>
-            {t('collaborators.shareDistributionBase', { amount: formatAmount(base, language) })}
+            {/* La clé ajoute déjà « F » : le montant passe sans unité (« Base : 221 700 F », pas « F F »). */}
+            {t('collaborators.shareDistributionBase', { amount: formatNumber(base, language, { maximumFractionDigits: 0 }) })}
           </span>
         </span>
         <span className="text-[13px]" style={{ color: '#C8C8F0' }}>
@@ -381,21 +382,24 @@ function TeamPageContent() {
             </span>
           </div>
           {member.phone || !member.is_owner ? (
-            <div className="flex items-center gap-2">
+            // Le numéro n'est jamais coupé : s'il ne tient pas à côté des
+            // boutons (téléphone étroit, menu ⋯ en plus), les boutons passent
+            // ENSEMBLE à la ligne suivante, « Modifier » prenant la largeur.
+            <div className="flex flex-wrap items-center gap-2">
               {member.phone ? (
                 <a
                   href={`tel:${member.phone.replace(/\s/g, '')}`}
-                  className="flex min-h-[42px] flex-1 items-center justify-center gap-2 rounded-full bg-canvas text-[13px] font-semibold text-ink"
+                  className="flex min-h-[42px] flex-[1_0_auto] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-canvas text-[13px] font-semibold text-ink"
                 >
                   <Phone className="size-4" strokeWidth={2} />
                   {member.phone}
                 </a>
               ) : null}
               {!member.is_owner ? (
-                <>
+                <div className="flex flex-[1_0_auto] items-center gap-2">
                   <Link
                     href={editHref(member)}
-                    className={`flex min-h-[42px] items-center justify-center rounded-full border border-line-strong bg-surface px-3.5 text-[13px] font-semibold text-ink ${member.phone ? '' : 'flex-1'}`}
+                    className="flex min-h-[42px] flex-1 items-center justify-center rounded-full border border-line-strong bg-surface px-3.5 text-[13px] font-semibold text-ink"
                   >
                     {t('products.detail.modify')}
                   </Link>
@@ -408,7 +412,7 @@ function TeamPageContent() {
                     <X className="size-4" strokeWidth={2} />
                   </button>
                   {extraMenu}
-                </>
+                </div>
               ) : null}
             </div>
           ) : null}
