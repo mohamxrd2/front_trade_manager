@@ -100,8 +100,10 @@ export default function ClientsPage() {
       })
       setClients(data)
       setTotalCount(total)
-    } catch (err: unknown) {
-      setError((err as Error).message || t('clients.page.loadError'))
+    } catch {
+      // Message traduit : celui de l'erreur est technique (« Erreur serveur »,
+      // nom de la fonction en cas de coupure réseau) et pas traduit.
+      setError(t('clients.page.loadError'))
     } finally {
       setLoading(false)
     }
