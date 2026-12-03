@@ -37,16 +37,7 @@ import { exportToExcel } from '@/lib/utils/export'
 import { useTranslation } from '@/lib/i18n/hooks/useTranslation'
 import { formatNumber, formatDate } from '@/lib/i18n/format'
 import type { AppLanguage } from '@/lib/i18n/current-language'
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from '@/components/ui/alert-dialog'
+import { ConfirmDialog } from '@/components/ui/confirm-dialog'
 import {
   Amount,
   AmountVisibilityToggle,
@@ -179,7 +170,7 @@ export default function WalletPage() {
   const { data: transactions = [], isLoading: loadingTx, error: txErrorObj, refetch: refetchTransactions } = useTransactionsQuery()
   const txError = txErrorObj ? (txErrorObj as Error).message || t('wallet.list.loadError') : null
   const invoiceLookup = useInvoiceLookup()
-  const { requestDelete } = useDeleteTransactionFlow()
+  const { confirmDelete } = useDeleteTransactionFlow()
 
   // typeFilter sert maintenant à la fois les cartes Entrées/Sorties (filtre
   // client, inchangé) ET la barre de recherche (envoyé comme `type` au
@@ -310,7 +301,6 @@ export default function WalletPage() {
   const [mobileSelecting, setMobileSelecting] = React.useState(false)
 
   const [deleteDialogOpen, setDeleteDialogOpen] = React.useState(false)
-  const [deleting, setDeleting] = React.useState(false)
   // États séparés mobile/ordinateur : TransactionDetailSheet (Drawer) et
   // TransactionDetailsDialog (Dialog) sont deux overlays portal-rendues —
   // un seul état partagé les ouvrirait TOUTES LES DEUX en même temps dès
@@ -320,9 +310,6 @@ export default function WalletPage() {
   // Confirmation de suppression d'UNE transaction — partagée par les deux
   // écrans et les trois points d'entrée (glissement, sheet, dialog).
   const [singleDeleteTarget, setSingleDeleteTarget] = React.useState<Transaction | null>(null)
-  // Ligne en cours de sortie (fondu + repli de hauteur) avant l'appel réel à
-  // useDeleteTransactionFlow — voir handleConfirmSingleDelete.
-  const [exitingRowId, setExitingRowId] = React.useState<string | null>(null)
 
   // États séparés mobile/ordinateur pour le formulaire Apport/Retrait — même
   // raison que mobileDetailTransaction/desktopDetailTransaction ci-dessus
@@ -346,19 +333,9 @@ export default function WalletPage() {
     ])
   }, [fetchTransactions, queryClient])
 
-  const handleConfirmSingleDelete = (transaction: Transaction) => {
-    setSingleDeleteTarget(null)
-    setExitingRowId(transaction.id)
-    // Laisse l'animation de sortie (300ms, voir SwipeableTransactionRow) se
-    // jouer avant d'envoyer la suppression réelle — négligeable pour
-    // l'utilisateur, et garde toute la logique de suppression (optimiste +
-    // retour en arrière + toast Annuler) au même endroit pour mobile ET
-    // ordinateur (useDeleteTransactionFlow).
-    setTimeout(() => {
-      requestDelete(transaction)
-      setExitingRowId(null)
-    }, 300)
-  }
+  // La fenêtre reste ouverte pendant l'appel et affiche l'erreur s'il échoue
+  // (ConfirmDialog) ; suppression optimiste + toast Annuler : useDeleteTransactionFlow.
+  const handleConfirmSingleDelete = (transaction: Transaction) => confirmDelete(transaction)
 
   const { start, end } = getPeriodRange(period, customStart, customEnd)
 
@@ -492,8 +469,10 @@ export default function WalletPage() {
       : t('wallet.list.deleteConfirmDefinitiveGeneric')
   })()
 
+  // Fenêtre ouverte pendant l'appel (ConfirmDialog). Échec total ou partiel :
+  // l'erreur s'affiche dans la fenêtre, seules les lignes NON supprimées
+  // restent sélectionnées ; elle ne se ferme que si tout a été supprimé.
   const handleDeleteSelected = async () => {
-    setDeleting(true)
     // Toute suppression cible désormais l'OPÉRATION (voir
     // lib/hooks/useDeleteTransaction.ts pour la suppression simple/le
     // glissement) — deux lignes sélectionnées de la même opération ne
@@ -501,16 +480,22 @@ export default function WalletPage() {
     // (déjà supprimée par le premier).
     const operationIds = Array.from(new Set(selectedTransactions.map((tr) => tr.operation_id ?? tr.id)))
     const results = await Promise.allSettled(operationIds.map((id) => deleteOperation(id)))
-    const failedCount = results.filter((r) => r.status === 'rejected').length
-    const okCount = operationIds.length - failedCount
+    const failedIds = new Set(operationIds.filter((_, i) => results[i].status === 'rejected'))
+    const okCount = operationIds.length - failedIds.size
 
-    if (okCount > 0) toast.success(t('wallet.list.deletedCount', { count: okCount }))
-    if (failedCount > 0) toast.error(t('wallet.list.deleteFailedCount', { count: failedCount }))
-
+    if (okCount > 0) {
+      toast.success(t('wallet.list.deletedCount', { count: okCount }))
+      await refreshAfterDelete()
+    }
+    if (failedIds.size > 0) {
+      setSelectedIds(new Set(selectedTransactions.filter((tr) => failedIds.has(tr.operation_id ?? tr.id)).map((tr) => tr.id)))
+      throw new Error(t('wallet.list.deleteFailedCount', { count: failedIds.size }))
+    }
     setSelectedIds(new Set())
     setMobileSelecting(false)
-    setDeleteDialogOpen(false)
-    setDeleting(false)
+  }
+
+  const refreshAfterDelete = async () => {
     await fetchTransactions()
     await Promise.all([
       invalidateArticles(),
@@ -570,20 +555,15 @@ export default function WalletPage() {
   )
 
   const deleteDialog = (
-    <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
-      <AlertDialogContent>
-        <AlertDialogHeader>
-          <AlertDialogTitle>{t('wallet.list.deleteConfirmTitle', { count: selectedIds.size })}</AlertDialogTitle>
-          <AlertDialogDescription>{confirmDescription}</AlertDialogDescription>
-        </AlertDialogHeader>
-        <AlertDialogFooter>
-          <AlertDialogCancel disabled={deleting}>{t('common.cancel')}</AlertDialogCancel>
-          <AlertDialogAction onClick={handleDeleteSelected} disabled={deleting}>
-            {deleting ? t('products.detail.deleting') : t('common.delete')}
-          </AlertDialogAction>
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
+    <ConfirmDialog
+      open={deleteDialogOpen}
+      onOpenChange={setDeleteDialogOpen}
+      title={t('wallet.list.deleteConfirmTitle', { count: selectedIds.size })}
+      description={confirmDescription}
+      confirmLabel={t('common.delete')}
+      onConfirm={handleDeleteSelected}
+      errorFallback={t('transactions.deleteFlow.deleteFailed')}
+    />
   )
 
   if (txError) {
@@ -844,7 +824,6 @@ export default function WalletPage() {
                   <SwipeableTransactionRow
                     key={opGroup.operationId}
                     className="rounded-tile border border-line"
-                    exiting={exitingRowId === tx.id}
                     disabled={mobileSelecting || !canSelectForDeletion(tx)}
                     onRequestDelete={() => setSingleDeleteTarget(tx)}
                   >

@@ -11,15 +11,7 @@ import { Button } from '@/components/waelly/button'
 import { OperationFlags } from '@/components/waelly/operation-flags'
 import { reviewReasonLabels } from '@/components/waelly/operation-review-details'
 import { StatusBadge } from '@/components/waelly/status-badge'
-import {
-  AlertDialog,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from '@/components/ui/alert-dialog'
+import { ConfirmDialog } from '@/components/ui/confirm-dialog'
 import { Textarea } from '@/components/ui/textarea'
 import { keys } from '@/lib/query-keys'
 import {
@@ -72,15 +64,14 @@ export default function ReviewSalesPage() {
     onError: (error: Error) => toast.error(error.message),
   })
 
+  // Annulation : fenêtre ouverte pendant l'appel, erreur affichée dedans
+  // (ConfirmDialog, via mutateAsync) — plus de toast d'erreur ici.
   const cancel = useMutation({
     mutationFn: ({ operation, why }: { operation: Operation; why: string }) => cancelOperation(operation.id, why),
     onSuccess: async () => {
       toast.success(t('wallet.review.cancelled'))
-      setCancelTarget(null)
-      setReason('')
       await refreshAll()
     },
-    onError: (error: Error) => toast.error(error.message),
   })
 
   const reasonValid = reason.trim().length >= 3
@@ -208,36 +199,38 @@ export default function ReviewSalesPage() {
         </ul>
       )}
 
-      <AlertDialog open={cancelTarget !== null} onOpenChange={(open) => (open ? null : setCancelTarget(null))}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>{t('wallet.review.cancelDialog.title')}</AlertDialogTitle>
-            <AlertDialogDescription>{t('wallet.review.cancelDialog.description')}</AlertDialogDescription>
-          </AlertDialogHeader>
-          <label className="flex flex-col gap-1.5">
-            <span className="text-sm font-semibold text-ink">{t('wallet.review.cancelDialog.reasonLabel')}</span>
-            <Textarea
-              value={reason}
-              onChange={(e) => setReason(e.target.value)}
-              placeholder={t('wallet.review.cancelDialog.reasonPlaceholder')}
-              maxLength={500}
-              rows={3}
-              autoFocus
-            />
-            <span className="text-xs text-subtle">{t('wallet.review.cancelDialog.reasonHint')}</span>
-          </label>
-          <AlertDialogFooter>
-            <AlertDialogCancel disabled={cancel.isPending}>{t('wallet.review.cancelDialog.keep')}</AlertDialogCancel>
-            <Button
-              variant="danger"
-              disabled={!reasonValid || cancel.isPending}
-              onClick={() => cancelTarget && cancel.mutate({ operation: cancelTarget, why: reason.trim() })}
-            >
-              {t('wallet.review.cancelDialog.confirm')}
-            </Button>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+      <ConfirmDialog
+        open={cancelTarget !== null}
+        onOpenChange={(open) => {
+          if (open) return
+          setCancelTarget(null)
+          setReason('')
+        }}
+        title={t('wallet.review.cancelDialog.title')}
+        description={t('wallet.review.cancelDialog.description')}
+        cancelLabel={t('wallet.review.cancelDialog.keep')}
+        confirmLabel={t('wallet.review.cancelDialog.confirm')}
+        onConfirm={async () => {
+          if (cancelTarget) await cancel.mutateAsync({ operation: cancelTarget, why: reason.trim() })
+        }}
+        errorFallback={t('wallet.review.cancelDialog.error')}
+        confirmDisabled={!reasonValid}
+        // Même bouton qu'avant (`<Button variant="danger">` : rouge clair, h-12).
+        confirmClassName="h-12 px-6 bg-danger-bg text-danger-strong"
+      >
+        <label className="flex flex-col gap-1.5">
+          <span className="text-sm font-semibold text-ink">{t('wallet.review.cancelDialog.reasonLabel')}</span>
+          <Textarea
+            value={reason}
+            onChange={(e) => setReason(e.target.value)}
+            placeholder={t('wallet.review.cancelDialog.reasonPlaceholder')}
+            maxLength={500}
+            rows={3}
+            autoFocus
+          />
+          <span className="text-xs text-subtle">{t('wallet.review.cancelDialog.reasonHint')}</span>
+        </label>
+      </ConfirmDialog>
     </div>
   )
 }

@@ -32,16 +32,7 @@ import { useTranslation } from '@/lib/i18n/hooks/useTranslation'
 import { formatNumber } from '@/lib/i18n/format'
 import type { AppLanguage } from '@/lib/i18n/current-language'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from '@/components/ui/alert-dialog'
+import { ConfirmDialog } from '@/components/ui/confirm-dialog'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -116,14 +107,12 @@ export default function ProductDetailPage() {
   const [submittingVariation, setSubmittingVariation] = React.useState(false)
 
   const [deleteDialogOpen, setDeleteDialogOpen] = React.useState(false)
-  const [deleting, setDeleting] = React.useState(false)
 
   const [editingVariation, setEditingVariation] = React.useState<Variation | null>(null)
   const [editVariationDialogOpen, setEditVariationDialogOpen] = React.useState(false)
   const [deleteVariationDialogOpen, setDeleteVariationDialogOpen] = React.useState(false)
   const [variationToDelete, setVariationToDelete] = React.useState<Variation | null>(null)
   const [variationStockWarning, setVariationStockWarning] = React.useState<{ remaining: number; value: number } | null>(null)
-  const [deletingVariation, setDeletingVariation] = React.useState(false)
 
   const [restockingVariation, setRestockingVariation] = React.useState<Variation | null>(null)
   // Photo de variation ouverte en plein écran (lecture seule).
@@ -273,20 +262,13 @@ export default function ProductDetailPage() {
 
   const variationsMissingBarcode = variations.filter((v) => !v.barcode).length
 
+  // Fenêtre ouverte pendant l'appel, erreur affichée dedans (ConfirmDialog) : l'erreur est levée.
   const handleDeleteArticle = async () => {
     if (!article) return
-    setDeleting(true)
-    try {
-      await deleteArticle(productId)
-      await Promise.all([invalidateArticles(), invalidateUserStats()])
-      toast.success(t('products.detail.toastArticleDeleted'))
-      router.push('/products')
-    } catch (err: unknown) {
-      toast.error((err as Error).message || t('products.detail.errorDeleteFailed'))
-    } finally {
-      setDeleting(false)
-      setDeleteDialogOpen(false)
-    }
+    await deleteArticle(productId)
+    await Promise.all([invalidateArticles(), invalidateUserStats()])
+    toast.success(t('products.detail.toastArticleDeleted'))
+    router.push('/products')
   }
 
   const handleRestock = async () => {
@@ -387,31 +369,30 @@ export default function ProductDetailPage() {
     setDeleteVariationDialogOpen(true)
   }
 
-  const handleDeleteVariation = async (confirm = false) => {
+  // Fenêtre ouverte pendant l'appel (ConfirmDialog). Variation avec du stock :
+  // la seconde confirmation s'affiche dans la même fenêtre (false = rester
+  // ouverte sans erreur) ; toute autre erreur est levée et affichée dedans.
+  const handleDeleteVariation = async (confirm = false): Promise<void | false> => {
     if (!variationToDelete) return
-    setDeletingVariation(true)
     try {
       await deleteVariation(variationToDelete.id, confirm ? { confirm: true } : undefined)
-      setVariations(variations.filter((v) => v.id !== variationToDelete.id))
-      await mutateArticle()
-      await fetchVariations()
-      await Promise.all([invalidateArticles(), invalidateUserStats()])
-      toast.success(t('products.detail.toastVariationArchived'))
-      setDeleteVariationDialogOpen(false)
-      setVariationToDelete(null)
-      setVariationStockWarning(null)
     } catch (err: unknown) {
       if (err instanceof VariationHasStockError) {
         setVariationStockWarning({
           remaining: err.remainingQuantity,
           value: err.remainingQuantity * variationToDelete.price,
         })
-      } else {
-        toast.error((err as Error).message || t('products.detail.errorDeleteFailed'))
+        return false
       }
-    } finally {
-      setDeletingVariation(false)
+      throw err
     }
+    setVariations(variations.filter((v) => v.id !== variationToDelete.id))
+    await mutateArticle()
+    await fetchVariations()
+    await Promise.all([invalidateArticles(), invalidateUserStats()])
+    toast.success(t('products.detail.toastVariationArchived'))
+    setVariationToDelete(null)
+    setVariationStockWarning(null)
   }
 
   if (error) {
@@ -706,7 +687,7 @@ export default function ProductDetailPage() {
         </div>
         <div className="flex flex-wrap gap-2.5">
           {canEditStock ? (
-            <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
+            <>
               <Button
                 variant="danger"
                 className="border border-danger-border bg-surface"
@@ -714,28 +695,17 @@ export default function ProductDetailPage() {
               >
                 {t('products.detail.deleteArticle')}
               </Button>
-              <AlertDialogContent>
-                <AlertDialogHeader>
-                  <AlertDialogTitle>{t('products.detail.deleteArticleTitle')}</AlertDialogTitle>
-                  <AlertDialogDescription>
-                    {t('products.detail.deleteArticleDescription')}
-                  </AlertDialogDescription>
-                </AlertDialogHeader>
-                <AlertDialogFooter>
-                  <AlertDialogCancel disabled={deleting}>{t('products.cancel')}</AlertDialogCancel>
-                  <AlertDialogAction
-                    // Reste ouverte pendant la suppression (« Suppression… ») ; handleDeleteArticle la ferme.
-                    onClick={(e) => {
-                      e.preventDefault()
-                      void handleDeleteArticle()
-                    }}
-                    disabled={deleting}
-                  >
-                    {deleting ? t('products.detail.deleting') : t('products.detail.deleteArticle')}
-                  </AlertDialogAction>
-                </AlertDialogFooter>
-              </AlertDialogContent>
-            </AlertDialog>
+              <ConfirmDialog
+                open={deleteDialogOpen}
+                onOpenChange={setDeleteDialogOpen}
+                title={t('products.detail.deleteArticleTitle')}
+                description={t('products.detail.deleteArticleDescription')}
+                cancelLabel={t('products.cancel')}
+                confirmLabel={t('products.detail.deleteArticle')}
+                onConfirm={handleDeleteArticle}
+                errorFallback={t('products.detail.errorDeleteFailed')}
+              />
+            </>
           ) : null}
           {canSell ? (
             <Button variant="glass" asChild>
@@ -1345,7 +1315,7 @@ export default function ProductDetailPage() {
         />
       ) : null}
 
-      <AlertDialog
+      <ConfirmDialog
         open={deleteVariationDialogOpen}
         onOpenChange={(open) => {
           setDeleteVariationDialogOpen(open)
@@ -1354,38 +1324,22 @@ export default function ProductDetailPage() {
             setVariationStockWarning(null)
           }
         }}
-      >
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>
-              {variationStockWarning ? t('products.detail.archiveStockTitle') : t('products.detail.archiveTitle')}
-            </AlertDialogTitle>
-            <AlertDialogDescription>
-              {variationStockWarning
-                ? t('products.detail.archiveStockDescription', {
-                    name: variationToDelete?.name ?? '',
-                    remaining: variationStockWarning.remaining,
-                    value: formatAmount(variationStockWarning.value, language),
-                    currency,
-                  })
-                : t('products.detail.archiveDescription', { name: variationToDelete?.name ?? '' })}
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel disabled={deletingVariation}>{t('products.cancel')}</AlertDialogCancel>
-            <AlertDialogAction
-              // Reste ouverte : si la variation a du stock, la seconde confirmation s'affiche ici.
-              onClick={(e) => {
-                e.preventDefault()
-                void handleDeleteVariation(!!variationStockWarning)
-              }}
-              disabled={deletingVariation}
-            >
-              {deletingVariation ? '…' : variationStockWarning ? t('products.detail.confirmArchive') : t('products.detail.archive')}
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+        title={variationStockWarning ? t('products.detail.archiveStockTitle') : t('products.detail.archiveTitle')}
+        description={
+          variationStockWarning
+            ? t('products.detail.archiveStockDescription', {
+                name: variationToDelete?.name ?? '',
+                remaining: variationStockWarning.remaining,
+                value: formatAmount(variationStockWarning.value, language),
+                currency,
+              })
+            : t('products.detail.archiveDescription', { name: variationToDelete?.name ?? '' })
+        }
+        cancelLabel={t('products.cancel')}
+        confirmLabel={variationStockWarning ? t('products.detail.confirmArchive') : t('products.detail.archive')}
+        onConfirm={() => handleDeleteVariation(!!variationStockWarning)}
+        errorFallback={t('products.detail.errorDeleteFailed')}
+      />
     </div>
   )
 }

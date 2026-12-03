@@ -29,16 +29,7 @@ import { isRouteAllowed } from '@/lib/permissions/route-permissions'
 import { exportToExcel } from '@/lib/utils/export'
 import { getInvoiceStatusDisplay } from '@/components/invoices/invoice-status'
 import { InvoicePreviewCard } from '@/components/invoices/invoice-preview-card'
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from '@/components/ui/alert-dialog'
+import { ConfirmDialog } from '@/components/ui/confirm-dialog'
 import { Button, Card, FilterChips, Pagination, StatusBadge } from '@/components/waelly'
 import { useTranslation } from '@/lib/i18n/hooks/useTranslation'
 import { useDebouncedValue } from '@/lib/hooks/useDebouncedValue'
@@ -136,7 +127,6 @@ export default function InvoicesPage() {
   const [generatingPdf, setGeneratingPdf] = React.useState(false)
   const [sharing, setSharing] = React.useState(false)
   const [deleteDialogOpen, setDeleteDialogOpen] = React.useState(false)
-  const [deleting, setDeleting] = React.useState(false)
 
   // Données servies par le cache TanStack Query (clés keys.invoices.*) :
   // revenir sur la page affiche aussitôt les dernières données, rafraîchies
@@ -267,14 +257,17 @@ export default function InvoicesPage() {
 
   // Suppression optimiste : la facture disparaît aussitôt des listes en
   // cache ; si le serveur refuse, invalidateQueries la fait revenir.
+  // Fenêtre ouverte pendant l'appel, erreur affichée dedans (ConfirmDialog) :
+  // l'erreur est levée ; la facture ne disparaît de la liste qu'une fois supprimée.
   const handleDeleteInvoice = async () => {
     if (!selectedInvoice) return
     const removed = selectedInvoice
     const withoutRemoved = (data: { invoices: Invoice[]; total: number; pages: number } | undefined) =>
       data && { ...data, invoices: data.invoices.filter((inv) => inv.id !== removed.id), total: Math.max(0, data.total - 1) }
 
-    setDeleting(true)
-    setDeleteDialogOpen(false)
+    const result = await deleteInvoice(removed.id)
+    if (!result.success) throw new Error(result.message || t('invoices.detail.errorDelete'))
+
     await queryClient.cancelQueries({ queryKey: keys.invoices.all })
     queryClient.setQueriesData({ queryKey: ['invoices', 'list'] }, withoutRemoved)
     queryClient.setQueriesData<{ pages: { invoices: Invoice[]; total: number; pages: number }[] }>(
@@ -282,20 +275,8 @@ export default function InvoicesPage() {
       (data) => data && { ...data, pages: data.pages.map((p) => withoutRemoved(p) ?? p) }
     )
     router.replace('/invoices', { scroll: false })
-
-    try {
-      const result = await deleteInvoice(removed.id)
-      if (result.success) {
-        toast.success(t('invoices.detail.toastDeletedShort'))
-      } else {
-        toast.error(result.message)
-      }
-    } catch (err: unknown) {
-      toast.error((err as Error).message || t('invoices.detail.errorDelete'))
-    } finally {
-      invalidateInvoices()
-      setDeleting(false)
-    }
+    toast.success(t('invoices.detail.toastDeletedShort'))
+    invalidateInvoices()
   }
 
   const handleDownloadPdf = async () => {
@@ -448,22 +429,15 @@ export default function InvoicesPage() {
   ) : null
 
   const deleteDialog = selectedInvoice ? (
-    <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
-      <AlertDialogContent>
-        <AlertDialogHeader>
-          <AlertDialogTitle>{t('invoices.detail.deleteConfirmTitleNumbered', { number: selectedInvoice.invoice_number })}</AlertDialogTitle>
-          <AlertDialogDescription>
-            {t('invoices.detail.deleteConfirmDescription2')}
-          </AlertDialogDescription>
-        </AlertDialogHeader>
-        <AlertDialogFooter>
-          <AlertDialogCancel disabled={deleting}>{t('common.cancel')}</AlertDialogCancel>
-          <AlertDialogAction onClick={handleDeleteInvoice} disabled={deleting}>
-            {deleting ? t('products.detail.deleting') : t('common.delete')}
-          </AlertDialogAction>
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
+    <ConfirmDialog
+      open={deleteDialogOpen}
+      onOpenChange={setDeleteDialogOpen}
+      title={t('invoices.detail.deleteConfirmTitleNumbered', { number: selectedInvoice.invoice_number })}
+      description={t('invoices.detail.deleteConfirmDescription2')}
+      confirmLabel={t('common.delete')}
+      onConfirm={handleDeleteInvoice}
+      errorFallback={t('invoices.detail.errorDelete')}
+    />
   ) : null
 
   return (
