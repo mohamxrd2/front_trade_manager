@@ -321,7 +321,8 @@
       "reasonPlaceholder": "Ex. vente saisie deux fois",
       "reasonHint": "3 caractères minimum",
       "confirm": "Annuler la vente",
-      "keep": "Garder la vente"
+      "keep": "Garder la vente",
+      "error": "L’annulation n’a pas abouti. Réessayez."
     },
     "errors": {
       "notPending": "Cette vente a déjà été traitée.",

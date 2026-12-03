@@ -21,16 +21,7 @@ import { usePermissions } from '@/hooks/usePermissions'
 import { getInvoiceStatusDisplay } from '@/components/invoices/invoice-status'
 import { InvoicePreviewCard } from '@/components/invoices/invoice-preview-card'
 import { useTranslation } from '@/lib/i18n/hooks/useTranslation'
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from '@/components/ui/alert-dialog'
+import { ConfirmDialog } from '@/components/ui/confirm-dialog'
 import { Button, StatusBadge } from '@/components/waelly'
 
 /**
@@ -58,7 +49,6 @@ export default function InvoiceDetailPage() {
   const [generatingPdf, setGeneratingPdf] = React.useState(false)
   const [sharing, setSharing] = React.useState(false)
   const [deleteDialogOpen, setDeleteDialogOpen] = React.useState(false)
-  const [deleting, setDeleting] = React.useState(false)
 
   const fetchInvoice = React.useCallback(async () => {
     setIsLoading(true)
@@ -116,23 +106,14 @@ export default function InvoiceDetailPage() {
     }
   }
 
+  // Fenêtre ouverte pendant l'appel, erreur affichée dedans (ConfirmDialog) : l'erreur est levée.
   const handleDeleteInvoice = async () => {
     if (!invoice) return
-    setDeleting(true)
-    try {
-      const result = await deleteInvoice(invoice.id)
-      if (result.success) {
-        invalidateInvoices()
-        toast.success(t('invoices.detail.toastDeletedShort'))
-        router.push('/invoices')
-      } else {
-        toast.error(result.message)
-        setDeleting(false)
-      }
-    } catch (err: unknown) {
-      toast.error((err as Error).message || t('invoices.detail.errorDelete'))
-      setDeleting(false)
-    }
+    const result = await deleteInvoice(invoice.id)
+    if (!result.success) throw new Error(result.message || t('invoices.detail.errorDelete'))
+    invalidateInvoices()
+    toast.success(t('invoices.detail.toastDeletedShort'))
+    router.push('/invoices')
   }
 
   const handleDownloadPdf = async () => {
@@ -275,22 +256,15 @@ export default function InvoiceDetailPage() {
         </button>
       ) : null}
 
-      <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>{t('invoices.detail.deleteConfirmTitleNumbered', { number: invoice.invoice_number })}</AlertDialogTitle>
-            <AlertDialogDescription>
-              {t('invoices.detail.deleteConfirmDescription2')}
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel disabled={deleting}>{t('common.cancel')}</AlertDialogCancel>
-            <AlertDialogAction onClick={handleDeleteInvoice} disabled={deleting}>
-              {deleting ? t('products.detail.deleting') : t('common.delete')}
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+      <ConfirmDialog
+        open={deleteDialogOpen}
+        onOpenChange={setDeleteDialogOpen}
+        title={t('invoices.detail.deleteConfirmTitleNumbered', { number: invoice.invoice_number })}
+        description={t('invoices.detail.deleteConfirmDescription2')}
+        confirmLabel={t('common.delete')}
+        onConfirm={handleDeleteInvoice}
+        errorFallback={t('invoices.detail.errorDelete')}
+      />
     </div>
   )
 }

@@ -35,6 +35,7 @@ import {
 } from '@/components/ui/alert-dialog'
 import { RolePicker, type RolePickerValue } from '@/components/team/role-picker'
 import { CredentialsScreen } from '@/components/team/credentials-screen'
+import { ConfirmDialog } from '@/components/ui/confirm-dialog'
 import { ImageUploader } from '@/components/media/image-uploader'
 import { initialsOf } from '@/components/media/media-image'
 import type { AssignableRole } from '@/lib/permissions/catalog'
@@ -95,7 +96,6 @@ function EditMemberForm({ member, remainingShareForEdit, shareAmount }: EditMemb
   const [rolePicker, setRolePicker] = React.useState<RolePickerValue>({ role: (member.role as AssignableRole) ?? 'cashier', overrides: [] })
   const [pendingRole, setPendingRole] = React.useState<RolePickerValue | null>(null)
   const [submitting, setSubmitting] = React.useState(false)
-  const [resetting, setResetting] = React.useState(false)
   const [resetConfirmOpen, setResetConfirmOpen] = React.useState(false)
   const [resetResult, setResetResult] = React.useState<TeamCredentials | null>(null)
 
@@ -142,18 +142,11 @@ function EditMemberForm({ member, remainingShareForEdit, shareAmount }: EditMemb
     }
   })
 
+  // Fenêtre ouverte pendant l'appel, erreur affichée dedans (ConfirmDialog) : l'erreur est levée.
   const confirmResetCode = async () => {
-    setResetting(true)
-    try {
-      const { login_code } = await resetTeamMemberCode(member.id)
-      setResetResult({ username: member.username ?? '', code: login_code, login_url: `${window.location.origin}/login` })
-      toast.success(t('team.toastCodeReset'))
-    } catch (error) {
-      toast.error(error instanceof Error ? error.message : t('team.errorCodeReset'))
-    } finally {
-      setResetting(false)
-      setResetConfirmOpen(false)
-    }
+    const { login_code } = await resetTeamMemberCode(member.id)
+    setResetResult({ username: member.username ?? '', code: login_code, login_url: `${window.location.origin}/login` })
+    toast.success(t('team.toastCodeReset'))
   }
 
   const pageTitle = t('team.manageSheetTitle', { name: member.name })
@@ -335,21 +328,15 @@ function EditMemberForm({ member, remainingShareForEdit, shareAmount }: EditMemb
         </AlertDialogContent>
       </AlertDialog>
 
-      <AlertDialog open={resetConfirmOpen} onOpenChange={setResetConfirmOpen}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>{t('team.resetCodeConfirmTitle')}</AlertDialogTitle>
-            <AlertDialogDescription>{t('team.resetCodeConfirmDescription', { name: member.name })}</AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel disabled={resetting}>{t('common.cancel')}</AlertDialogCancel>
-            <AlertDialogAction onClick={confirmResetCode} disabled={resetting}>
-              {resetting ? <Loader2 className="size-4 animate-spin" /> : null}
-              {t('common.confirm')}
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+      <ConfirmDialog
+        open={resetConfirmOpen}
+        onOpenChange={setResetConfirmOpen}
+        title={t('team.resetCodeConfirmTitle')}
+        description={t('team.resetCodeConfirmDescription', { name: member.name })}
+        confirmLabel={t('common.confirm')}
+        onConfirm={confirmResetCode}
+        errorFallback={t('team.errorCodeReset')}
+      />
     </div>
   )
 }

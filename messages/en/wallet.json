@@ -321,7 +321,8 @@
       "reasonPlaceholder": "E.g. sale entered twice",
       "reasonHint": "At least 3 characters",
       "confirm": "Cancel sale",
-      "keep": "Keep sale"
+      "keep": "Keep sale",
+      "error": "The sale could not be cancelled. Please try again."
     },
     "errors": {
       "notPending": "This sale has already been handled.",

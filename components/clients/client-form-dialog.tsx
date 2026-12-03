@@ -10,16 +10,7 @@ import { toast } from 'sonner'
 import { ArrowLeft, X } from 'lucide-react'
 
 import { Dialog } from '@/components/ui/dialog'
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from '@/components/ui/alert-dialog'
+import { ConfirmDialog } from '@/components/ui/confirm-dialog'
 import { createClient, updateClient, deleteClient, type Client, type CreateClientPayload } from '@/lib/services/invoices'
 import { invalidateClients } from '@/lib/invalidate'
 import { useTranslation } from '@/lib/i18n/hooks/useTranslation'
@@ -103,7 +94,6 @@ export function ClientFormDialog({
   const [paymentMethod, setPaymentMethod] = React.useState('')
   const [sameAsBilling, setSameAsBilling] = React.useState(true)
   const [deleteDialogOpen, setDeleteDialogOpen] = React.useState(false)
-  const [isDeleting, setIsDeleting] = React.useState(false)
 
   const {
     register,
@@ -199,20 +189,13 @@ export function ClientFormDialog({
     }
   }
 
+  // Fenêtre ouverte pendant l'appel, erreur affichée dedans (ConfirmDialog) : l'erreur est levée.
   const handleDelete = async () => {
     if (!client) return
-    setIsDeleting(true)
-    try {
-      await deleteClient(client.id)
-      invalidateClients()
-      toast.success(t('clients.form.toastDeleted'))
-      setDeleteDialogOpen(false)
-      onDeleted?.()
-    } catch (err: unknown) {
-      toast.error((err as Error).message || t('clients.form.errorDeleteFailed'))
-    } finally {
-      setIsDeleting(false)
-    }
+    await deleteClient(client.id)
+    invalidateClients()
+    toast.success(t('clients.form.toastDeleted'))
+    onDeleted?.()
   }
 
   const inputErrorClass = (hasError?: boolean) =>
@@ -472,24 +455,17 @@ export function ClientFormDialog({
         </DialogPrimitive.Portal>
       </Dialog>
 
-      <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>{t('clients.form.deleteConfirmTitleNamed', { name: client?.name ?? '' })}</AlertDialogTitle>
-            <AlertDialogDescription>
-              {invoicesCount > 0
-                ? t('clients.form.deleteConfirmWithInvoices', { count: invoicesCount })
-                : t('clients.form.deleteConfirmDefinitive')}
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel disabled={isDeleting}>{t('common.cancel')}</AlertDialogCancel>
-            <AlertDialogAction onClick={handleDelete} disabled={isDeleting}>
-              {isDeleting ? t('products.detail.deleting') : t('common.delete')}
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+      <ConfirmDialog
+        open={deleteDialogOpen}
+        onOpenChange={setDeleteDialogOpen}
+        title={t('clients.form.deleteConfirmTitleNamed', { name: client?.name ?? '' })}
+        description={
+          invoicesCount > 0 ? t('clients.form.deleteConfirmWithInvoices', { count: invoicesCount }) : t('clients.form.deleteConfirmDefinitive')
+        }
+        confirmLabel={t('common.delete')}
+        onConfirm={handleDelete}
+        errorFallback={t('clients.form.errorDeleteFailed')}
+      />
     </>
   )
 }

@@ -6,7 +6,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
-import { ChevronLeft, Check, Copy, Loader2, MoreHorizontal, Phone, Plus, X } from 'lucide-react'
+import { ChevronLeft, Check, Copy, MoreHorizontal, Phone, Plus, X } from 'lucide-react'
 
 import { useAuth } from '@/contexts/AuthContext'
 import { PermissionGuard } from '@/components/PermissionGuard'
@@ -19,16 +19,7 @@ import type { AppLanguage } from '@/lib/i18n/current-language'
 import { roleLabelKey, roleTone } from '@/lib/permissions/role-labels'
 import { splitTeamSections } from '@/lib/team/sections'
 import { Amount } from '@/components/waelly'
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from '@/components/ui/alert-dialog'
+import { ConfirmDialog } from '@/components/ui/confirm-dialog'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -113,7 +104,6 @@ function TeamPageContent() {
   const [reactivateTarget, setReactivateTarget] = React.useState<TeamMember | null>(null)
   const [removeTarget, setRemoveTarget] = React.useState<TeamMember | null>(null)
   const [deleteTarget, setDeleteTarget] = React.useState<TeamMember | null>(null)
-  const [actionPending, setActionPending] = React.useState(false)
 
   React.useEffect(() => {
     if (teamError) toast.error(teamError instanceof Error ? teamError.message : t('team.errorLoad'))
@@ -141,67 +131,38 @@ function TeamPageContent() {
     void queryClient.invalidateQueries({ queryKey: keys.collaborators.all })
   }
 
+  // Confirmations : la fenêtre reste ouverte pendant l'appel et affiche
+  // l'erreur (ConfirmDialog) — ces fonctions LÈVENT l'erreur au lieu d'un toast.
   const confirmSuspend = async () => {
     if (!suspendTarget) return
-    setActionPending(true)
-    try {
-      await suspendTeamMember(suspendTarget.id)
-      invalidateTeam()
-      toast.success(t('team.toastSuspended', { name: suspendTarget.name }))
-      setSuspendTarget(null)
-    } catch (error) {
-      toast.error(error instanceof Error ? error.message : t('team.errorSuspend'))
-    } finally {
-      setActionPending(false)
-    }
+    await suspendTeamMember(suspendTarget.id)
+    invalidateTeam()
+    toast.success(t('team.toastSuspended', { name: suspendTarget.name }))
   }
 
   const confirmReactivate = async () => {
     if (!reactivateTarget) return
-    setActionPending(true)
-    try {
-      await reactivateTeamMember(reactivateTarget.id)
-      invalidateTeam()
-      toast.success(t('team.toastReactivated', { name: reactivateTarget.name }))
-      setReactivateTarget(null)
-    } catch (error) {
-      toast.error(error instanceof Error ? error.message : t('team.errorReactivate'))
-    } finally {
-      setActionPending(false)
-    }
+    await reactivateTeamMember(reactivateTarget.id)
+    invalidateTeam()
+    toast.success(t('team.toastReactivated', { name: reactivateTarget.name }))
   }
 
   const confirmRemove = async () => {
     if (!removeTarget) return
-    setActionPending(true)
-    try {
-      await removeTeamMember(removeTarget.id)
-      invalidateTeam()
-      toast.success(t('team.toastRemoved', { name: removeTarget.name }))
-      setRemoveTarget(null)
-    } catch (error) {
-      toast.error(error instanceof Error ? error.message : t('team.errorRemove'))
-    } finally {
-      setActionPending(false)
-    }
+    await removeTeamMember(removeTarget.id)
+    invalidateTeam()
+    toast.success(t('team.toastRemoved', { name: removeTarget.name }))
   }
 
   const confirmDelete = async () => {
     if (!deleteTarget) return
-    setActionPending(true)
-    try {
-      await removeTeamMember(deleteTarget.id, { permanent: true })
-      invalidateTeam()
-      toast.success(t('team.toastDeleted', { name: deleteTarget.name }))
-      setDeleteTarget(null)
-    } catch (error) {
-      toast.error(error instanceof Error ? error.message : t('team.errorDelete'))
-    } finally {
-      setActionPending(false)
-    }
+    await removeTeamMember(deleteTarget.id, { permanent: true })
+    invalidateTeam()
+    toast.success(t('team.toastDeleted', { name: deleteTarget.name }))
   }
 
-  const ShareBar = ({ compact }: { compact: boolean }) => (
+  // Fonction de rendu (pas un composant défini pendant le rendu : react-hooks/static-components).
+  const renderShareBar = (compact: boolean) => (
     <section
       className="flex flex-col text-white shadow-[0_14px_30px_rgba(16,16,120,0.24)]"
       style={{
@@ -586,7 +547,7 @@ function TeamPageContent() {
           </Link>
         </div>
 
-        {sharesLoading ? <div className="h-[140px] animate-pulse rounded-panel bg-surface-soft" /> : <ShareBar compact={false} />}
+        {sharesLoading ? <div className="h-[140px] animate-pulse rounded-panel bg-surface-soft" /> : renderShareBar(false)}
         {!sharesLoading && isNegativeBase ? (
           <p className="text-sm font-semibold" style={{ color: 'var(--color-danger-strong)' }}>
             {t('collaborators.negativeResultPeriod', { amount: formatAmount(base, language) })}
@@ -634,7 +595,7 @@ function TeamPageContent() {
           </Link>
         </div>
 
-        {sharesLoading ? <div className="h-[120px] animate-pulse rounded-[24px] bg-surface-soft" /> : <ShareBar compact />}
+        {sharesLoading ? <div className="h-[120px] animate-pulse rounded-[24px] bg-surface-soft" /> : renderShareBar(true)}
         {!sharesLoading && isNegativeBase ? (
           <p className="text-sm font-semibold" style={{ color: 'var(--color-danger-strong)' }}>
             {t('collaborators.negativeResultPeriod', { amount: formatAmount(base, language) })}
@@ -662,57 +623,38 @@ function TeamPageContent() {
 
       <MemberActivityPanel member={activityTarget} onOpenChange={(open) => !open && setActivityTarget(null)} />
 
-      <AlertDialog open={!!suspendTarget} onOpenChange={(open) => !open && setSuspendTarget(null)}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>{t('team.suspendConfirmTitle', { name: suspendTarget?.name ?? '' })}</AlertDialogTitle>
-            <AlertDialogDescription>{t('team.suspendConfirmDescription', { name: suspendTarget?.name ?? '' })}</AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel disabled={actionPending}>{t('common.cancel')}</AlertDialogCancel>
-            <AlertDialogAction onClick={confirmSuspend} disabled={actionPending}>
-              {actionPending ? <Loader2 className="size-4 animate-spin" /> : null}
-              {t('team.actions.suspend')}
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+      <ConfirmDialog
+        open={!!suspendTarget}
+        onOpenChange={(open) => !open && setSuspendTarget(null)}
+        title={t('team.suspendConfirmTitle', { name: suspendTarget?.name ?? '' })}
+        description={t('team.suspendConfirmDescription', { name: suspendTarget?.name ?? '' })}
+        confirmLabel={t('team.actions.suspend')}
+        onConfirm={confirmSuspend}
+        errorFallback={t('team.errorSuspend')}
+      />
 
-      <AlertDialog open={!!reactivateTarget} onOpenChange={(open) => !open && setReactivateTarget(null)}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>{t('team.reactivateConfirmTitle', { name: reactivateTarget?.name ?? '' })}</AlertDialogTitle>
-            <AlertDialogDescription>{t('team.reactivateConfirmDescription', { name: reactivateTarget?.name ?? '' })}</AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel disabled={actionPending}>{t('common.cancel')}</AlertDialogCancel>
-            <AlertDialogAction onClick={confirmReactivate} disabled={actionPending}>
-              {actionPending ? <Loader2 className="size-4 animate-spin" /> : null}
-              {t('team.actions.reactivate')}
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+      <ConfirmDialog
+        open={!!reactivateTarget}
+        onOpenChange={(open) => !open && setReactivateTarget(null)}
+        title={t('team.reactivateConfirmTitle', { name: reactivateTarget?.name ?? '' })}
+        description={t('team.reactivateConfirmDescription', { name: reactivateTarget?.name ?? '' })}
+        confirmLabel={t('team.actions.reactivate')}
+        onConfirm={confirmReactivate}
+        errorFallback={t('team.errorReactivate')}
+      />
 
-      <AlertDialog open={!!removeTarget} onOpenChange={(open) => !open && setRemoveTarget(null)}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>{t('team.removeConfirmTitle', { name: removeTarget?.name ?? '' })}</AlertDialogTitle>
-            <AlertDialogDescription>{t('team.removeConfirmDescription')}</AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel disabled={actionPending}>{t('common.cancel')}</AlertDialogCancel>
-            <AlertDialogAction onClick={confirmRemove} disabled={actionPending}>
-              {actionPending ? <Loader2 className="size-4 animate-spin" /> : null}
-              {t('team.actions.remove')}
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+      <ConfirmDialog
+        open={!!removeTarget}
+        onOpenChange={(open) => !open && setRemoveTarget(null)}
+        title={t('team.removeConfirmTitle', { name: removeTarget?.name ?? '' })}
+        description={t('team.removeConfirmDescription')}
+        confirmLabel={t('team.actions.remove')}
+        onConfirm={confirmRemove}
+        errorFallback={t('team.errorRemove')}
+      />
 
       <DeleteMemberDialog
         member={deleteTarget}
-        pending={actionPending}
         onOpenChange={(open) => !open && setDeleteTarget(null)}
         onConfirm={confirmDelete}
       />
