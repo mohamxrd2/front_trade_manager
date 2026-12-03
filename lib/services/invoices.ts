@@ -522,7 +522,7 @@ export async function getInvoiceDashboard(): Promise<InvoiceDashboardStats> {
 /**
  * Récupère la liste des factures
  */
-export async function getInvoices(params?: {
+export interface InvoiceListParams {
   status?: InvoiceStatus
   client_id?: string
   date_from?: string
@@ -530,62 +530,26 @@ export async function getInvoices(params?: {
   search?: string
   page?: number
   per_page?: number
-}): Promise<{ invoices: Invoice[]; total: number; pages: number }> {
+}
+
+/**
+ * Comme getInvoices, mais une erreur remonte (sauf 403 entreprise incomplète
+ * → liste vide) : pour la liste de la page Factures, qui affiche alors son
+ * état d'erreur avec « Réessayer » au lieu de « Aucune facture pour
+ * l'instant ».
+ */
+export async function getInvoicesStrict(params?: InvoiceListParams): Promise<{ invoices: Invoice[]; total: number; pages: number }> {
   try {
-    const response = await api.get('/api/invoices', { params })
-    const data = response.data
+    return await fetchInvoicesPage(params)
+  } catch (error) {
+    if (getErrorStatus(error) === 403) return { invoices: [], total: 0, pages: 1 }
+    throw error
+  }
+}
 
-    // Debug log
-    if (process.env.NODE_ENV !== 'production') {
-      console.debug('📦 getInvoices raw response:', data)
-    }
-
-    // Handle different response formats
-    let invoices: Invoice[] = []
-    let total = 0
-    let pages = 1
-
-    // Format 1: Direct array
-    if (Array.isArray(data)) {
-      invoices = data
-      total = data.length
-    } else if (data && typeof data === 'object') {
-      // Format 2: { success: true, data: { invoices: [...], pagination: {...} } }
-      if (data.data && typeof data.data === 'object') {
-        if (Array.isArray(data.data.invoices)) {
-          invoices = data.data.invoices
-          total = data.data.pagination?.total || data.data.invoices.length
-          pages = data.data.pagination?.last_page || 1
-          if (process.env.NODE_ENV !== 'production') {
-            console.debug('✅ getInvoices parsed (data.data.invoices):', invoices.length, 'items')
-          }
-        }
-        // Format 3: { success: true, data: [...] } - data is direct array
-        else if (Array.isArray(data.data)) {
-          invoices = data.data
-          total = data.meta?.total || data.data.length
-          pages = data.meta?.last_page || 1
-          if (process.env.NODE_ENV !== 'production') {
-            console.debug('✅ getInvoices parsed (data.data array):', invoices.length, 'items')
-          }
-        }
-      }
-      // Format 4: { invoices: [...] }
-      else if (Array.isArray(data.invoices)) {
-        invoices = data.invoices
-        total = data.total || data.invoices.length
-        pages = data.pages || 1
-        if (process.env.NODE_ENV !== 'production') {
-          console.debug('✅ getInvoices parsed (data.invoices):', invoices.length, 'items')
-        }
-      }
-    }
-
-    if (invoices.length === 0 && process.env.NODE_ENV !== 'production') {
-      console.warn('⚠️ getInvoices: no invoices found in response, raw data:', data)
-    }
-
-    return { invoices, total, pages }
+export async function getInvoices(params?: InvoiceListParams): Promise<{ invoices: Invoice[]; total: number; pages: number }> {
+  try {
+    return await fetchInvoicesPage(params)
   } catch (error) {
     // 403 : refus métier attendu (entreprise incomplète), pas un bug — ne pas
     // bruiter la console avec ça, juste retomber sur une liste vide.
@@ -594,6 +558,63 @@ export async function getInvoices(params?: {
     }
     return { invoices: [], total: 0, pages: 1 }
   }
+}
+
+async function fetchInvoicesPage(params?: InvoiceListParams): Promise<{ invoices: Invoice[]; total: number; pages: number }> {
+  const response = await api.get('/api/invoices', { params })
+  const data = response.data
+
+  // Debug log
+  if (process.env.NODE_ENV !== 'production') {
+    console.debug('📦 getInvoices raw response:', data)
+  }
+
+  // Handle different response formats
+  let invoices: Invoice[] = []
+  let total = 0
+  let pages = 1
+
+  // Format 1: Direct array
+  if (Array.isArray(data)) {
+    invoices = data
+    total = data.length
+  } else if (data && typeof data === 'object') {
+    // Format 2: { success: true, data: { invoices: [...], pagination: {...} } }
+    if (data.data && typeof data.data === 'object') {
+      if (Array.isArray(data.data.invoices)) {
+        invoices = data.data.invoices
+        total = data.data.pagination?.total || data.data.invoices.length
+        pages = data.data.pagination?.last_page || 1
+        if (process.env.NODE_ENV !== 'production') {
+          console.debug('✅ getInvoices parsed (data.data.invoices):', invoices.length, 'items')
+        }
+      }
+      // Format 3: { success: true, data: [...] } - data is direct array
+      else if (Array.isArray(data.data)) {
+        invoices = data.data
+        total = data.meta?.total || data.data.length
+        pages = data.meta?.last_page || 1
+        if (process.env.NODE_ENV !== 'production') {
+          console.debug('✅ getInvoices parsed (data.data array):', invoices.length, 'items')
+        }
+      }
+    }
+    // Format 4: { invoices: [...] }
+    else if (Array.isArray(data.invoices)) {
+      invoices = data.invoices
+      total = data.total || data.invoices.length
+      pages = data.pages || 1
+      if (process.env.NODE_ENV !== 'production') {
+        console.debug('✅ getInvoices parsed (data.invoices):', invoices.length, 'items')
+      }
+    }
+  }
+
+  if (invoices.length === 0 && process.env.NODE_ENV !== 'production') {
+    console.warn('⚠️ getInvoices: no invoices found in response, raw data:', data)
+  }
+
+  return { invoices, total, pages }
 }
 
 /**
