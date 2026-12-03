@@ -10,3 +10,13 @@ Tout nouveau texte visible passe par une clé de traduction en fr ET en.
 - Avant de committer un écran traduit, lance `npm run i18n:check` — il échoue s'il manque une clé entre fr/en ou s'il détecte du texte français en dur dans un fichier qui n'est plus dans `scripts/i18n-check.ignore.json`.
 - Un fichier migré doit être retiré de `scripts/i18n-check.ignore.json` (c'est ce qui active la vérification dessus).
 - Exception ciblée et assumée (nom de langue affiché dans sa propre langue, donnée métier stockée en base, sentinelle interne non affichée) : commentaire `// i18n:allow` sur la ligne concernée, avec la raison.
+
+## Tests de bout en bout (Playwright) en local
+
+- En local, lancer les tests de bout en bout sur **Chromium et WebKit seulement** :
+  `npx playwright test --project=chromium --project=webkit`. Firefox ne démarre pas dans le bac
+  à sable de ce Mac (« Could not find profile folder ») : ce n'est pas un échec du code, ne pas
+  s'arrêter pour ça. Firefox sera couvert par l'intégration continue (voir `docs/IDEES.md`).
+- **Toujours lire le code de sortie de Playwright lui-même**, jamais celui d'un `tail`, d'un
+  `grep` ou d'un autre programme en bout de tube (`set -o pipefail`, ou enregistrer la sortie
+  dans un fichier puis lire `$?` de Playwright), et vérifier la ligne « N failed » du résumé.
