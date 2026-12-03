@@ -89,13 +89,13 @@ export function InvoicePreviewCard({ invoice }: InvoicePreviewCardProps) {
           </div>
           {discount > 0 ? (
             <div className="flex justify-between text-success">
-              <span>{t('invoices.card.discountLabel', { percent: invoice.discount_percent })}</span>
+              <span>{t('invoices.card.discountLabel', { percent: formatNumber(Number(invoice.discount_percent), language, { maximumFractionDigits: 2 }) })}</span>
               <span>−{formatAmount(discount, language)} F</span>
             </div>
           ) : null}
           {tax > 0 ? (
             <div className="flex justify-between text-ink-3">
-              <span>{t('invoices.card.taxLabel', { percent: invoice.tax_percent })}</span>
+              <span>{t('invoices.card.taxLabel', { percent: formatNumber(Number(invoice.tax_percent), language, { maximumFractionDigits: 2 }) })}</span>
               <span>+{formatAmount(tax, language)} F</span>
             </div>
           ) : null}
