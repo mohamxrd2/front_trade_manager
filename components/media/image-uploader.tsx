@@ -150,7 +150,7 @@ export function ImageUploader({
   const canRetry = state.status === 'error' && state.error.retryable
 
   const buttonClass =
-    'inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-line-strong bg-surface px-4 text-sm font-semibold text-ink transition-colors hover:bg-surface-soft disabled:opacity-60'
+    'inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-line-strong bg-surface px-4 text-sm font-semibold text-ink transition-colors hover:bg-surface-soft disabled:opacity-60 [&_svg]:shrink-0'
 
   const hiddenInputs = (
     <>
