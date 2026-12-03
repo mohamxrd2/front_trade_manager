@@ -265,11 +265,14 @@ export async function checkCompanyProfile(): Promise<{ isComplete: boolean; comp
 // ============================================================================
 
 /**
- * Récupère la liste des clients
+ * Récupère TOUS les clients (listes de choix : nouvelle facture, encaissement).
+ * GET /api/clients/dropdown, non paginé — /api/clients renvoie 20 clients par
+ * page : au-delà du 20e (ordre alphabétique), les autres ne pouvaient pas être
+ * choisis.
  */
 export async function getClients(): Promise<Client[]> {
   try {
-    const response = await api.get('/api/clients')
+    const response = await api.get('/api/clients/dropdown')
     const data = response.data
 
     if (process.env.NODE_ENV !== 'production') {
