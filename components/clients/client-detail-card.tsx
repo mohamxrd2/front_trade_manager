@@ -95,7 +95,7 @@ export function ClientDetailCard({ client, invoices, totalBilled, amountDue }: C
           <p className="py-2 text-sm text-subtle">{t('clients.detail.noInvoicesYet')}</p>
         ) : (
           recentInvoices.map((inv) => {
-            const statusDisplay = getInvoiceStatusDisplay(inv)
+            const statusDisplay = getInvoiceStatusDisplay(inv, t)
             return (
               <div
                 key={inv.id}

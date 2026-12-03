@@ -33,6 +33,7 @@
     "draft": "Draft",
     "pending": "Pending",
     "unpaid": "Unpaid",
+    "sent": "Sent",
     "paid": "Paid",
     "cancelled": "Cancelled",
     "overdue": "Overdue"

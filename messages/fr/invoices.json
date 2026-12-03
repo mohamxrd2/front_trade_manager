@@ -33,6 +33,7 @@
     "draft": "Brouillon",
     "pending": "En attente",
     "unpaid": "Non payée",
+    "sent": "Envoyée",
     "paid": "Payée",
     "cancelled": "Annulée",
     "overdue": "En retard"
