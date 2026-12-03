@@ -666,12 +666,16 @@ function SaleCheckoutForm({ total, onSuccess }: SaleCheckoutFormProps) {
   const [note, setNote] = React.useState('')
   const [submitting, setSubmitting] = React.useState(false)
   const [stockErrors, setStockErrors] = React.useState<Map<string, number>>(new Map())
-  const [clientsFetched, setClientsFetched] = React.useState(false)
+  const { can } = usePermissions()
 
+  // Chargés dès l'ouverture de l'encaissement : la liste du client est un <select>
+  // natif, ses options doivent être là avant qu'on l'ouvre (avant : chargées
+  // seulement après un premier changement… impossible avec la seule option
+  // « Client de passage »).
   const { data: clients = [], isLoading: loadingClients } = useQuery({
     queryKey: keys.clients.all,
     queryFn: () => getClients(),
-    enabled: clientsFetched,
+    enabled: can('clients.view'),
   })
 
   const handleSubmit = async () => {
@@ -760,10 +764,7 @@ function SaleCheckoutForm({ total, onSuccess }: SaleCheckoutFormProps) {
         amountReceived={amountReceived}
         onAmountReceivedChange={setAmountReceived}
         clientId={clientId}
-        onClientIdChange={(id) => {
-          setClientId(id)
-          setClientsFetched(true)
-        }}
+        onClientIdChange={setClientId}
         clients={clients}
         loadingClients={loadingClients}
         note={note}
