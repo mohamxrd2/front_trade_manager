@@ -268,7 +268,9 @@ export function ImageUploader({
         ) : null}
       </button>
 
-      <div className="flex min-w-0 flex-1 flex-col gap-2.5">
+      {/* En ligne : base de 136 px — s'il ne reste pas cette place à côté de la vignette
+          (téléphone étroit, grande vignette), la colonne passe dessous au lieu de déborder. */}
+      <div className={cn('flex min-w-0 flex-1 flex-col gap-2.5', layout !== 'column' && 'basis-34')}>
         {/* Mobile : appareil photo ou galerie. Ordinateur : un seul bouton (+ dépôt). */}
         <div className="flex flex-wrap gap-2">
           <button type="button" onClick={() => pick(cameraRef)} disabled={disabled || busy} className={cn(buttonClass, 'md:hidden')}>
