@@ -350,7 +350,7 @@ export default function NewInvoicePage() {
     <div className="flex flex-col gap-2.5">
       <span className="text-[13px] font-semibold text-ink">{t('invoices.new.linesLabel')}</span>
       {lines.length > 0 ? (
-        <div className="overflow-x-auto rounded-tile border border-line">
+        <div className="relative overflow-x-auto rounded-tile border border-line">
           <table className="w-full min-w-[480px] border-collapse text-sm">
             <thead>
               <tr className="bg-surface-soft text-left text-xs font-semibold uppercase tracking-wide text-subtle">
