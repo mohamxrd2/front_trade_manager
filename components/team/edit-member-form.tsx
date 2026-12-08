@@ -154,6 +154,15 @@ function EditMemberForm({ member, remainingShareForEdit, shareAmount }: EditMemb
 
   const pageHeader = (
     <div className="flex items-center gap-3">
+      {/* Fermer (mobile) : dans la ligne du titre, à sa gauche — plus en position
+          fixe, qui chevauchait la carte et restait par-dessus le contenu au défilement. */}
+      <Link
+        href="/team"
+        aria-label={t('common.close')}
+        className="flex size-11 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-ink lg:hidden"
+      >
+        <X className="size-5" />
+      </Link>
       <div className="flex min-w-0 flex-col gap-1.5">
         <nav aria-label={t('products.breadcrumbAria')} className="hidden gap-2 text-[13px] text-subtle lg:flex">
           <Link href="/team" className="font-semibold">
@@ -162,15 +171,8 @@ function EditMemberForm({ member, remainingShareForEdit, shareAmount }: EditMemb
           <span aria-hidden>/</span>
           <span className="truncate">{member.name}</span>
         </nav>
-        <h1 className="truncate pl-14 text-[22px] font-bold text-ink lg:pl-0 lg:text-[28px] lg:tracking-tight">{pageTitle}</h1>
+        <h1 className="truncate text-[22px] font-bold text-ink lg:text-[28px] lg:tracking-tight">{pageTitle}</h1>
       </div>
-      <Link
-        href="/team"
-        aria-label={t('common.close')}
-        className="fixed left-4 top-[52px] z-30 flex size-11 items-center justify-center rounded-full border border-line bg-surface text-ink lg:hidden"
-      >
-        <X className="size-5" />
-      </Link>
     </div>
   )
 
