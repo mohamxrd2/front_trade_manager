@@ -107,10 +107,10 @@ export default function NewTransactionPage() {
           </h1>
         </div>
         {/* Mobile : ligne à part sous le titre, Fermer à gauche et imprimante à
-            droite (Fermer dans le flux — plus en position fixe, qui chevauchait
+            droite, ou dessous à droite s'il n'y a pas la place (Fermer dans le flux — plus en position fixe, qui chevauchait
             le titre et restait par-dessus le contenu au défilement). Ordinateur :
             imprimante à côté du titre, pas de bouton Fermer. */}
-        <div className={`order-last flex w-full items-center justify-between gap-3 lg:order-none lg:mr-auto lg:w-auto lg:self-end ${mode === 'sale' ? '' : 'lg:hidden'}`}>
+        <div className={`order-last flex w-full flex-wrap items-center justify-between gap-3 lg:order-none lg:mr-auto lg:w-auto lg:self-end ${mode === 'sale' ? '' : 'lg:hidden'}`}>
           <Link
             href="/wallet"
             aria-label={t('common.close')}
@@ -118,7 +118,8 @@ export default function NewTransactionPage() {
           >
             <X className="size-5" />
           </Link>
-          {mode === 'sale' ? <PrinterStatus /> : null}
+          {/* ml-auto : à 320 px, l'imprimante ne tient pas à côté de Fermer et passe dessous, à droite. */}
+          {mode === 'sale' ? <div className="ml-auto"><PrinterStatus /></div> : null}
         </div>
         {/* ml-auto : sur un écran étroit (320 px), seul sur sa ligne, il va à droite. */}
         <SegmentedControl
