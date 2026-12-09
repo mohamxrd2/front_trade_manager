@@ -17,12 +17,17 @@ interface PaymentMethodTrendChartProps {
   period: SummaryPeriod
 }
 
-function TrendTooltip({ active, payload, label, language, hidden }: TooltipProps<number, string> & { language: AppLanguage; hidden: boolean }) {
+function TrendTooltip({ active, payload, label, language, hidden, widthRef }: TooltipProps<number, string> & { language: AppLanguage; hidden: boolean; widthRef: React.MutableRefObject<number> }) {
   const { t } = useTranslation()
   if (!active || !payload?.length) return null
 
   return (
-    <div className="rounded-tile bg-ink px-3 py-2 text-xs text-white shadow-float">
+    <div
+      ref={(el) => {
+        if (el) widthRef.current = el.offsetWidth
+      }}
+      className="rounded-tile bg-ink px-3 py-2 text-xs text-white shadow-float"
+    >
       <p className="mb-1 font-semibold">{label}</p>
       {payload
         .filter((entry) => (entry.value ?? 0) > 0)
@@ -54,6 +59,25 @@ function PaymentMethodTrendChart({ series, methods, period }: PaymentMethodTrend
   const { t, language } = useTranslation()
   const { hidden } = useAmountVisibility()
   const [hiddenMethods, setHiddenMethods] = React.useState<Set<string>>(new Set())
+  // Bulle toujours dans la partie VISIBLE du graphique : sur téléphone, le
+  // graphique (480 px min.) défile dans un conteneur plus étroit ; la bulle passe
+  // à gauche de la barre quand elle dépasserait le bord droit visible.
+  const rootRef = React.useRef<HTMLDivElement | null>(null)
+  const tooltipWidth = React.useRef(180)
+  const [tooltipX, setTooltipX] = React.useState<number | undefined>(undefined)
+  const placeTooltip = (state: { activeCoordinate?: { x: number } } | undefined) => {
+    const x = state?.activeCoordinate?.x
+    if (x === undefined) return
+    const scroller = rootRef.current?.closest('[data-chart-scroll]') as HTMLElement | null
+    if (!scroller) return setTooltipX(undefined)
+    // À droite de la barre (comme recharts, décalage 10 px) ; à gauche si elle
+    // dépasserait le bord droit visible ; jamais avant le bord gauche visible.
+    const left = scroller.scrollLeft
+    const right = left + scroller.clientWidth
+    const width = tooltipWidth.current
+    const next = x + 10 + width <= right ? x + 10 : Math.max(left, x - 10 - width)
+    setTooltipX(next)
+  }
 
   const data = series.map((point) => ({
     bucket: bucketLabel(point.bucket, period, language),
@@ -70,9 +94,9 @@ function PaymentMethodTrendChart({ series, methods, period }: PaymentMethodTrend
   }
 
   return (
-    <div className="h-[220px] w-full">
+    <div ref={rootRef} className="h-[220px] w-full">
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={data} margin={{ top: 4, right: 8, left: 0, bottom: 0 }}>
+        <BarChart data={data} margin={{ top: 4, right: 8, left: 0, bottom: 0 }} onMouseMove={placeTooltip} onClick={placeTooltip}>
           <CartesianGrid vertical={false} stroke="var(--color-line)" />
           <XAxis dataKey="bucket" tick={{ fontSize: 11, fill: 'var(--color-subtle)' }} axisLine={false} tickLine={false} />
           <YAxis
@@ -82,8 +106,22 @@ function PaymentMethodTrendChart({ series, methods, period }: PaymentMethodTrend
             tickFormatter={(value: number) => formatTickValue(value, language, hidden)}
             width={48}
           />
-          <Tooltip content={<TrendTooltip language={language} hidden={hidden} />} cursor={{ fill: 'var(--color-surface-soft)' }} />
+          <Tooltip
+            content={<TrendTooltip language={language} hidden={hidden} widthRef={tooltipWidth} />}
+            cursor={{ fill: 'var(--color-surface-soft)' }}
+            position={tooltipX === undefined ? undefined : { x: tooltipX }}
+          />
+          {/* Tous les moyens restent dans la légende (un moyen masqué y est estompé) :
+              sinon, une fois masqué, il ne pouvait plus être réaffiché. */}
           <Legend
+            payload={methods.map((method) => ({
+              id: method,
+              value: method,
+              type: 'rect' as const,
+              color: PAYMENT_METHODS[method].color,
+              dataKey: method,
+              inactive: hiddenMethods.has(method),
+            }))}
             onClick={(entry) => toggleMethod(String(entry.dataKey))}
             formatter={(value) => t(PAYMENT_METHODS[value as PaymentMethod]?.labelKey ?? value)}
             wrapperStyle={{ fontSize: 12, cursor: 'pointer' }}

@@ -57,7 +57,7 @@ function PaymentMethodsSection({ data, isLoading, period, startDate, endDate }: 
 
           <div className="flex flex-col gap-3 border-t border-divider pt-4">
             <h3 className="text-sm font-bold text-ink">{t('analytics.page.paymentMethods.trendTitle')}</h3>
-            <div className="w-full overflow-x-auto">
+            <div className="w-full overflow-x-auto" data-chart-scroll>
               <div className="min-w-[480px]">
                 <PaymentMethodTrendChart series={data?.series ?? []} methods={methodsPresent} period={period} />
               </div>

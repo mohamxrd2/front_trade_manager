@@ -171,7 +171,8 @@
       "kpis": "Erreur lors du chargement des KPI",
       "transactions": "Erreur lors du chargement des transactions",
       "predictions": "Erreur lors du chargement des prédictions",
-      "summary": "Erreur lors du chargement du résumé analytique"
+      "summary": "Erreur lors du chargement du résumé analytique",
+      "invalidPeriod": "Période invalide"
     }
   }
 }

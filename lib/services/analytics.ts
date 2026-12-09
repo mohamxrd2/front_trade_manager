@@ -1,6 +1,6 @@
 import api from '../api'
 import type { AxiosError } from 'axios'
-import { isSilentError } from '../utils/error-handler'
+import { getErrorStatus, isSilentError } from '../utils/error-handler'
 
 /**
  * Échec de chargement d'une analyse : `messageKey` est la clé du texte à
@@ -507,8 +507,9 @@ export async function getAnalyticsSummary(period: SummaryPeriod, from?: string, 
     if (axiosError.response?.status === 401) {
       throw new Error('Non authentifié')
     }
-    if (axiosError.response?.status === 422) {
-      throw new Error(axiosError.response.data?.message || 'Période invalide')
+    // L'intercepteur d'API remplace l'erreur axios (plus de `response`) : statut lu par getErrorStatus.
+    if (getErrorStatus(error) === 422) {
+      throw new AnalyticsLoadError('analytics.page.loadErrors.invalidPeriod', axiosError.response?.data?.message || 'Période invalide')
     }
     console.error('Erreur lors de la récupération du résumé analytique:', error)
     throw new AnalyticsLoadError('analytics.page.loadErrors.summary', 'Erreur lors du chargement du résumé analytique')

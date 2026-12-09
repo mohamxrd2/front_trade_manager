@@ -29,6 +29,7 @@ import { MemberSalesSection } from '@/components/waelly/member-sales-section'
 import { TreasurySection } from '@/components/waelly/treasury-section'
 import { Amount } from '@/components/waelly/amount'
 import { computeKpiDelta } from '@/lib/analytics/kpi-delta'
+import { salesAndExpenses, summaryRange } from '@/lib/analytics/period-range'
 import { Button, Card, CardTitle, KpiCard, SegmentedControl, FilterChips } from '@/components/waelly'
 import { FitText } from '@/components/waelly/fit-text'
 import { useAmountVisibility } from '@/contexts/AmountVisibilityContext'
@@ -450,9 +451,10 @@ export default function AnalyticsPage() {
   // trésorerie — voir AnalyticsSummaryService (backend) pour pourquoi un
   // seul endpoint plutôt que plusieurs.
   const summaryPeriod = toSummaryPeriod(periodId)
-  const { data: summary, isLoading: loadingSummary } = useQuery({
-    queryKey: keys.analytics.summary(`${summaryPeriod}:${customFrom}:${customTo}`),
-    queryFn: () => getAnalyticsSummary(summaryPeriod, customFrom || undefined, customTo || undefined),
+  const summaryDates = summaryRange(periodId, customFrom, customTo, start.format('YYYY-MM-DD'), end.format('YYYY-MM-DD'))
+  const { data: summary, isLoading: loadingSummary, error: summaryError } = useQuery({
+    queryKey: keys.analytics.summary(`${summaryPeriod}:${summaryDates.from ?? ''}:${summaryDates.to ?? ''}`),
+    queryFn: () => getAnalyticsSummary(summaryPeriod, summaryDates.from, summaryDates.to),
     placeholderData: keepPreviousData,
     staleTime: ANALYTICS_STALE_TIME,
     enabled,
@@ -477,7 +479,7 @@ export default function AnalyticsPage() {
     error: transactionsError,
   } = useQuery({
     queryKey: keys.analytics.transactions(queryKeyParams),
-    queryFn: () => fetchAllTransactions(apiParams),
+    queryFn: () => fetchAllTransactions(apiParams).then(salesAndExpenses),
     placeholderData: keepPreviousData,
     staleTime: ANALYTICS_STALE_TIME,
     enabled,
@@ -500,7 +502,8 @@ export default function AnalyticsPage() {
     enabled,
   })
 
-  const queries = [kpisError, comparisonsError, categoryError, transactionsError]
+  // Résumé compris : une erreur s'affiche, jamais les chiffres d'une autre période.
+  const queries = [kpisError, comparisonsError, categoryError, transactionsError, summaryError]
   const authError = queries.find((e) => e && getErrorStatus(e) === 401)
   const otherError = queries.find((e) => e && !isSilentError(e) && getErrorStatus(e) !== 401)
   const isLoading = !enabled || loadingKpis || loadingComparisons || loadingCategory || loadingTransactions

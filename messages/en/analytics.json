@@ -171,7 +171,8 @@
       "kpis": "Error loading KPIs",
       "transactions": "Error loading transactions",
       "predictions": "Error loading predictions",
-      "summary": "Error loading the analytics summary"
+      "summary": "Error loading the analytics summary",
+      "invalidPeriod": "Invalid period"
     }
   }
 }
