@@ -168,5 +168,42 @@
     "confirmDescription": "{{name}} will need to sign in again with the email and password. Pending sales on that phone are kept and will be sent once it signs back in.",
     "confirmFailed": "Couldn't sign out the device.",
     "disconnected": "Device signed out"
+  },
+  "lock": {
+    "title": "App lock",
+    "subtitleOff": "Off",
+    "subtitlePin": "PIN code · {{delay}}",
+    "subtitleBiometric": "PIN code and biometrics · {{delay}}",
+    "description": "Protect the app with a PIN code on this phone. Locking never affects pending sales.",
+    "enable": "Lock with a PIN code",
+    "biometric": "Unlock with biometrics",
+    "biometricHint": "The phone's fingerprint or Face ID. The PIN is asked again if the phone's biometrics change.",
+    "delayLabel": "Lock after",
+    "delay": {
+      "0": "Immediately",
+      "1": "1 min",
+      "5": "5 min",
+      "15": "15 min"
+    },
+    "changePin": "Change PIN",
+    "setTitle": "Choose a PIN",
+    "setDescription": "4 digits, asked when the app opens.",
+    "confirmTitle": "Confirm your PIN",
+    "mismatch": "The two PINs don't match.",
+    "currentTitle": "Current PIN",
+    "enabled": "App lock on",
+    "disabled": "App lock off",
+    "pinChanged": "PIN changed",
+    "unlockTitle": "Enter your PIN",
+    "pinAria": "PIN code",
+    "wrongPin": "{count, plural, one {Wrong PIN. # attempt left.} other {Wrong PIN. # attempts left.}}",
+    "tooManyAttempts": "Too many attempts: sign in again with your email and password. Your pending sales are kept.",
+    "useBiometric": "Use biometrics",
+    "biometricReason": "Unlock Waelly",
+    "biometricChanged": "The phone's biometrics changed: enter your PIN.",
+    "forgot": "Forgot PIN?",
+    "forgotDescription": "Sign in again with your email and password (Internet connection required). Your pending sales are kept and will be sent after you sign in.",
+    "forgotConfirm": "Sign in again",
+    "forgotOffline": "No Internet connection: the app stays locked. Your pending sales are kept."
   }
 }

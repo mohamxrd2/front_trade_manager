@@ -168,5 +168,42 @@
     "confirmDescription": "{{name}} devra se reconnecter avec l'e-mail et le mot de passe. Les ventes en attente sur ce téléphone sont gardées et partiront à la reconnexion.",
     "confirmFailed": "Impossible de déconnecter l'appareil.",
     "disconnected": "Appareil déconnecté"
+  },
+  "lock": {
+    "title": "Verrouillage de l'app",
+    "subtitleOff": "Désactivé",
+    "subtitlePin": "Code PIN · {{delay}}",
+    "subtitleBiometric": "Code PIN et biométrie · {{delay}}",
+    "description": "Protégez l'application par un code PIN sur ce téléphone. Le verrouillage ne touche jamais aux ventes en attente.",
+    "enable": "Verrouiller avec un code PIN",
+    "biometric": "Déverrouiller avec la biométrie",
+    "biometricHint": "Empreinte ou Face ID du téléphone. Le code est redemandé si la biométrie du téléphone change.",
+    "delayLabel": "Verrouiller après",
+    "delay": {
+      "0": "Immédiatement",
+      "1": "1 min",
+      "5": "5 min",
+      "15": "15 min"
+    },
+    "changePin": "Changer le code",
+    "setTitle": "Choisissez un code",
+    "setDescription": "4 chiffres, demandés à l'ouverture de l'application.",
+    "confirmTitle": "Confirmez le code",
+    "mismatch": "Les deux codes ne correspondent pas.",
+    "currentTitle": "Code actuel",
+    "enabled": "Verrouillage activé",
+    "disabled": "Verrouillage désactivé",
+    "pinChanged": "Code modifié",
+    "unlockTitle": "Entrez votre code",
+    "pinAria": "Code PIN",
+    "wrongPin": "{count, plural, one {Code incorrect. Encore # essai.} other {Code incorrect. Encore # essais.}}",
+    "tooManyAttempts": "Trop d'essais : reconnectez-vous avec votre e-mail et votre mot de passe. Vos ventes en attente sont gardées.",
+    "useBiometric": "Utiliser la biométrie",
+    "biometricReason": "Déverrouiller Waelly",
+    "biometricChanged": "La biométrie du téléphone a changé : entrez votre code.",
+    "forgot": "Code oublié ?",
+    "forgotDescription": "Reconnectez-vous avec votre e-mail et votre mot de passe (connexion Internet nécessaire). Vos ventes en attente sont gardées et partiront après la reconnexion.",
+    "forgotConfirm": "Se reconnecter",
+    "forgotOffline": "Pas de connexion Internet : l'application reste verrouillée. Vos ventes en attente sont gardées."
   }
 }
