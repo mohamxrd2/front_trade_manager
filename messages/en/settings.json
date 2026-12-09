@@ -141,5 +141,11 @@
     "collaboratorsCount": "{count, plural, one {# member · shares and roles} other {# members · shares and roles}}",
     "preferencesSection": "Preferences",
     "accountSection": "Account"
+  },
+  "toast": {
+    "updated": "Settings updated",
+    "updatedDescription": "Your settings were saved successfully",
+    "error": "Error",
+    "updateFailed": "Unable to update settings"
   }
 }

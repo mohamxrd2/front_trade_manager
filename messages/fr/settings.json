@@ -141,5 +141,11 @@
     "collaboratorsCount": "{count, plural, one {# membre · parts et rôles} other {# membres · parts et rôles}}",
     "preferencesSection": "Préférences",
     "accountSection": "Compte"
+  },
+  "toast": {
+    "updated": "Paramètres mis à jour",
+    "updatedDescription": "Vos paramètres ont été enregistrés avec succès",
+    "error": "Erreur",
+    "updateFailed": "Impossible de mettre à jour les paramètres"
   }
 }
