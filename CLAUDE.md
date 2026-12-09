@@ -13,6 +13,10 @@ Tout nouveau texte visible passe par une clé de traduction en fr ET en.
 
 ## Tests de bout en bout (Playwright) en local
 
+- Backend local à lancer avec **4 travailleurs** (sinon les requêtes s'empilent et des tests
+  échouent par « Failed to fetch ») :
+  `PHP_CLI_SERVER_WORKERS=4 php artisan serve --host 0.0.0.0 --port 8000 --no-reload` —
+  `--no-reload` obligatoire, sans lui Laravel ignore les travailleurs (voir le CLAUDE.md du backend).
 - En local, lancer les tests de bout en bout sur **Chromium et WebKit seulement** :
   `npx playwright test --project=chromium --project=webkit`. Firefox ne démarre pas dans le bac
   à sable de ce Mac (« Could not find profile folder ») : ce n'est pas un échec du code, ne pas
