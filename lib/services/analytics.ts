@@ -3,6 +3,20 @@ import type { AxiosError } from 'axios'
 import { isSilentError } from '../utils/error-handler'
 
 /**
+ * Échec de chargement d'une analyse : `messageKey` est la clé du texte à
+ * afficher (traduit fr/en, analytics.page.loadErrors.*) ; `message` reste le
+ * texte technique (journaux).
+ */
+export class AnalyticsLoadError extends Error {
+  readonly messageKey: string
+  constructor(messageKey: string, message: string) {
+    super(message)
+    this.name = 'AnalyticsLoadError'
+    this.messageKey = messageKey
+  }
+}
+
+/**
  * Types pour les données Analytics
  */
 
@@ -179,7 +193,7 @@ export async function getAnalyticsOverview(params: AnalyticsParams): Promise<Ove
       throw new Error('Non authentifié')
     }
     console.error('Erreur lors de la récupération de l\'aperçu:', error)
-    throw new Error('Erreur lors du chargement de l\'aperçu')
+    throw new AnalyticsLoadError('analytics.page.loadErrors.overview', 'Erreur lors du chargement de l\'aperçu')
   }
 }
 
@@ -204,7 +218,7 @@ export async function getAnalyticsTrends(params: AnalyticsParams): Promise<Trend
       throw new Error('Non authentifié')
     }
     console.error('Erreur lors de la récupération des tendances:', error)
-    throw new Error('Erreur lors du chargement des tendances')
+    throw new AnalyticsLoadError('analytics.page.loadErrors.trends', 'Erreur lors du chargement des tendances')
   }
 }
 
@@ -229,7 +243,7 @@ export async function getCategoryAnalysis(params: AnalyticsParams): Promise<Cate
       throw new Error('Non authentifié')
     }
     console.error('Erreur lors de la récupération de l\'analyse par catégorie:', error)
-    throw new Error('Erreur lors du chargement de l\'analyse par catégorie')
+    throw new AnalyticsLoadError('analytics.page.loadErrors.category', 'Erreur lors du chargement de l\'analyse par catégorie')
   }
 }
 
@@ -251,7 +265,7 @@ export async function getComparisons(params: AnalyticsParams): Promise<Compariso
     // Vérifier que les données sont valides
     if (!response.data.data) {
       console.warn('⚠️ Aucune donnée de comparaison reçue')
-      throw new Error('Aucune donnée de comparaison disponible')
+      throw new AnalyticsLoadError('analytics.page.loadErrors.noComparisonData', 'Aucune donnée de comparaison disponible')
     }
     
     const comparisonsData = response.data.data
@@ -298,7 +312,7 @@ export async function getComparisons(params: AnalyticsParams): Promise<Compariso
       data: axiosError.response?.data,
       params: buildParams(params),
     })
-    throw new Error('Erreur lors du chargement des comparaisons')
+    throw new AnalyticsLoadError('analytics.page.loadErrors.comparisons', 'Erreur lors du chargement des comparaisons')
   }
 }
 
@@ -323,7 +337,7 @@ export async function getKPIs(params: AnalyticsParams): Promise<KPIsData> {
       throw new Error('Non authentifié')
     }
     console.error('Erreur lors de la récupération des KPI:', error)
-    throw new Error('Erreur lors du chargement des KPI')
+    throw new AnalyticsLoadError('analytics.page.loadErrors.kpis', 'Erreur lors du chargement des KPI')
   }
 }
 
@@ -348,7 +362,7 @@ export async function getAnalyticsTransactions(params: AnalyticsParams): Promise
       throw new Error('Non authentifié')
     }
     console.error('Erreur lors de la récupération des transactions:', error)
-    throw new Error('Erreur lors du chargement des transactions')
+    throw new AnalyticsLoadError('analytics.page.loadErrors.transactions', 'Erreur lors du chargement des transactions')
   }
 }
 
@@ -371,7 +385,7 @@ export async function getPredictions(): Promise<PredictionData[]> {
       throw new Error('Non authentifié')
     }
     console.error('Erreur lors de la récupération des prédictions:', error)
-    throw new Error('Erreur lors du chargement des prédictions')
+    throw new AnalyticsLoadError('analytics.page.loadErrors.predictions', 'Erreur lors du chargement des prédictions')
   }
 }
 
@@ -497,7 +511,7 @@ export async function getAnalyticsSummary(period: SummaryPeriod, from?: string, 
       throw new Error(axiosError.response.data?.message || 'Période invalide')
     }
     console.error('Erreur lors de la récupération du résumé analytique:', error)
-    throw new Error('Erreur lors du chargement du résumé analytique')
+    throw new AnalyticsLoadError('analytics.page.loadErrors.summary', 'Erreur lors du chargement du résumé analytique')
   }
 }
 

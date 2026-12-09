@@ -20,6 +20,7 @@ import {
   toSummaryPeriod,
   type AnalyticsParams,
   type AnalyticsTransaction,
+  AnalyticsLoadError,
 } from '@/lib/services/analytics'
 import { PaymentMethodsSection } from '@/components/waelly/payment-methods-section'
 import { AffluenceHeatmap } from '@/components/waelly/affluence-heatmap'
@@ -636,7 +637,9 @@ export default function AnalyticsPage() {
       <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 text-center">
         <AlertCircle className="size-12 text-subtle" />
         <p className="text-sm text-subtle">
-          {(otherError as Error).message || t('analytics.page.loadError')}
+          {otherError instanceof AnalyticsLoadError
+            ? t(otherError.messageKey)
+            : (otherError as Error).message || t('analytics.page.loadError')}
         </p>
         <Button
           variant="secondary"

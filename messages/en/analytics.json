@@ -161,6 +161,17 @@
       "sectionTitle": "Sales by member",
       "salesCountIcu": "{count, plural, one {# sale} other {# sales}}",
       "averageBasketLabel": "Average basket:"
+    },
+    "loadErrors": {
+      "overview": "Error loading the overview",
+      "trends": "Error loading trends",
+      "category": "Error loading the category analysis",
+      "noComparisonData": "No comparison data available",
+      "comparisons": "Error loading comparisons",
+      "kpis": "Error loading KPIs",
+      "transactions": "Error loading transactions",
+      "predictions": "Error loading predictions",
+      "summary": "Error loading the analytics summary"
     }
   }
 }

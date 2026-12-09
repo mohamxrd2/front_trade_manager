@@ -161,6 +161,17 @@
       "sectionTitle": "Ventes par membre",
       "salesCountIcu": "{count, plural, one {# vente} other {# ventes}}",
       "averageBasketLabel": "Panier moyen :"
+    },
+    "loadErrors": {
+      "overview": "Erreur lors du chargement de l'aperçu",
+      "trends": "Erreur lors du chargement des tendances",
+      "category": "Erreur lors du chargement de l'analyse par catégorie",
+      "noComparisonData": "Aucune donnée de comparaison disponible",
+      "comparisons": "Erreur lors du chargement des comparaisons",
+      "kpis": "Erreur lors du chargement des KPI",
+      "transactions": "Erreur lors du chargement des transactions",
+      "predictions": "Erreur lors du chargement des prédictions",
+      "summary": "Erreur lors du chargement du résumé analytique"
     }
   }
 }
