@@ -121,6 +121,7 @@ export const keys = {
     user: () => ['settings', 'user'] as const,
     company: () => ['settings', 'company'] as const,
     receipt: () => ['settings', 'receipt'] as const,
+    devices: () => ['settings', 'devices'] as const,
   },
 
   onboarding: {
