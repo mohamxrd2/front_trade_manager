@@ -147,5 +147,26 @@
     "updatedDescription": "Your settings were saved successfully",
     "error": "Error",
     "updateFailed": "Unable to update settings"
+  },
+  "devices": {
+    "title": "Connected devices",
+    "mobileSubtitle": "Phones using the Waelly app",
+    "description": "Phones signed in to your account with the Waelly app (5 at most). Sign out any you don't recognise or no longer use.",
+    "empty": "No phone signed in with the app.",
+    "loadError": "Couldn't load devices.",
+    "current": "This device",
+    "lastUsed": "used {{when}}",
+    "version": "version {{version}}",
+    "platform": {
+      "android": "Android",
+      "ios": "iPhone",
+      "other": "Phone"
+    },
+    "disconnect": "Sign out",
+    "disconnectAria": "Sign out {{name}}",
+    "confirmTitle": "Sign out this device?",
+    "confirmDescription": "{{name}} will need to sign in again with the email and password. Pending sales on that phone are kept and will be sent once it signs back in.",
+    "confirmFailed": "Couldn't sign out the device.",
+    "disconnected": "Device signed out"
   }
 }

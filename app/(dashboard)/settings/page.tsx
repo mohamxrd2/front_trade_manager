@@ -80,6 +80,7 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog'
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet'
+import { ConnectedDevices } from '@/components/settings/connected-devices'
 
 /**
  * Paramètres — design/maquettes/ordinateur/Web-Parametres.dc.html (≥ 1024px)
@@ -1198,6 +1199,7 @@ export default function SettingsPage() {
   const [mobileCompanyOpen, setMobileCompanyOpen] = React.useState(false)
   const [mobileTicketOpen, setMobileTicketOpen] = React.useState(false)
   const [mobilePasswordOpen, setMobilePasswordOpen] = React.useState(false)
+  const [mobileDevicesOpen, setMobileDevicesOpen] = React.useState(false)
   const [logoutDialogOpen, setLogoutDialogOpen] = React.useState(false)
   const [deleteDialogOpen, setDeleteDialogOpen] = React.useState(false)
   const [deleteConfirmText, setDeleteConfirmText] = React.useState('')
@@ -1548,6 +1550,10 @@ export default function SettingsPage() {
               <h2 className="text-lg font-bold text-ink">{t('settings.security.changePassword')}</h2>
               <PasswordForm idPrefix="securite-desktop" t={t} />
             </section>
+            <section className="flex flex-[3_1_420px] flex-col gap-4 rounded-panel bg-surface p-6 shadow-card">
+              <h2 className="text-lg font-bold text-ink">{t('settings.devices.title')}</h2>
+              <ConnectedDevices />
+            </section>
             <section className="flex flex-[2_1_300px] flex-col gap-3 rounded-panel border border-danger-border bg-surface p-6 shadow-card">
               <h2 className="text-lg font-bold text-danger-strong">{t('settings.security.dangerZone')}</h2>
               <button
@@ -1826,6 +1832,17 @@ export default function SettingsPage() {
             </button>
             <button
               type="button"
+              onClick={() => setMobileDevicesOpen(true)}
+              className="flex min-h-14 items-center gap-3 border-b border-divider px-4 text-left"
+            >
+              <span className="flex flex-1 flex-col gap-0.5">
+                <span className="text-[15px] font-semibold text-ink">{t('settings.devices.title')}</span>
+                <span className="text-xs text-subtle">{t('settings.devices.mobileSubtitle')}</span>
+              </span>
+              <ChevronRight className="size-[18px] text-subtle" />
+            </button>
+            <button
+              type="button"
               onClick={() => setLogoutDialogOpen(true)}
               className="flex min-h-14 items-center px-4 text-left text-[15px] font-bold text-danger"
             >
@@ -1965,6 +1982,17 @@ export default function SettingsPage() {
           </SheetHeader>
           <div className="mt-4">
             <PasswordForm idPrefix="securite-mobile" onSuccess={() => setMobilePasswordOpen(false)} t={t} />
+          </div>
+        </SheetContent>
+      </Sheet>
+
+      <Sheet open={mobileDevicesOpen} onOpenChange={setMobileDevicesOpen}>
+        <SheetContent side="bottom" className="max-h-[85vh] overflow-y-auto rounded-t-[28px] border-0 bg-surface p-5 pb-8">
+          <SheetHeader className="p-0">
+            <SheetTitle className="text-lg font-bold text-ink">{t('settings.devices.title')}</SheetTitle>
+          </SheetHeader>
+          <div className="mt-4">
+            <ConnectedDevices />
           </div>
         </SheetContent>
       </Sheet>

@@ -147,5 +147,26 @@
     "updatedDescription": "Vos paramètres ont été enregistrés avec succès",
     "error": "Erreur",
     "updateFailed": "Impossible de mettre à jour les paramètres"
+  },
+  "devices": {
+    "title": "Appareils connectés",
+    "mobileSubtitle": "Téléphones avec l'application Waelly",
+    "description": "Téléphones connectés à votre compte avec l'application Waelly (5 au maximum). Déconnectez celui que vous ne reconnaissez pas ou que vous n'utilisez plus.",
+    "empty": "Aucun téléphone connecté avec l'application.",
+    "loadError": "Impossible de charger les appareils.",
+    "current": "Cet appareil",
+    "lastUsed": "utilisé {{when}}",
+    "version": "version {{version}}",
+    "platform": {
+      "android": "Android",
+      "ios": "iPhone",
+      "other": "Téléphone"
+    },
+    "disconnect": "Déconnecter",
+    "disconnectAria": "Déconnecter {{name}}",
+    "confirmTitle": "Déconnecter cet appareil ?",
+    "confirmDescription": "{{name}} devra se reconnecter avec l'e-mail et le mot de passe. Les ventes en attente sur ce téléphone sont gardées et partiront à la reconnexion.",
+    "confirmFailed": "Impossible de déconnecter l'appareil.",
+    "disconnected": "Appareil déconnecté"
   }
 }
