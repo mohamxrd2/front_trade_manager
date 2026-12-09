@@ -20,3 +20,7 @@ Tout nouveau texte visible passe par une clé de traduction en fr ET en.
 - **Toujours lire le code de sortie de Playwright lui-même**, jamais celui d'un `tail`, d'un
   `grep` ou d'un autre programme en bout de tube (`set -o pipefail`, ou enregistrer la sortie
   dans un fichier puis lire `$?` de Playwright), et vérifier la ligne « N failed » du résumé.
+- **Rien de lourd en parallèle d'une campagne** : ni analyse Flutter, ni build, ni simulateur ou
+  émulateur, ni goldens pendant que les tests de bout en bout tournent. La machine ralentit, les pages
+  dépassent leurs délais et la campagne échoue sans défaut du code (incident du 2026-12-09 : 2 échecs
+  WebKit par dépassement de délai, campagne de 25 min au lieu de 11). Attendre la fin de la campagne.

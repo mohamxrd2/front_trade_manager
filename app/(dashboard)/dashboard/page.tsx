@@ -38,6 +38,7 @@ import {
   getComparisons,
   getKPIs,
   type PeriodType,
+  AnalyticsLoadError,
 } from '@/lib/services/analytics'
 import { type Transaction } from '@/lib/services/transactions'
 import { useTransactionsQuery } from '@/lib/hooks/useTransactions'
@@ -324,7 +325,7 @@ function OwnerDashboardContent() {
           <AlertCircle className="h-4 w-4" />
           <AlertTitle>{t('dashboard.loadError')}</AlertTitle>
           <AlertDescription>
-            {error.message || t('dashboard.loadErrorGeneric')}
+            {error instanceof AnalyticsLoadError ? t(error.messageKey) : error.message || t('dashboard.loadErrorGeneric')}
             <br />
             <span className="text-xs mt-2 block">
               {t('dashboard.loadErrorHint')}
