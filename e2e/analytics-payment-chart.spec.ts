@@ -30,6 +30,9 @@ test('bulle d’une barre : entièrement dans la partie visible', async ({ page 
   await page.goto('/analytics')
   const wrapper = chart(page)
   await wrapper.evaluate((el) => el.scrollIntoView({ block: 'center' }))
+  // Barres dessinées après le chargement des données (et l'animation de recharts) :
+  // attendre la première avant de mesurer (machine lente : liste vide sinon).
+  await expect(wrapper.locator('.recharts-bar-rectangle path').first()).toBeVisible()
   const pt = await wrapper.evaluate((el) => {
     const bars = [...el.querySelectorAll('.recharts-bar-rectangle path')].map((b) => b.getBoundingClientRect())
     const top = bars.reduce((a, b) => (b.height > a.height ? b : a))
