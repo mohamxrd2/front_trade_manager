@@ -40,5 +40,7 @@
   "prefInvoiceOverdue": "Une facture est en retard",
   "prefTeamJoined": "Un collaborateur rejoint l'équipe",
   "actionViewTeam": "Voir l'équipe",
-  "actionFollowUp": "Relancer"
+  "actionFollowUp": "Relancer",
+  "actionReview": "Voir les ventes à valider",
+  "actionViewDevices": "Voir les appareils"
 }
