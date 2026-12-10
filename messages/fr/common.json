@@ -16,6 +16,7 @@
   "close": "Fermer",
   "previous": "Précédent",
   "next": "Suivant",
+  "pageOfCount": "Page {{page}} sur {{count}}",
   "create": "Créer",
   "creating": "Création...",
   "update": "Mettre à jour",
