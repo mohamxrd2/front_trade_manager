@@ -15,6 +15,7 @@ import { useTranslation } from '@/lib/i18n/hooks/useTranslation'
 import { formatNumber } from '@/lib/i18n/format'
 import type { AppLanguage } from '@/lib/i18n/current-language'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Button, Card, FilterChips, FilterRow } from '@/components/waelly'
 import { usePermissions } from '@/hooks/usePermissions'
 import { articleStockStatus } from '@/lib/products/stock-status'
@@ -196,8 +197,8 @@ export default function ProductsPage() {
 
   return (
     <div className="flex flex-col gap-5">
-      {/* --- En-tête mobile --- */}
-      <div className="flex items-center justify-between md:hidden">
+      {/* --- En-tête mobile (jusqu'à lg : l'en-tête ordinateur prend le relais) --- */}
+      <div className="flex items-center justify-between lg:hidden">
         <div className="flex flex-col gap-0.5">
           <h1 className="text-[28px] font-bold tracking-tight text-ink">{t('products.list.title')}</h1>
           <span className="text-[13px] text-subtle">
@@ -208,15 +209,43 @@ export default function ProductsPage() {
             })}
           </span>
         </div>
+        {/* Bouton + : « Nouvel article » et « Ajouter par code-barre » (sorti des
+            filtres). Sans droit de modifier le stock : seulement le scanner, qui
+            ouvre la fiche d'un produit existant. */}
         {canEditStock ? (
-          <Link
-            href="/products/new"
-            aria-label={t('products.list.addArticle')}
-            className="flex size-12 items-center justify-center rounded-full bg-orb text-white shadow-button"
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <button
+                type="button"
+                aria-label={t('products.list.addMenuAria')}
+                className="flex size-12 shrink-0 items-center justify-center rounded-full bg-orb text-white shadow-button"
+              >
+                <Plus className="size-6" strokeWidth={2} />
+              </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="min-w-56">
+              <DropdownMenuItem asChild className="min-h-11 text-[15px] font-semibold">
+                <Link href="/products/new">
+                  <Plus className="size-[18px]" strokeWidth={2.2} aria-hidden="true" />
+                  {t('products.list.newArticle')}
+                </Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem onSelect={openScanner} className="min-h-11 text-[15px] font-semibold">
+                <ScanLine className="size-[18px]" aria-hidden="true" />
+                {t('barcode.stock.addByBarcode')}
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        ) : (
+          <button
+            type="button"
+            onClick={openScanner}
+            aria-label={t('barcode.stock.addByBarcodeAria')}
+            className="flex size-12 shrink-0 items-center justify-center rounded-full border border-line-strong bg-surface text-ink"
           >
-            <Plus className="size-6" strokeWidth={2} />
-          </Link>
-        ) : null}
+            <ScanLine className="size-[22px]" aria-hidden="true" />
+          </button>
+        )}
       </div>
 
       {/* --- En-tête ordinateur --- */}
@@ -294,17 +323,8 @@ export default function ProductsPage() {
             ]}
           />
         </FilterRow>
-        <div className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={openScanner}
-            aria-label={t('barcode.stock.addByBarcodeAria')}
-            className="inline-flex h-11 items-center gap-2 rounded-full bg-active px-4 text-sm font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
-          >
-            <ScanLine className="size-[18px]" aria-hidden="true" />
-            {t('barcode.stock.addByBarcode')}
-          </button>
-          {showSelection ? (
+        {showSelection ? (
+          <div className="flex flex-wrap gap-2">
             <button
               type="button"
               onClick={() => setGenerateOpen(true)}
@@ -313,8 +333,8 @@ export default function ProductsPage() {
               <Barcode className="size-[18px]" aria-hidden="true" />
               {t('barcode.stock.generateMissing')}
             </button>
-          ) : null}
-        </div>
+          </div>
+        ) : null}
       </div>
 
       {/* --- Liste mobile --- */}

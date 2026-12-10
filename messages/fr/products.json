@@ -163,6 +163,8 @@
     "subtitleDesktop": "Vos articles, quantités et réapprovisionnements",
     "exportExcel": "Exporter (Excel)",
     "addArticle": "Ajouter un article",
+    "addMenuAria": "Ajouter au stock",
+    "newArticle": "Nouvel article",
     "kpiStockValue": "Valeur du stock",
     "kpiArticles": "Articles",
     "kpiLowStock": "Stock faible",
