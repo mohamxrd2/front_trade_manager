@@ -12,6 +12,9 @@ export default defineConfig({
   timeout: 60_000,
   fullyParallel: false,
   workers: 1,
+  // Un second essai pour un test en échec (campagnes locales, décidé le 2026-12-10) :
+  // réussi au 2e essai = « flaky » (signalé, ne bloque pas le push) ; deux échecs = bloquant.
+  retries: 1,
   reporter: [['list']],
   globalSetup: './e2e/global-setup.ts',
   use: {

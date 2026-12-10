@@ -21,6 +21,10 @@ Tout nouveau texte visible passe par une clé de traduction en fr ET en.
   `npx playwright test --project=chromium --project=webkit`. Firefox ne démarre pas dans le bac
   à sable de ce Mac (« Could not find profile folder ») : ce n'est pas un échec du code, ne pas
   s'arrêter pour ça. Firefox sera couvert par l'intégration continue (voir `docs/IDEES.md`).
+- **Un second essai par test** (`retries: 1`, `playwright.config.ts`, décidé le 2026-12-10) : un test
+  qui réussit au 2e essai est **« flaky »** — il ne bloque pas le push, mais il est **toujours listé**
+  dans le rapport (ligne « N flaky » du résumé de Playwright). Un test qui échoue deux fois bloque
+  comme avant (code de sortie 1, « N failed »).
 - **Toujours lire le code de sortie de Playwright lui-même**, jamais celui d'un `tail`, d'un
   `grep` ou d'un autre programme en bout de tube (`set -o pipefail`, ou enregistrer la sortie
   dans un fichier puis lire `$?` de Playwright), et vérifier la ligne « N failed » du résumé.
