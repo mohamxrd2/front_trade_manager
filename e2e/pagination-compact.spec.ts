@@ -31,8 +31,11 @@ for (const width of [320, 390]) {
     const compact = page.locator('[data-slot="waelly-pagination-compact"]').first()
     await expect(compact).toBeVisible()
     await expect(compact).toContainText('119')
-    const boxes = await compact.locator(':scope > *').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().top))
-    expect(new Set(boxes.map((t) => Math.round(t))).size).toBe(1)
+    // Une seule ligne : flèches et « page / total » centrés sur le même axe horizontal.
+    const centers = await compact.locator(':scope > *').evaluateAll((els) =>
+      els.map((e) => { const r = e.getBoundingClientRect(); return r.top + r.height / 2 })
+    )
+    expect(Math.max(...centers) - Math.min(...centers)).toBeLessThanOrEqual(1)
     const box = await compact.boundingBox()
     expect(box!.x).toBeGreaterThanOrEqual(0)
     expect(box!.x + box!.width).toBeLessThanOrEqual(width)
