@@ -163,6 +163,8 @@
     "subtitleDesktop": "Your items, quantities and restocking",
     "exportExcel": "Export (Excel)",
     "addArticle": "Add an item",
+    "addMenuAria": "Add to stock",
+    "newArticle": "New item",
     "kpiStockValue": "Stock value",
     "kpiArticles": "Items",
     "kpiLowStock": "Low stock",
