@@ -1,5 +1,6 @@
 'use client'
 
+import { dailySalesLast30Days } from '@/lib/analytics/sales-trend'
 import * as React from 'react'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
@@ -127,62 +128,6 @@ function kpiDelta(
   return { delta: value, trend, positive }
 }
 
-// Regroupe les points quotidiens bruts de l'API pour éviter un tracé en
-// dents de scie : un point par jour sur 7 jours (et "Aujourd'hui", un seul
-// point), ~5 points (hebdomadaires) sur 30 jours, un point par mois sur
-// 12 mois, un point par année pour "Depuis toujours". `language` pilote le
-// format des libellés (ex. "Mon"/"lun.", "Jan"/"janv.") — jamais un
-// dayjs.locale() global, voir lib/i18n/format.ts.
-function bucketTrendPoints(
-  points: { date: string; amount: number }[],
-  period: PeriodType,
-  language: AppLanguage
-): { label: string; value: number }[] {
-  const sorted = [...points].sort((a, b) => a.date.localeCompare(b.date))
-
-  if (period === '7' || period === 'today') {
-    return sorted.map((p) => ({ label: formatDate(p.date, language, 'ddd'), value: p.amount }))
-  }
-
-  if (period === 'year') {
-    const byMonth = new Map<string, number>()
-    sorted.forEach((p) => {
-      const key = dayjs(p.date).format('YYYY-MM')
-      byMonth.set(key, (byMonth.get(key) ?? 0) + p.amount)
-    })
-    return Array.from(byMonth.entries()).map(([key, value]) => ({
-      label: formatDate(dayjs(key, 'YYYY-MM').toDate(), language, 'MMM'),
-      value,
-    }))
-  }
-
-  if (period === 'all') {
-    const byYear = new Map<string, number>()
-    sorted.forEach((p) => {
-      const key = dayjs(p.date).format('YYYY')
-      byYear.set(key, (byYear.get(key) ?? 0) + p.amount)
-    })
-    return Array.from(byYear.entries()).map(([label, value]) => ({ label, value }))
-  }
-
-  // Période "30 jours" (ou autre) : ~5 points, regroupés par semaine civile.
-  const byWeek = new Map<string, { total: number; lastDate: string }>()
-  sorted.forEach((p) => {
-    const key = dayjs(p.date).startOf('week').format('YYYY-MM-DD')
-    const existing = byWeek.get(key)
-    if (existing) {
-      existing.total += p.amount
-      if (p.date > existing.lastDate) existing.lastDate = p.date
-    } else {
-      byWeek.set(key, { total: p.amount, lastDate: p.date })
-    }
-  })
-  return Array.from(byWeek.values()).map(({ total, lastDate }) => ({
-    label: formatDate(lastDate, language, 'DD/MM'),
-    value: total,
-  }))
-}
-
 // Reprend exactement le calcul de montant de components/wallet/transaction-card.tsx
 function formatTransactionMeta(dateString: string, language: AppLanguage, todayLabel: string, yesterdayLabel: string): string {
   const d = dayjs(dateString)
@@ -265,10 +210,19 @@ function OwnerDashboardContent() {
     staleTime,
   })
 
+  // Courbe : 30 derniers jours, indépendante du sélecteur de période (même
+  // cache que la période « 30 jours »).
+  const trendParams = { period: '30' as PeriodType }
+  const trendKey = JSON.stringify(trendParams)
   const { data: trends, isLoading: isLoadingTrends } = useQuery({
-    queryKey: keys.dashboard.trends(periodKey),
-    queryFn: () => getAnalyticsTrends({ ...apiParams, type: 'both' }),
-    staleTime,
+    queryKey: keys.dashboard.trends(trendKey),
+    queryFn: () => getAnalyticsTrends({ ...trendParams, type: 'both' }),
+    staleTime: 60 * 1000,
+  })
+  const { data: trendComparisons } = useQuery({
+    queryKey: keys.dashboard.comparisons(trendKey),
+    queryFn: () => getComparisons(trendParams),
+    staleTime: 60 * 1000,
   })
 
   const { data: categoryAnalysis } = useQuery({
@@ -341,13 +295,9 @@ function OwnerDashboardContent() {
     : '?'
 
   const periodOptions = PERIOD_OPTIONS.map((p) => ({ value: p.value, label: t(p.labelKey) }))
-  const trendData = bucketTrendPoints(trends?.sales_expenses?.sales ?? [], period, language)
+  const trendData = dailySalesLast30Days(trends?.sales_expenses?.sales ?? [], language)
 
   const newLabel = t('dashboard.kpi.new')
-  const salesChange = comparisons
-    ? formatVariation(comparisons.sales.change, comparisons.sales.previous, comparisons.sales.current, language, newLabel)
-    : null
-
   // « Ventes par article » : dérivé du top 5 déjà chargé pour le graphique
   // plus bas (categoryAnalysis.top_products), pas d'appel API supplémentaire.
   // Pourcentage de chaque article = sa part du chiffre d'affaires total de
@@ -637,9 +587,9 @@ function OwnerDashboardContent() {
             <AreaTrendChart
               title={t('dashboard.salesTrend')}
               trendPercent={
-                salesChange?.isNew || comparisons === undefined
+                trendComparisons === undefined || trendComparisons.sales.previous === 0
                   ? undefined
-                  : Math.abs(comparisons.sales.change)
+                  : Math.abs(trendComparisons.sales.change)
               }
               data={trendData}
             />
