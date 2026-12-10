@@ -339,6 +339,12 @@ export interface TransactionSearchParams {
   date_to?: string // AAAA-MM-JJ
   /** Filtre "Vendeur" (chantier "Équipe" §7) — id du membre, nécessite sales.view_all côté serveur. */
   created_by?: string
+  /**
+   * 'operation' : la page et `meta.total` comptent des OPÉRATIONS (une vente de
+   * 3 articles = 1), toutes les lignes d'une opération arrivent sur la même
+   * page — c'est ce qu'affiche le Portefeuille (lignes regroupées).
+   */
+  group?: 'operation'
   page?: number
   per_page?: number
 }
