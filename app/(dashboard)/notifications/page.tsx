@@ -54,7 +54,7 @@ import type { AppLanguage } from '@/lib/i18n/current-language'
  * pas seulement l'affichage.
  */
 
-type Kind = 'stock' | 'invoice' | 'team'
+type Kind = 'stock' | 'invoice' | 'team' | 'review' | 'device'
 type PrefKey = 'notify_stock_low' | 'notify_invoice_paid' | 'notify_invoice_overdue' | 'notify_team_joined'
 type FilterId = 'all' | 'unread' | Kind
 
@@ -62,6 +62,9 @@ const KIND_STYLE: Record<Kind, { glyph: string; bg: string; text: string }> = {
   stock: { glyph: '!', bg: 'bg-warning-bg', text: 'text-warning' },
   invoice: { glyph: 'F', bg: 'bg-brand-100', text: 'text-brand-600' },
   team: { glyph: '+', bg: 'bg-info-bg', text: 'text-info' },
+  // Vente reçue « à valider » (§4) et nouvel appareil de l'app : propriétaire et managers.
+  review: { glyph: '!', bg: 'bg-warning-bg', text: 'text-warning' },
+  device: { glyph: '+', bg: 'bg-brand-100', text: 'text-brand-600' },
 }
 
 /**
@@ -88,10 +91,14 @@ function inferKind(n: Notification): Kind {
   if (n.article_id || n.action_url?.startsWith('/products')) return 'stock'
   if (n.action_url?.startsWith('/invoices')) return 'invoice'
   if (n.action_url?.startsWith('/collaborators') || n.action_url?.startsWith('/team')) return 'team'
+  if (n.action_url?.startsWith('/wallet/review')) return 'review'
+  if (n.action_url?.startsWith('/settings')) return 'device'
   return 'stock'
 }
 
-function prefKeyFor(kind: Kind, n: Notification): PrefKey {
+function prefKeyFor(kind: Kind, n: Notification): PrefKey | null {
+  // Ventes à valider et appareils : toujours signalés (pas de réglage « Me prévenir quand… »).
+  if (kind === 'review' || kind === 'device') return null
   if (kind === 'stock') return 'notify_stock_low'
   if (kind === 'team') return 'notify_team_joined'
   return n.type === 'success' ? 'notify_invoice_paid' : 'notify_invoice_overdue'
@@ -101,6 +108,8 @@ function actionLabelFor(n: Notification, kind: Kind, t: ReturnType<typeof useTra
   if (!n.action_url) return null
   if (kind === 'stock') return t('products.detail.restock')
   if (kind === 'team') return t('notifications.actionViewTeam')
+  if (kind === 'review') return t('notifications.actionReview')
+  if (kind === 'device') return t('notifications.actionViewDevices')
   return n.type === 'success' ? t('transactions.detail.viewInvoice') : t('notifications.actionFollowUp')
 }
 
@@ -122,7 +131,7 @@ function formatNotificationDate(iso: string, language: AppLanguage, t: ReturnTyp
   return formatDate(iso, language, 'D MMM')
 }
 
-type EnrichedNotification = Notification & { kind: Kind; prefKey: PrefKey; actionLabel: string | null }
+type EnrichedNotification = Notification & { kind: Kind; prefKey: PrefKey | null; actionLabel: string | null }
 
 const PAGE_SIZE = 20
 const LIST_QUERY_KEY = keys.notifications.list()

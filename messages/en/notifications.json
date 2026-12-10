@@ -40,5 +40,7 @@
   "prefInvoiceOverdue": "An invoice is overdue",
   "prefTeamJoined": "A collaborator joins the team",
   "actionViewTeam": "View team",
-  "actionFollowUp": "Follow up"
+  "actionFollowUp": "Follow up",
+  "actionReview": "View sales to review",
+  "actionViewDevices": "View devices"
 }

@@ -1130,7 +1130,11 @@ export default function SettingsPage() {
   )
 
   const urlTab = searchParams.get('tab') as TabId | null
-  const activeTab: TabId = urlTab && visibleTabs.some((tab) => tab.id === urlTab) ? urlTab : 'profil'
+  // ?section=devices (lien de la notification « Nouvel appareil connecté ») : onglet Sécurité
+  // sur ordinateur, feuille « Appareils connectés » ouverte sur téléphone.
+  const urlSection = searchParams.get('section')
+  const activeTab: TabId =
+    urlTab && visibleTabs.some((tab) => tab.id === urlTab) ? urlTab : urlSection === 'devices' ? 'securite' : 'profil'
   const setActiveTab = (id: TabId) => router.replace(`/settings?tab=${id}`, { scroll: false })
 
   const { data: company } = useQuery({
@@ -1200,6 +1204,9 @@ export default function SettingsPage() {
   const [mobileTicketOpen, setMobileTicketOpen] = React.useState(false)
   const [mobilePasswordOpen, setMobilePasswordOpen] = React.useState(false)
   const [mobileDevicesOpen, setMobileDevicesOpen] = React.useState(false)
+  React.useEffect(() => {
+    if (urlSection === 'devices' && window.matchMedia('(max-width: 767px)').matches) setMobileDevicesOpen(true)
+  }, [urlSection])
   const [logoutDialogOpen, setLogoutDialogOpen] = React.useState(false)
   const [deleteDialogOpen, setDeleteDialogOpen] = React.useState(false)
   const [deleteConfirmText, setDeleteConfirmText] = React.useState('')
