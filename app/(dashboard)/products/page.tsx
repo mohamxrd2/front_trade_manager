@@ -15,7 +15,7 @@ import { useTranslation } from '@/lib/i18n/hooks/useTranslation'
 import { formatNumber } from '@/lib/i18n/format'
 import type { AppLanguage } from '@/lib/i18n/current-language'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
-import { Button, Card, FilterChips } from '@/components/waelly'
+import { Button, Card, FilterChips, FilterRow } from '@/components/waelly'
 import { usePermissions } from '@/hooks/usePermissions'
 import { articleStockStatus } from '@/lib/products/stock-status'
 import { useBarcodeWedge } from '@/hooks/useBarcodeWedge'
@@ -282,15 +282,18 @@ export default function ProductsPage() {
             className="h-12 w-full rounded-field border border-line-strong bg-surface pl-11 pr-4 text-[15px] text-ink outline-none"
           />
         </div>
-        <FilterChips
-          value={filter}
-          onChange={(v) => setFilter(v as FilterValue)}
-          options={[
-            { value: 'all', label: t('products.list.filterAll') },
-            { value: 'low', label: t('products.list.filterLowStock', { count: lowStockCount }) },
-            { value: 'variable', label: t('products.list.filterVariable') },
-          ]}
-        />
+        <FilterRow>
+          <FilterChips
+            className="flex-nowrap"
+            value={filter}
+            onChange={(v) => setFilter(v as FilterValue)}
+            options={[
+              { value: 'all', label: t('products.list.filterAll') },
+              { value: 'low', label: t('products.list.filterLowStock', { count: lowStockCount }) },
+              { value: 'variable', label: t('products.list.filterVariable') },
+            ]}
+          />
+        </FilterRow>
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
