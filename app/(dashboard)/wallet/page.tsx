@@ -44,6 +44,7 @@ import {
   Button,
   Card,
   FilterChips,
+  FilterRow,
   Highlight,
   Pagination,
   StatusBadge,
@@ -728,14 +729,14 @@ export default function WalletPage() {
             <TransactionDateFilter variant="drawer" value={dateRange} onChange={setDateRange} />
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <FilterChips options={typeChips} value={typeFilter} onChange={(v) => setTypeFilter(v as TypeFilter)} />
+          <FilterRow>
+            <FilterChips className="flex-nowrap" options={typeChips} value={typeFilter} onChange={(v) => setTypeFilter(v as TypeFilter)} />
             {canViewAllSales && sellerOptions.length > 0 ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <button
                     type="button"
-                    className="flex h-10 items-center gap-1.5 rounded-full border border-line-strong bg-surface px-3.5 text-sm font-semibold text-ink-2"
+                    className="flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-line-strong bg-surface px-3.5 text-sm font-semibold text-ink-2"
                   >
                     <Users className="size-4" strokeWidth={2} />
                     {t('transactions.sellerFilterLabel')}
@@ -752,7 +753,7 @@ export default function WalletPage() {
                 </DropdownMenuContent>
               </DropdownMenu>
             ) : null}
-          </div>
+          </FilterRow>
 
           {hasActiveSearchFilters ? (
             <div className="flex flex-wrap gap-1.5">
