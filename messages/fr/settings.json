@@ -196,6 +196,7 @@
     "pinChanged": "Code modifié",
     "unlockTitle": "Entrez votre code",
     "pinAria": "Code PIN",
+    "deleteDigit": "Effacer le dernier chiffre",
     "wrongPin": "{count, plural, one {Code incorrect. Encore # essai.} other {Code incorrect. Encore # essais.}}",
     "tooManyAttempts": "Trop d'essais : reconnectez-vous avec votre e-mail et votre mot de passe. Vos ventes en attente sont gardées.",
     "useBiometric": "Utiliser la biométrie",

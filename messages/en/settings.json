@@ -196,6 +196,7 @@
     "pinChanged": "PIN changed",
     "unlockTitle": "Enter your PIN",
     "pinAria": "PIN code",
+    "deleteDigit": "Delete last digit",
     "wrongPin": "{count, plural, one {Wrong PIN. # attempt left.} other {Wrong PIN. # attempts left.}}",
     "tooManyAttempts": "Too many attempts: sign in again with your email and password. Your pending sales are kept.",
     "useBiometric": "Use biometrics",
