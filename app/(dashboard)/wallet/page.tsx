@@ -251,6 +251,10 @@ export default function WalletPage() {
       created_by: createdByFilter ?? undefined,
       date_from: dateRange.from ?? undefined,
       date_to: dateRange.to ?? undefined,
+      // Pagination par opération : la liste regroupe les lignes d'une même
+      // opération (groupTransactionsByOperation), le compteur et les pages
+      // doivent compter la même chose (« 10 affichées » pour 5 lignes sinon).
+      group: 'operation' as const,
       page: searchPage,
       per_page: SEARCH_PAGE_SIZE,
     }),
@@ -881,7 +885,7 @@ export default function WalletPage() {
               page={searchPage}
               pageCount={searchPageCount}
               onPageChange={setSearchPage}
-              summary={t('wallet.list.shownOfTotal', { shown: searchRows.length, total: searchTotal })}
+              summary={t('wallet.list.shownOfTotal', { shown: desktopGroupedRows.length, total: searchTotal })}
             />
           </div>
         )}
@@ -1235,7 +1239,7 @@ export default function WalletPage() {
                 page={searchPage}
                 pageCount={searchPageCount}
                 onPageChange={setSearchPage}
-                summary={t('wallet.list.shownOfTotal', { shown: searchRows.length, total: searchTotal })}
+                summary={t('wallet.list.shownOfTotal', { shown: desktopGroupedRows.length, total: searchTotal })}
               />
             </>
           )}
