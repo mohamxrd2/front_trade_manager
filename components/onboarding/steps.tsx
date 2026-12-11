@@ -28,7 +28,7 @@ export function StepsAside({ current }: StepsAsideProps) {
       <div className="flex items-center gap-2.5">
         <span
           className="flex size-9 shrink-0 items-center justify-center rounded-[11px] text-[18px] font-extrabold text-white"
-          style={{ background: 'radial-gradient(100% 100% at 30% 20%, #8C74FF, #3420B8)' }}
+          style={{ background: 'var(--background-image-hero)', boxShadow: 'inset 0 0 0 1px rgba(255,255,255,.2)' }}
         >
           W
         </span>

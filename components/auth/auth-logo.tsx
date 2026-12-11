@@ -21,7 +21,8 @@ export function AuthLogo({ size = 40, className, textClassName }: AuthLogoProps)
   return (
     <Link href="/" className={cn('inline-flex items-center gap-2.5', className)}>
       <span
-        className="flex shrink-0 items-center justify-center bg-[radial-gradient(100%_100%_at_30%_20%,#8C74FF,#3420B8)] font-extrabold text-white"
+        // Même bleu nuit que l'icône de l'app (bg-hero), liseré clair pour les fonds sombres.
+        className="flex shrink-0 items-center justify-center bg-hero font-extrabold text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,.2)]"
         style={{ width: size, height: size, borderRadius: radius, fontSize: size * 0.5 }}
       >
         W

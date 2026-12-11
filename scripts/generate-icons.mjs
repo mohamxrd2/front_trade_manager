@@ -19,12 +19,18 @@ const HERO = `<radialGradient id="hero" gradientUnits="userSpaceOnUse" cx="0" cy
     <stop offset="0" stop-color="#3a3af0"/><stop offset="0.35" stop-color="#1717a0"/><stop offset="0.7" stop-color="#0a0a4a"/><stop offset="1" stop-color="#06062a"/>
   </radialGradient>`
 
-/** rounded : coins arrondis (onglet, PWA « any ») ; plein cadre pour iOS et « maskable » (le système découpe). */
-const svg = ({ rounded, path }) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+/**
+ * rounded : coins arrondis (onglet, PWA « any ») ; plein cadre pour iOS et « maskable » (le système découpe).
+ * darkRing : favicon SVG seulement — liseré clair autour du carré dans les onglets sombres
+ * (prefers-color-scheme: dark), sinon le bleu nuit se perd sur un onglet foncé. Les PNG n'en ont pas.
+ */
+const svg = ({ rounded, path, darkRing = false }) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
   <defs>
   ${HERO}
-  </defs>
-  <rect width="1024" height="1024"${rounded ? ' rx="230"' : ''} fill="url(#hero)"/>
+  </defs>${darkRing ? `
+  <style>.ring{stroke:none}@media (prefers-color-scheme: dark){.ring{stroke:rgba(255,255,255,.55)}}</style>` : ''}
+  <rect width="1024" height="1024"${rounded ? ' rx="230"' : ''} fill="url(#hero)"/>${darkRing ? `
+  <rect class="ring" x="28" y="28" width="968" height="968" rx="204" fill="none" stroke-width="56"/>` : ''}
   <path d="${path}" fill="#ffffff"/>
 </svg>
 `
@@ -56,7 +62,7 @@ async function ico(source, sizes) {
   return Buffer.concat([header, ...images])
 }
 
-fs.writeFileSync('app/icon.svg', icon)
+fs.writeFileSync('app/icon.svg', svg({ rounded: true, path: W_FULL, darkRing: true }))
 fs.writeFileSync('app/apple-icon.png', await png(square, 180))
 fs.writeFileSync('app/favicon.ico', await ico(icon, [16, 32, 48]))
 fs.writeFileSync('public/icon-192.png', await png(icon, 192))
