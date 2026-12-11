@@ -1,17 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
   <defs>
-    <radialGradient id="wl-orb" cx="30%" cy="20%" r="100%">
-      <stop offset="0%" stop-color="#8C74FF" />
-      <stop offset="100%" stop-color="#3420B8" />
-    </radialGradient>
+  <radialGradient id="hero" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(1024 1024) scale(1228.8 921.6)">
+    <stop offset="0" stop-color="#3a3af0"/><stop offset="0.35" stop-color="#1717a0"/><stop offset="0.7" stop-color="#0a0a4a"/><stop offset="1" stop-color="#06062a"/>
+  </radialGradient>
   </defs>
-  <rect width="64" height="64" rx="16" fill="url(#wl-orb)" />
-  <path
-    d="M13,19 L20,45 L32,28 L44,45 L51,19"
-    fill="none"
-    stroke="#FFFFFF"
-    stroke-width="7.5"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  />
+  <rect width="1024" height="1024" rx="230" fill="url(#hero)"/>
+  <path d="M334.2 746.7 222.4 319.5H318.8L403 677.3H377.2L466.1 319.5H557.9L646.8 677.3H621L705.2 319.5H801.6L689.8 746.7H586.5L497.1 402.6H526.9L437.5 746.7Z" fill="#ffffff"/>
 </svg>
