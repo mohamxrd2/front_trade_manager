@@ -13,7 +13,13 @@ const TAGLINE: Record<AppLanguage, string> = {
   en: 'Manage your inventory, sales and invoices',
 }
 
+// Plus Jakarta Sans (police du site et du logo) : TTF, le moteur de rendu ne lit pas le WOFF2 de
+// next/font. Fichiers dans assets/fonts/ (licence OFL, assets/fonts/OFL-PlusJakartaSans.txt).
+const jakartaBold = fetch(new URL('../assets/fonts/PlusJakartaSans-Bold.ttf', import.meta.url)).then((r) => r.arrayBuffer())
+const jakartaExtraBold = fetch(new URL('../assets/fonts/PlusJakartaSans-ExtraBold.ttf', import.meta.url)).then((r) => r.arrayBuffer())
+
 export default async function OpengraphImage() {
+  const [bold, extraBold] = await Promise.all([jakartaBold, jakartaExtraBold])
   const language = await resolveInitialLanguage()
   const tagline = TAGLINE[language]
   return new ImageResponse(
@@ -27,9 +33,9 @@ export default async function OpengraphImage() {
           alignItems: 'center',
           justifyContent: 'center',
           gap: 32,
-          background:
-            'radial-gradient(70% 120% at 50% 0%, #7A5CF5 0%, #4B2FD6 45%, #2A1A9E 100%)',
-          fontFamily: 'sans-serif',
+          // bg-hero (cartes « Solde ») : même univers que l'icône et l'écran de démarrage.
+          background: 'radial-gradient(120% 90% at 100% 100%, #3a3af0 0%, #1717a0 35%, #0a0a4a 70%, #06062a 100%)',
+          fontFamily: 'Plus Jakarta Sans',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
@@ -44,7 +50,9 @@ export default async function OpengraphImage() {
               color: '#FFFFFF',
               fontWeight: 800,
               fontSize: 48,
-              background: 'radial-gradient(100% 100% at 30% 20%, #8C74FF, #3420B8)',
+              // Icône de l'app : « W » blanc sur bg-hero, détachée du fond par un liseré clair.
+              background: 'radial-gradient(120% 90% at 100% 100%, #3a3af0 0%, #1717a0 35%, #0a0a4a 70%, #06062a 100%)',
+              border: '2px solid rgba(255, 255, 255, 0.22)',
             }}
           >
             W
@@ -68,6 +76,12 @@ export default async function OpengraphImage() {
         </div>
       </div>
     ),
-    { ...size }
+    {
+      ...size,
+      fonts: [
+        { name: 'Plus Jakarta Sans', data: bold, weight: 700, style: 'normal' },
+        { name: 'Plus Jakarta Sans', data: extraBold, weight: 800, style: 'normal' },
+      ],
+    }
   )
 }

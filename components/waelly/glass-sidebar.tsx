@@ -207,7 +207,7 @@ function GlassSidebar({
       )}
     >
       <Link href={homeHref} className="flex shrink-0 items-center gap-2.5 px-2">
-        <span className="flex size-[38px] items-center justify-center rounded-xl bg-orb text-[19px] font-extrabold text-white short:size-8 short:text-base">
+        <span className="flex size-[38px] items-center justify-center rounded-xl bg-hero text-[19px] font-extrabold text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,.2)] short:size-8 short:text-base">
           W
         </span>
         <span className="text-xl font-extrabold tracking-tight text-ink short:text-lg">

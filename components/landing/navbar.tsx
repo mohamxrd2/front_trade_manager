@@ -62,8 +62,9 @@ function Logo({ light }: { light?: boolean }) {
       <span
         className="flex size-9 shrink-0 items-center justify-center rounded-[11px] text-base font-extrabold text-white"
         style={{
-          background: 'radial-gradient(100% 100% at 30% 20%, #8C74FF, #3420B8)',
-          boxShadow: 'inset 0 1px 1px rgba(255,255,255,.5)',
+          // Même bleu nuit que l'icône de l'app (bg-hero), liseré clair pour les fonds sombres.
+          background: 'var(--background-image-hero)',
+          boxShadow: 'inset 0 0 0 1px rgba(255,255,255,.2)',
         }}
       >
         W
